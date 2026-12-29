@@ -28,7 +28,7 @@ struct Settings: Codable, Equatable {
 
 @Observable final class AppModel {
     var route = Route.playground { didSet { if route != oldValue { profile.set("route", String(describing: route.root)) } } }
-    var settings: Settings { didSet { profile.set("settings", settings); studio?.settingsChanged(); if route == .visualizer { visualizer.settingsChanged() } } }
+    var settings: Settings { didSet { profile.set("settings", settings); applyAppearance(); studio?.settingsChanged(); if route == .visualizer { visualizer.settingsChanged() } } }
     var palette = false
     @ObservationIgnored lazy var visualizer = Visualizer(self)
     var shortcuts = false
@@ -83,6 +83,7 @@ struct Settings: Codable, Equatable {
         content = Self.resource("content").flatMap { try? ContentStore(root: $0) }
         extras = Self.resource("content").map { Extras.load($0).0 } ?? Extras()
         workspace = Self.findWorkspace()
+        applyAppearance()
         studio = Studio(app: self)
         loadTools()
         refresh()
@@ -112,6 +113,7 @@ struct Settings: Codable, Equatable {
         return Paths.ensure(Paths.support.appending(path: "Workspace"))
     }
     /// Opens another record and puts every screen back to its first state.
+    func applyAppearance() { NSApp.appearance = settings.appearance == "dark" ? NSAppearance(named: .darkAqua) : settings.appearance == "light" ? NSAppearance(named: .aqua) : nil }
     func use(_ p: Profile, remember: Bool) {
         studio.saveAll(); if remember { UserDefaults.standard.set(p.name, forKey: "profile") }
         solvers = [:]; benches = [:]; profile = p; settings = p.get("settings", Settings()); loadTools(); studio.reload(); refresh(); contest = p.contests().last { !$0.finished }; route = .today

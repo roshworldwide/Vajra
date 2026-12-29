@@ -19,6 +19,7 @@ final class EditorController: NSObject, NSTextViewDelegate, @preconcurrency NSLa
     var onChange: ((String) -> Void)?, onSelect: (() -> Void)?, onComposing: ((Bool) -> Void)?, onScroll: (() -> Void)?
     var style = EditorStyle() { didSet { if style != oldValue { applyStyle() }; if style.vivid != oldValue.vivid { rescan(from: 0) } } }
     let undo = UndoManager()
+    let hosts = NSHashTable<EditorSlot>.weakObjects()
     private var muted = false
 
     init(text: String, language: String, style: EditorStyle = .init()) {
@@ -376,13 +377,21 @@ final class EditorSlot: NSView {
     required init?(coder: NSCoder) { fatalError() }
     private weak var wanted: EditorController?
     func mount(_ c: EditorController) {
-        wanted = c; let s = c.scroll; if s.superview === self { return }
-        if let o = s.superview as? EditorSlot, o.serial > serial { return }
+        if let old = wanted, old !== c { old.hosts.remove(self) }
+        wanted = c; c.hosts.add(self)
+        let s = c.scroll; if s.superview === self { return }
+        if let o = s.superview as? EditorSlot, o.wanted === c, o.window != nil, o.serial > serial { return }
         subviews.forEach { $0.removeFromSuperview() }; s.removeFromSuperview(); s.frame = bounds; addSubview(s); needsLayout = true
     }
     override func layout() { super.layout(); subviews.forEach { if $0.frame != bounds { $0.frame = bounds } } }
     override func viewDidMoveToWindow() { super.viewDidMoveToWindow(); if window != nil, let c = wanted { mount(c) } }
-    func release() { wanted = nil; subviews.forEach { $0.removeFromSuperview() } }
+    func release() {
+        guard let c = wanted else { subviews.forEach { $0.removeFromSuperview() }; return }
+        wanted = nil; c.hosts.remove(self)
+        let had = c.scroll.superview === self
+        subviews.forEach { $0.removeFromSuperview() }
+        if had, let next = c.hosts.allObjects.filter({ $0 !== self && $0.window != nil }).max(by: { $0.serial < $1.serial }) { next.mount(c) }
+    }
 }
 struct EditorHost: NSViewRepresentable {
     let controller: EditorController

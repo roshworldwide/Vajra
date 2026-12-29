@@ -127,15 +127,39 @@ struct OutputPane: View {
         VStack(alignment: .leading, spacing: 6) {
             if r.truncated { Text("The output was cut at the limit.").foregroundStyle(Ink.warn) }
             if r.verdict == .passed, !r.stderr.isEmpty { Text(r.stderr.prefix(400)).font(Type.code(12)).foregroundStyle(Ink.warn).textSelection(.enabled) }
-            HStack(spacing: 12) {
-                if stale { Label("Earlier version", systemImage: "clock.arrow.circlepath") } else if r.verdict == .passed { Label("Finished", systemImage: "checkmark").foregroundStyle(Ink.pass) }
-                if beside, app.settings.thread, !stale, let t = s.trace { Text(t.provenance.label).lineLimit(1) }
-                Text("\(r.buildSeconds > 0.005 ? "Build \(ms(r.buildSeconds)) · " : r.usedCachedBuild ? "Reused build · " : "")Run \(ms(r.runSeconds))\(r.peakMemory > 0 ? " · \(bytes(r.peakMemory)) peak" : "")")
-                Spacer()
-                if let p = s.previousResult, p.stdout != r.stdout, !p.stdout.isEmpty, p.stdout.count < 40 { Text("Before: \(p.stdout.trimmingCharacters(in: .whitespacesAndNewlines))").lineLimit(1) }
-                Button { NSPasteboard.general.clearContents(); NSPasteboard.general.setString(r.stdout, forType: .string); app.toast = "Output copied." } label: { Image(systemName: "doc.on.doc") }.buttonStyle(BareButton()).accessibilityLabel("Copy output").help("Copy output")
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) {
+                    footerStatus(stale)
+                    if beside, app.settings.thread, !stale, let t = s.trace { Text(t.provenance.label).fixedSize() }
+                    footerTiming(r)
+                    Spacer(minLength: 4)
+                    footerPrev(r)
+                    copyButton(r)
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 10) {
+                        footerStatus(stale)
+                        footerTiming(r)
+                        Spacer(minLength: 4)
+                        copyButton(r)
+                    }
+                    if beside, app.settings.thread, !stale, let t = s.trace { Text(t.provenance.label).lineLimit(1) }
+                }
             }
         }.font(Type.body(12)).monospacedDigit().foregroundStyle(Ink.third).padding(.horizontal, 28).padding(.vertical, 12)
+    }
+    @ViewBuilder private func footerStatus(_ stale: Bool) -> some View {
+        if stale { Label("Earlier version", systemImage: "clock.arrow.circlepath").fixedSize() }
+        else if s.result?.verdict == .passed { Label("Finished", systemImage: "checkmark").foregroundStyle(Ink.pass).fixedSize() }
+    }
+    private func footerTiming(_ r: RunResult) -> some View {
+        Text("\(r.buildSeconds > 0.005 ? "Build \(ms(r.buildSeconds)) · " : r.usedCachedBuild ? "Reused build · " : "")Run \(ms(r.runSeconds))\(r.peakMemory > 0 ? " · \(bytes(r.peakMemory)) peak" : "")").fixedSize()
+    }
+    @ViewBuilder private func footerPrev(_ r: RunResult) -> some View {
+        if let p = s.previousResult, p.stdout != r.stdout, !p.stdout.isEmpty, p.stdout.count < 40 { Text("Before: \(p.stdout.trimmingCharacters(in: .whitespacesAndNewlines))").lineLimit(1) }
+    }
+    private func copyButton(_ r: RunResult) -> some View {
+        Button { NSPasteboard.general.clearContents(); NSPasteboard.general.setString(r.stdout, forType: .string); app.toast = "Output copied." } label: { Image(systemName: "doc.on.doc") }.buttonStyle(BareButton()).accessibilityLabel("Copy output").help("Copy output")
     }
 }
 

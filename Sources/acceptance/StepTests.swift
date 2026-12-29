@@ -5,7 +5,7 @@ import MasteryCore
 func showSteps(_ lang: String, _ key: String) async {
     let src = VisualExample.list(lang).first { $0.key == key }?.source ?? (try? String(contentsOfFile: key, encoding: .utf8)) ?? ""
     let began = Date(); guard let t = await TraceEngine.record(RunRequest(language: lang, source: src, stdin: .text("5\n"))) else { print("no trace"); return }
-    print(t.result.verdict, t.result.note ?? "", "\(t.steps.count) steps", String(format: "%.2fs", Date().timeIntervalSince(began)))
+    print(t.result.verdict, t.result.note, "\(t.steps.count) steps", String(format: "%.2fs", Date().timeIntervalSince(began)))
     for (i, s) in t.steps.prefix(400).enumerated() { print(s.event.prefix(4), "L\(s.line)", "d\(s.depth) f\(s.frame)", s.function, s.variables.sorted { $0.key < $1.key }.map { "\($0.key)=\($0.value.rows.map { "\($0)" } ?? $0.value.text)\($0.value.identity.map { "#\($0)" } ?? "")" }.joined(separator: " "), s.returned.map { "→\($0.text)" } ?? "", s.exception ?? "", "|", t.narration(at: i)) }
     print("OUT", t.output.debugDescription, "ERR", t.result.stderr.prefix(600), t.result.buildLog.prefix(1500), t.truncated ?? "")
 }
@@ -21,7 +21,7 @@ func stepping() async {
                 let support = TraceEngine.support(e.language)
                 guard let t = support == .example ? e.illustration() : await TraceEngine.record(RunRequest(language: e.language, source: e.source)) else { await g.check("\(e.id) plays", false, "no trace"); return }
                 let label = support == .example ? Provenance.illustration : support == .structure ? .structure : .observed
-                await g.check("\(e.id) plays and says where it comes from", t.steps.count > 3 && t.provenance == label && t.result.verdict == .passed, "\(t.steps.count) steps, \(t.result.verdict) \(t.result.note ?? "") \(t.result.stderr.prefix(300)) \(t.result.buildLog.prefix(500))")
+                await g.check("\(e.id) plays and says where it comes from", t.steps.count > 3 && t.provenance == label && t.result.verdict == .passed, "\(t.steps.count) steps, \(t.result.verdict) \(t.result.note) \(t.result.stderr.prefix(300)) \(t.result.buildLog.prefix(500))")
                 let lines = e.source.split(separator: "\n", omittingEmptySubsequences: false).count
                 await g.check("\(e.id) every step has a real line and a sentence", t.steps.indices.allSatisfy { (1...lines).contains(t.steps[$0].line) && !t.narration(at: $0).isEmpty })
                 let story = TraceStory(t, language: e.language), scenes = t.steps.indices.map { story.scene(at: $0) }
@@ -68,7 +68,7 @@ func steppingDeep() async {
             group.addTask {
                 guard let t = await TraceEngine.record(RunRequest(language: w.1, source: w.2, stdin: .text(w.3.i)), maxEvents: 3000) else { await g.check("\(w.0) \(w.1)", false, "no trace"); return }
                 let a = words(t.output), b = words(w.3.o)
-                await g.check("\(w.0) in \(w.1) records and still gives its answer", t.steps.count > 2 && (t.truncated == nil ? a == b : a.count <= b.count), "\(t.steps.count) steps, \(t.result.verdict) got \(a.prefix(8)) want \(b.prefix(8)) \(t.result.note ?? "") \(t.result.stderr.prefix(200)) \(t.result.buildLog.prefix(400))")
+                await g.check("\(w.0) in \(w.1) records and still gives its answer", t.steps.count > 2 && (t.truncated == nil ? a == b : a.count <= b.count), "\(t.steps.count) steps, \(t.result.verdict) got \(a.prefix(8)) want \(b.prefix(8)) \(t.result.note) \(t.result.stderr.prefix(200)) \(t.result.buildLog.prefix(400))")
                 let names = Set(t.steps.flatMap { $0.variables.keys }); total.update { $0 += 1 }; if names.count < 2 { bare.update { $0.append("\(w.0) \(w.1)") } }
             }
         }

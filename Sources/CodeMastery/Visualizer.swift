@@ -79,20 +79,20 @@ enum VizLens: String, CaseIterable { case values = "Values", path = "Path", call
             use(t, andPlay ? 0 : at, andPlay); return
         }
         busy = true
-        job = Task {
+        job = Task { [weak self] in
             let t = await TraceEngine.record(RunRequest(session: "visualizer", document: "visualizer", language: lang, source: src, stdin: input.isEmpty ? .none : .text(input), trusted: ok), maxEvents: 3000)
-            guard !Task.isCancelled else { return }; busy = false
-            guard let t else { clear(); problem = ok ? ("\(name) is not on this Mac", "Its compiler or runtime was not found, so the program cannot run. Languages shows what to add.", ("See languages", { [weak self] in self?.app.route = .languages })) : ("This program has not been trusted yet", "Run it once in the Playground and say yes there. Then it can be recorded.", ("Go to the Playground", { [weak self] in self?.app.route = .playground })); return }
+            guard !Task.isCancelled, let me = self else { return }; me.busy = false
+            guard let t else { me.clear(); me.problem = ok ? ("\(me.name) is not on this Mac", "Its compiler or runtime was not found, so the program cannot run. Languages shows what to add.", ("See languages", { [weak self] in self?.app.route = .languages })) : ("This program has not been trusted yet", "Run it once in the Playground and say yes there. Then it can be recorded.", ("Go to the Playground", { [weak self] in self?.app.route = .playground })); return }
             if t.steps.isEmpty {
-                let d = t.result.diagnostics.first { $0.severity == .error } ?? t.result.diagnostics.first; clear()
-                editor.view.marks = Dictionary(t.result.diagnostics.map { ($0.line, $0.severity) }, uniquingKeysWith: { a, _ in a })
+                let d = t.result.diagnostics.first { $0.severity == .error } ?? t.result.diagnostics.first; me.clear()
+                me.editor.view.marks = Dictionary(t.result.diagnostics.map { ($0.line, $0.severity) }, uniquingKeysWith: { a, _ in a })
                 let said = d.map { "Line \($0.line): \($0.message)" } ?? (t.result.note.isEmpty ? String(t.result.stderr.prefix(300)) : t.result.note)
                 // The program worked and only the recording is empty, so the way out is to record it again.
-                if t.result.verdict == .passed { problem = ("No steps were recorded", said, ("Try again", { [weak self] in self?.record(andPlay: true) })) }
-                else { problem = (t.result.verdict == .compileError ? "It does not build yet" : "Nothing ran", said, nil) }
+                if t.result.verdict == .passed { me.problem = ("No steps were recorded", said, ("Try again", { [weak self] in self?.record(andPlay: true) })) }
+                else { me.problem = (t.result.verdict == .compileError ? "It does not build yet" : "Nothing ran", said, nil) }
                 return
             }
-            use(t, andPlay || !had ? 0 : at, andPlay)
+            me.use(t, andPlay || !had ? 0 : at, andPlay)
         }
     }
     func cancel() { job?.cancel(); busy = false }

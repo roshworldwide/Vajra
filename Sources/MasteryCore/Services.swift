@@ -62,7 +62,7 @@ public actor LanguageServer {
         guard let tool = await ToolLocator.shared.locate(ToolSpec(cmd[0], ["--version"])) else { state = .unavailable("`\(cmd[0])` is not installed. Basic editing still works."); return }
         guard peer == nil else { return }
         state = .starting
-        let dir = Paths.ensure(Paths.caches.appending(path: "lsp/\(language)-\(UUID().uuidString.prefix(6))")); folder = dir
+        let dir = Paths.ensure(Paths.caches.appending(path: "lsp/\(language)-\(UUID().uuidString.prefix(6))")).resolvingSymlinksInPath(); folder = dir
         var file = dir.appending(path: a.fileName)
         if language == "rust" {
             Paths.ensure(dir.appending(path: "src")); file = dir.appending(path: "src/main.rs")
@@ -93,7 +93,7 @@ public actor LanguageServer {
         if let id = m["id"] as? Int, m["method"] == nil {
             let r = m["result"].flatMap { try? JSONSerialization.data(withJSONObject: $0, options: .fragmentsAllowed) }.map { String(decoding: $0, as: UTF8.self) }
             waiting.removeValue(forKey: id)?.resume(returning: r)
-        } else if m["method"] as? String == "textDocument/publishDiagnostics", let p = m["params"] as? [String: Any], p["uri"] as? String == uri {
+        } else if m["method"] as? String == "textDocument/publishDiagnostics", let p = m["params"] as? [String: Any], sameURI(p["uri"] as? String) {
             diagnostics = (p["diagnostics"] as? [[String: Any]] ?? []).compactMap { x in
                 guard let r = x["range"] as? [String: Any], let s = r["start"] as? [String: Int] else { return nil }
                 let v = x["severity"] as? Int ?? 1
@@ -132,15 +132,22 @@ public actor LanguageServer {
         guard state == .ready, let r = await request("textDocument/hover", at(o)), let j = json(r) as? [String: Any] else { return nil }
         return (j["contents"] as? [String: Any])?["value"] as? String ?? j["contents"] as? String
     }
+    private func sameURI(_ other: String?) -> Bool {
+        guard let other else { return false }
+        if other == uri { return true }
+        guard let a = URL(string: other), let b = URL(string: uri), a.isFileURL, b.isFileURL else { return false }
+        return a.resolvingSymlinksInPath().standardizedFileURL.path == b.resolvingSymlinksInPath().standardizedFileURL.path
+    }
     public func definition(at o: Int) async -> (line: Int, column: Int)? {
         guard state == .ready, let r = await request("textDocument/definition", at(o)), let j = json(r) else { return nil }
         let x = (j as? [[String: Any]])?.first ?? j as? [String: Any]
-        guard let u = x?["uri"] as? String ?? x?["targetUri"] as? String, u == uri, let s = ((x?["range"] ?? x?["targetSelectionRange"]) as? [String: Any])?["start"] as? [String: Int] else { return nil }
+        guard sameURI(x?["uri"] as? String ?? x?["targetUri"] as? String), let s = ((x?["range"] ?? x?["targetSelectionRange"]) as? [String: Any])?["start"] as? [String: Int] else { return nil }
         return ((s["line"] ?? 0) + 1, (s["character"] ?? 0) + 1)
     }
     public func rename(at o: Int, to n: String) async -> [(range: (Int, Int, Int, Int), text: String)] {
         guard state == .ready, let r = await request("textDocument/rename", at(o).merging(["newName": n]) { $1 }), let j = json(r) as? [String: Any] else { return [] }
-        let edits = (j["changes"] as? [String: [[String: Any]]])?[uri] ?? (j["documentChanges"] as? [[String: Any]])?.flatMap { $0["edits"] as? [[String: Any]] ?? [] } ?? []
+        let changes = (j["changes"] as? [String: [[String: Any]]])?.first { sameURI($0.key) }?.value
+        let edits = changes ?? (j["documentChanges"] as? [[String: Any]])?.first { sameURI(($0["textDocument"] as? [String: Any])?["uri"] as? String) }?["edits"] as? [[String: Any]] ?? []
         return edits.compactMap { e in guard let g = e["range"] as? [String: [String: Int]], let a = g["start"], let b = g["end"] else { return nil }; return ((a["line"]!, a["character"]!, b["line"]!, b["character"]!), e["newText"] as? String ?? "") }
     }
 }

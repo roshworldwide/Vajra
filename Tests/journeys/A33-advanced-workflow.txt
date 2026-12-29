@@ -24,9 +24,10 @@ tap Try to break it
 wait 3000
 go mistakes
 expect Try the smallest case by hand
+finish
 go arena
 sub arena Proof studio
-expect Prove it
+expect True for every legal input?
 days 8
 go review
 wait 500

@@ -29,7 +29,7 @@ struct StudioSplit: View {
     @Bindable var s: Studio
     var exercise: Exercise?
     /// Narrower than this, the result goes below the code.
-    static let side: CGFloat = 720
+    nonisolated static let side: CGFloat = 720
     @State private var drag: Double?
     var body: some View {
         GeometryReader { g in

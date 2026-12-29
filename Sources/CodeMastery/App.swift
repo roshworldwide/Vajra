@@ -284,7 +284,7 @@ enum SelfCheck {
     static func shot(_ path: String) {
         guard let w = window, let v = w.contentView else { print("no window"); return }
         typealias F = @convention(c) (CGRect, UInt32, UInt32, UInt32) -> Unmanaged<CGImage>?
-        if w.occlusionState.contains(.visible), let h = dlopen(nil, RTLD_NOW), let p = dlsym(h, "CGWindowListCreateImage"), let i = unsafeBitCast(p, to: F.self)(.null, 8, UInt32(w.windowNumber), 1)?.takeRetainedValue() {
+        if w.occlusionState.contains(.visible), let h = dlopen(nil, RTLD_NOW), let p = dlsym(h, "CGWindowListCreateImage"), let i = unsafeBitCast(p, to: F.self)(.null, 8, UInt32(w.windowNumber), 1)?.takeRetainedValue(), i.width >= Int(w.frame.width) {
             try? NSBitmapImageRep(cgImage: i).representation(using: .png, properties: [:])?.write(to: URL(filePath: path)); print("shot \(path) \(i.width)x\(i.height)")
         } else if let r = v.bitmapImageRepForCachingDisplay(in: v.bounds) {
             v.layoutSubtreeIfNeeded(); v.cacheDisplay(in: v.bounds, to: r)
