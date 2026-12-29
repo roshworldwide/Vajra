@@ -63,6 +63,8 @@ struct StudioHeader: View {
     @State private var versions = false
     @State private var naming = false
     @State private var name = ""
+    @State private var renamingSymbol = false
+    @State private var newSymbol = ""
     var body: some View {
         HStack(spacing: 14) {
             if let e = exercise {
@@ -88,8 +90,17 @@ struct StudioHeader: View {
                 Button("Compare languages") { app.tabs["reference"] = "Side by side"; app.route = .reference }
                 Button("Format") { s.format() }
                 Button("Debug") { s.debug() }
+                Divider()
+                Button("Find all uses") { s.findReferences() }
+                Button("Parameter hints") { s.showSignature() }
+                Button("Suggested fixes") { s.loadFixes() }
+                Button("Rename symbol…") { newSymbol = s.editor.view.wordPrefix(); renamingSymbol = true }
+                Divider()
                 Button("Versions…") { versions = true }
-                if exercise == nil { Button("Rename…") { name = s.doc.title; naming = true } }
+                if exercise == nil {
+                    Button("Rename…") { name = s.doc.title; naming = true }
+                    Button("Move tab to its own window") { app.detach(s.doc.id) }
+                }
                 Divider()
                 Button(app.settings.inspectorRight ? "Put result below" : "Put result on the right") { app.settings.inspectorRight.toggle() }
                 if let p = s.doc.path { Button("Reveal in Finder") { NSWorkspace.shared.activateFileViewerSelecting([URL(filePath: p)]) } }
@@ -100,6 +111,7 @@ struct StudioHeader: View {
         .sheet(isPresented: $versions) { VersionsSheet(s: s) }
         .alert("Run with arguments", isPresented: $asking) { TextField("First second \"third one\"", text: $arguments); Button("Run") { Task { await s.execute(.manual, arguments: splitArguments(arguments)) } }; Button("Cancel", role: .cancel) {} } message: { Text("Quotes keep words together. Nothing is sent through a shell.") }
         .alert("Rename", isPresented: $naming) { TextField("Name", text: $name); Button("Rename") { if !name.isEmpty { s.doc.title = name; s.persist() } }; Button("Cancel", role: .cancel) {} }
+        .alert("Rename symbol", isPresented: $renamingSymbol) { TextField("New name", text: $newSymbol); Button("Preview") { s.prepareRename(to: newSymbol) }; Button("Cancel", role: .cancel) {} } message: { Text("Shows a diff before changing your code.") }
     }
 }
 /// Splits on spaces outside quotes. The pieces go to the program as an array.
@@ -117,6 +129,7 @@ struct RunButton: View {
     }
 }
 struct DocTabs: View {
+    @Environment(AppModel.self) private var app
     @Bindable var s: Studio
     var body: some View {
         ScrollView(.horizontal) {
@@ -129,6 +142,7 @@ struct DocTabs: View {
         }.scrollIndicators(.never).scrollClipDisabled(false)
     }
     struct DocTab: View {
+        @Environment(AppModel.self) private var app
         @Bindable var s: Studio; let d: Doc
         @State private var hover = false
         var body: some View {
@@ -139,6 +153,10 @@ struct DocTabs: View {
                 }.buttonStyle(BareButton(active: on))
                 if hover && s.tabs.count > 1 { Button { s.close(d.id) } label: { Image(systemName: "xmark").font(.system(size: 9, weight: .bold)).frame(width: 16, height: 20) }.buttonStyle(BareButton()).accessibilityLabel("Close \(d.title)") }
             }.onHover { hover = $0 }.accessibilityAddTraits(on ? .isSelected : [])
+                .contextMenu {
+                    Button("Move to its own window") { app.detach(d.id) }
+                    if s.tabs.count > 1 { Button("Close") { s.close(d.id) } }
+                }
         }
     }
 }

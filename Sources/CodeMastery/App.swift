@@ -10,6 +10,9 @@ import SwiftUI
             .windowStyle(.hiddenTitleBar).defaultSize(width: 1360, height: 860)
             .commands { Menus(app: app) }
         SwiftUI.Settings { SettingsView().environment(app).frame(width: 760, height: 640).background(Ink.void).foregroundStyle(Ink.text).tint(Ink.ion).preferredColorScheme(app.settings.scheme) }
+        WindowGroup("Program", id: "doc", for: String.self) { $docID in
+            if let docID { DetachedDocView(docID: docID).environment(app).frame(minWidth: 640, minHeight: 420).background(Ink.void).foregroundStyle(Ink.text).tint(Ink.ion).preferredColorScheme(app.settings.scheme) }
+        }.defaultSize(width: 960, height: 640)
     }
 }
 final class Delegate: NSObject, NSApplicationDelegate {
@@ -38,6 +41,43 @@ struct WindowStyle: NSViewRepresentable {
     final class V: NSView { override func viewDidMoveToWindow() { guard let w = window else { return }; w.titlebarAppearsTransparent = true; w.titleVisibility = .hidden; w.styleMask.insert(.fullSizeContentView); w.isMovableByWindowBackground = false; w.backgroundColor = Ink.nsVoid; w.setFrameAutosaveName("main"); w.toolbar = nil; w.tabbingMode = .disallowed } }
     func makeNSView(context: Context) -> V { V() }
     func updateNSView(_ v: V, context: Context) {}
+}
+
+struct DetachedDocView: View {
+    @Environment(AppModel.self) private var app
+    @Environment(\.dismiss) private var dismiss
+    let docID: String
+    var body: some View {
+        let s = app.studio!
+        if let idx = s.docs.firstIndex(where: { $0.id == docID }) {
+            let d = s.docs[idx], r = s.results[docID]
+            VStack(spacing: 0) {
+                HStack(spacing: 12) {
+                    Text(d.title).font(Type.body(14, .semibold)).lineLimit(1)
+                    Text(LanguageRegistry.shared.adapter(d.language)?.name ?? d.language).font(Type.body(12)).foregroundStyle(Ink.third)
+                    Spacer()
+                    Button("Save") { s.saveDoc(docID) }.buttonStyle(QuietButton())
+                    Button("Put back") { app.reattach(docID); dismiss() }.buttonStyle(QuietButton())
+                    Button("Run") { s.runDoc(docID) }.buttonStyle(PrimaryButton())
+                }.padding(.horizontal, 18).frame(height: 50).hairline(.bottom)
+                HStack(spacing: 0) {
+                    EditorHost(controller: s.editor(docID)).frame(minWidth: 300, maxWidth: .infinity)
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Output").font(Type.body(13, .semibold)).foregroundStyle(Ink.second)
+                        if let r {
+                            if r.verdict != .passed { Label(r.verdict.title, systemImage: r.verdict.symbol).font(Type.body(13, .semibold)).foregroundStyle(Ink.fail) }
+                            ScrollView { Text(r.verdict == .compileError ? r.buildLog : r.stdout.isEmpty ? r.stderr : r.stdout).font(Type.code(app.settings.fontSize)).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }
+                        } else { EmptyNote(title: "Ready", detail: "Press Run to see output for this tab.") }
+                        Divider()
+                        Text("Input").font(Type.body(12, .semibold)).foregroundStyle(Ink.second)
+                        TextEditor(text: Binding(get: { s.docs.first { $0.id == docID }?.stdin ?? "" }, set: { val in s.change(docID) { $0.stdin = val } })).font(Type.code(13)).scrollContentBackground(.hidden).frame(height: 76).padding(6).background(RoundedRectangle(cornerRadius: 8).fill(Ink.fill)).accessibilityLabel("Program input")
+                    }.padding(16).frame(width: 300).hairline(.leading)
+                }
+            }
+        } else {
+            EmptyNote(title: "This tab was closed", detail: "Open another program from the main window.", action: ("Close window", { dismiss() }))
+        }
+    }
 }
 
 struct Menus: Commands {
@@ -85,6 +125,9 @@ struct Menus: Commands {
             Divider()
             Button("Explain Symbol") { s.tab = .explain; s.hover() }
             Button("Go to Definition") { s.definition() }.keyboardShortcut(K("definition"))
+            Button("Find All Uses") { s.findReferences() }
+            Button("Parameter Hints") { s.showSignature() }
+            Button("Suggested Fixes") { s.loadFixes() }
             Button("Format") { s.format() }.keyboardShortcut(K("format"))
             Button("Debug") { s.debug() }
         }
@@ -233,6 +276,8 @@ enum SelfCheck {
         case "palette": app.palette.toggle()
         case "sidebar": app.sidebar.toggle()
         case "threads": app.settings.thread = arg != "off"
+        case "uiscale": app.settings.uiScale = Double(arg) ?? 1.0
+        case "detach": app.detach(arg.isEmpty ? s.doc.id : arg)
         case "appearance": app.settings.appearance = arg
         case "welcomed": app.profile.set("welcomed", true)
         case "print": print("output=\(s.result?.stdout.trimmingCharacters(in: .newlines) ?? "nil") verdict=\(s.result?.verdict.rawValue ?? "nil") current=\(s.current) steps=\(s.trace?.steps.count ?? 0) step=\(s.step) route=\(app.route)"); fflush(stdout)

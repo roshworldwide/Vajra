@@ -1,6 +1,16 @@
 import Foundation
 import SQLite3
 
+/// Decides when live runs pause for thermal state, low memory, or battery, and reports why in plain words.
+public enum LivePauseState {
+    public static func reason(thermalSerious: Bool, lowMemory: Bool, pauseOnBattery: Bool, onBattery: Bool) -> String? {
+        if lowMemory { return "Live is paused while the Mac is short of memory." }
+        if thermalSerious { return "Live is paused while the Mac cools down." }
+        if pauseOnBattery && onBattery { return "Live is paused on battery." }
+        return nil
+    }
+}
+
 /// Compiles and runs one immutable request at a time per workspace, newest first.
 /// A newer request for the same document cancels the older one, so stale output can never arrive late.
 public actor Runner {

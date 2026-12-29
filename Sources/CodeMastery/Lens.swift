@@ -13,12 +13,28 @@ struct Lens: View {
     @State private var problem = true
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 18) {
-                if exercise != nil {
-                    Button { withAnimation(.settle) { problem = true } } label: { Text("Problem").font(Type.body(13, problem ? .semibold : .regular)).lineLimit(1).fixedSize().padding(.vertical, 6).overlay(alignment: .bottom) { if problem { Capsule(style: .circular).fill(Ink.ion).frame(height: 2) } } }.buttonStyle(BareButton(active: problem))
+            let tabSel = Binding<LensTab?>(get: { problem && exercise != nil ? nil : s.tab }, set: { if let t = $0 { s.tab = t }; problem = false })
+            let items = (exercise != nil ? [(Optional<LensTab>.none, "Problem")] : []) + LensTab.allCases.map { (Optional($0), $0.title) }
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 18) {
+                    if exercise != nil {
+                        Button { withAnimation(.settle) { problem = true } } label: { Text("Problem").font(Type.body(13, problem ? .semibold : .regular)).lineLimit(1).fixedSize().padding(.vertical, 6).overlay(alignment: .bottom) { if problem { Capsule(style: .circular).fill(Ink.ion).frame(height: 2) } } }.buttonStyle(BareButton(active: problem))
+                    }
+                    HStack(spacing: Type.scale > 1.1 ? 12 : 18) {
+                        ForEach(LensTab.allCases, id: \.self) { t in
+                            let on = !(problem && exercise != nil) && s.tab == t
+                            Button { withAnimation(.settle) { s.tab = t; problem = false } } label: {
+                                Text(t.title).font(Type.body(13, on ? .semibold : .regular)).lineLimit(1).fixedSize().padding(.vertical, 6)
+                                    .overlay(alignment: .bottom) { if on { Capsule(style: .circular).fill(Ink.ion).frame(height: 2) } }
+                            }.buttonStyle(BareButton(active: on)).accessibilityAddTraits(on ? .isSelected : [])
+                        }
+                    }
+                    Spacer(minLength: 0)
                 }
-                Tabs(items: LensTab.allCases.map { (Optional($0), $0.title) }, selection: Binding<LensTab?>(get: { problem && exercise != nil ? nil : s.tab }, set: { if let t = $0 { s.tab = t }; problem = false }), size: 13)
-                Spacer(minLength: 0)
+                HStack {
+                    Choose(label: "Panel", items: items, selection: tabSel)
+                    Spacer(minLength: 0)
+                }
             }.padding(.horizontal, 18).padding(.top, 2)
             Group {
                 if let e = exercise, problem { ProblemPane(s: s, e: e) }
@@ -203,16 +219,26 @@ struct SQLGrids: View {
 struct InputPane: View {
     @Bindable var s: Studio
     @State private var text = ""
+    @State private var loadNote = ""
+    @State private var loadBad = false
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("What the program reads").font(Type.body(13)).foregroundStyle(Ink.second)
             TextEditor(text: $text).font(Type.code(14)).scrollContentBackground(.hidden).padding(12).background(RoundedRectangle(cornerRadius: 12).fill(Ink.fill)).accessibilityLabel("Program input")
             HStack(spacing: 10) {
-                Button("Load a file…") { let p = NSOpenPanel(); if p.runModal() == .OK, let u = p.url, let t = try? String(contentsOf: u, encoding: .utf8) { text = t } }.buttonStyle(QuietButton())
+                Button("Load a file…") {
+                    let p = NSOpenPanel()
+                    guard p.runModal() == .OK, let u = p.url else { return }
+                    switch InputLoader.load(u) {
+                    case .success(let got): text = got.text; loadNote = got.note; loadBad = false
+                    case .failure(let err): loadNote = err.localizedDescription; loadBad = true
+                    }
+                }.buttonStyle(QuietButton())
                 Button("Keep as a test") { var c = s.cases; c.append(TestCase(name: "Case \(c.count + 1)", input: text, expected: s.current ? s.result?.stdout ?? "" : "")); s.setCases(c); s.tab = .tests }.buttonStyle(QuietButton())
                 Spacer(); Text(text.isEmpty ? "No input" : "\(text.split(separator: "\n", omittingEmptySubsequences: false).count) lines").font(Type.body(12)).foregroundStyle(Ink.third)
             }
-        }.padding(20).onAppear { text = s.doc.stdin }.onChange(of: text) { if text != s.doc.stdin { s.setInput(text) } }.onChange(of: s.activeID) { text = s.doc.stdin }
+            if !loadNote.isEmpty { Text(loadNote).font(Type.body(12)).foregroundStyle(loadBad ? Ink.fail : Ink.second).fixedSize(horizontal: false, vertical: true) }
+        }.padding(20).onAppear { text = s.doc.stdin }.onChange(of: text) { if text != s.doc.stdin { s.setInput(text) } }.onChange(of: s.activeID) { text = s.doc.stdin; loadNote = ""; loadBad = false }
     }
 }
 struct TestsPane: View {
@@ -220,9 +246,31 @@ struct TestsPane: View {
     @Bindable var s: Studio
     @State private var open: String?
     @State private var list: [TestCase] = []
+    @State private var ioNote = ""
+    @State private var ioBad = false
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack { if let r = s.suites[s.doc.id] { SuiteLine(r: r, total: list.count { $0.enabled }) } else { Text(list.isEmpty ? "" : "\(list.count) \(list.count == 1 ? "test" : "tests")").foregroundStyle(Ink.second) }; Spacer(); Button("Add") { let c = TestCase(name: "Case \(list.count + 1)", input: s.doc.stdin, expected: ""); list.append(c); open = c.id; save() }.buttonStyle(QuietButton()); Button("Run all") { s.runTests() }.buttonStyle(QuietButton(tint: Ink.ion)).disabled(list.isEmpty || s.testing) }.font(Type.body(13)).padding(.horizontal, 20).padding(.vertical, 12)
+            HStack(spacing: 8) {
+                if let r = s.suites[s.doc.id] { SuiteLine(r: r, total: list.count { $0.enabled }) } else { Text(list.isEmpty ? "" : "\(list.count) \(list.count == 1 ? "test" : "tests")").foregroundStyle(Ink.second).lineLimit(1) }
+                Spacer(minLength: 4)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 8) {
+                        Button("Import…") { importCases() }.buttonStyle(BareButton())
+                        Button("Export…") { exportCases() }.buttonStyle(BareButton()).disabled(list.isEmpty)
+                        Button("Add") { let c = TestCase(name: "Case \(list.count + 1)", input: s.doc.stdin, expected: ""); list.append(c); open = c.id; save() }.buttonStyle(QuietButton())
+                        Button("Run all") { s.runTests() }.buttonStyle(QuietButton(tint: Ink.ion)).disabled(list.isEmpty || s.testing)
+                    }
+                    HStack(spacing: 6) {
+                        Menu {
+                            Button("Import tests…") { importCases() }
+                            Button("Export tests…") { exportCases() }.disabled(list.isEmpty)
+                        } label: { Image(systemName: "ellipsis.circle").frame(width: 24, height: 24) }.menuStyle(.button).buttonStyle(BareButton()).menuIndicator(.hidden).fixedSize().menuName("Import or export tests")
+                        Button("Add") { let c = TestCase(name: "Case \(list.count + 1)", input: s.doc.stdin, expected: ""); list.append(c); open = c.id; save() }.buttonStyle(QuietButton())
+                        Button("Run all") { s.runTests() }.buttonStyle(QuietButton(tint: Ink.ion)).disabled(list.isEmpty || s.testing)
+                    }
+                }
+            }.font(Type.body(13)).padding(.horizontal, 20).padding(.vertical, 12)
+            if !ioNote.isEmpty { Text(ioNote).font(Type.body(12)).foregroundStyle(ioBad ? Ink.fail : Ink.second).padding(.horizontal, 20).padding(.bottom, 8).fixedSize(horizontal: false, vertical: true) }
             if list.isEmpty { EmptyNote(title: "No tests yet", detail: "A test is an input and the answer you expect. Add the smallest one first, such as an empty list or a limit of 0.") }
             else {
                 ScrollView { LazyVStack(alignment: .leading, spacing: 2) { ForEach($list) { $c in
@@ -243,6 +291,18 @@ struct TestsPane: View {
         }.onAppear { list = s.cases }.onChange(of: s.activeID) { list = s.cases }.onChange(of: list) { save() }
     }
     private func save() { if list != s.cases { s.setCases(list) } }
+    private func exportCases() {
+        let p = NSSavePanel(); p.nameFieldStringValue = "\(s.doc.title.replacingOccurrences(of: " ", with: "_").lowercased())_tests.json"
+        guard p.runModal() == .OK, let u = p.url else { return }
+        do { try TestCaseIO.save(list, to: u); ioNote = "Exported \(list.count) \(list.count == 1 ? "case" : "cases") to \(u.lastPathComponent)."; ioBad = false }
+        catch { ioNote = "Could not export tests: \(error.localizedDescription)"; ioBad = true }
+    }
+    private func importCases() {
+        let p = NSOpenPanel(); p.allowsMultipleSelection = false; p.canChooseDirectories = false
+        guard p.runModal() == .OK, let u = p.url else { return }
+        do { let loaded = try TestCaseIO.load(u); list = loaded; save(); ioNote = "Imported \(loaded.count) \(loaded.count == 1 ? "case" : "cases") from \(u.lastPathComponent)."; ioBad = false }
+        catch { ioNote = error.localizedDescription; ioBad = true }
+    }
 }
 struct CaseField: View { let title: String; @Binding var text: String
     var body: some View { VStack(alignment: .leading, spacing: 4) { Text(title).font(Type.body(12)).foregroundStyle(Ink.second); TextEditor(text: $text).font(Type.code(13)).scrollContentBackground(.hidden).frame(minHeight: 44, maxHeight: 120).padding(6).background(RoundedRectangle(cornerRadius: 8).fill(Ink.fill)).accessibilityLabel(title) } } }
@@ -256,6 +316,55 @@ struct ExplainPane: View {
     @Bindable var s: Studio
     var body: some View {
         if app.restricted { EmptyNote(title: "Closed during an exam", detail: "Explanations come back when you finish.") }
+        else if let rp = s.renamePreview {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Rename to “\(rp.new)” (\(rp.edits.count) \(rp.edits.count == 1 ? "change" : "changes"))").font(Type.display(18, .regular)).padding(.horizontal, 20).padding(.top, 16)
+                DiffView(old: rp.before, new: rp.after)
+                HStack(spacing: 12) {
+                    Button("Apply rename") { s.applyRename() }.buttonStyle(PrimaryButton())
+                    Button("Cancel") { s.renamePreview = nil }.buttonStyle(QuietButton())
+                    Text("Undo brings the old name back.").font(Type.body(12)).foregroundStyle(Ink.third)
+                }.padding(.horizontal, 20).padding(.bottom, 16)
+            }
+        }
+        else if !s.codeFixes.isEmpty {
+            ScrollView { VStack(alignment: .leading, spacing: 14) {
+                Text("Suggested fixes").font(Type.display(18, .regular))
+                ForEach(s.codeFixes) { fix in
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) { Text(fix.title).font(Type.body(14, .medium)); Text("\(fix.edits.count) \(fix.edits.count == 1 ? "edit" : "edits")").font(Type.body(12)).foregroundStyle(Ink.third) }
+                        Spacer()
+                        Button("Apply") { s.applyFix(fix) }.buttonStyle(QuietButton(tint: Ink.ion))
+                    }
+                }
+                Button("Close") { s.codeFixes = [] }.buttonStyle(BareButton())
+            }.padding(24).frame(maxWidth: .infinity, alignment: .leading) }
+        }
+        else if let sig = s.signature {
+            ScrollView { VStack(alignment: .leading, spacing: 12) {
+                Text("Parameter hints").font(Type.body(12, .semibold)).foregroundStyle(Ink.second)
+                Text(sig.label).font(Type.code(14)).textSelection(.enabled)
+                if !sig.parameters.isEmpty {
+                    VStack(alignment: .leading, spacing: 4) {
+                        ForEach(Array(sig.parameters.enumerated()), id: \.offset) { i, p in
+                            Text("\(i + 1). \(p)").font(Type.code(12.5)).foregroundStyle(i == sig.activeParameter ? Ink.ion : Ink.second)
+                        }
+                    }
+                }
+                if !sig.documentation.isEmpty { Text(sig.documentation).font(Type.body(13)).foregroundStyle(Ink.second) }
+                Button("Close") { s.signature = nil }.buttonStyle(QuietButton())
+            }.padding(24).frame(maxWidth: .infinity, alignment: .leading) }
+        }
+        else if !s.references.isEmpty {
+            ScrollView { VStack(alignment: .leading, spacing: 10) {
+                HStack { Text("\(s.references.count) \(s.references.count == 1 ? "use" : "uses")").font(Type.display(18, .regular)); Spacer(); Button("Close") { s.references = [] }.buttonStyle(BareButton()) }
+                ForEach(s.references) { r in
+                    Button { s.editor.reveal(line: r.line); s.focusEditor() } label: {
+                        HStack(spacing: 12) { Text("Line \(r.line)").font(Type.code(12)).foregroundStyle(Ink.ion).frame(width: 58, alignment: .leading); Text(r.preview).font(Type.code(12.5)).lineLimit(1) }
+                    }.buttonStyle(RowButton())
+                }
+            }.padding(24).frame(maxWidth: .infinity, alignment: .leading) }
+        }
         else if let h = s.hoverText { ScrollView { VStack(alignment: .leading, spacing: 12) { Markdown(h); Button("Close") { s.hoverText = nil }.buttonStyle(QuietButton()) }.padding(24).frame(maxWidth: .infinity, alignment: .leading) } }
         else if let r = s.result, r.verdict != .passed {
             let ds = r.diagnostics

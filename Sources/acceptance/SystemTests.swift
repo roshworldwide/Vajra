@@ -59,6 +59,22 @@ func a08() async {
     if case .success(let ok) = await TestLab.check(checker, input: "10", output: "4 6", expected: "5 5") { await g.check("another right answer passes the checker", ok) } else { await g.check("checker ran", false) }
     if case .success(let ok) = await TestLab.check(checker, input: "10", output: "4 7", expected: "5 5") { await g.check("a wrong answer fails the checker", !ok) } else { await g.check("checker ran", false) }
     let gen = "lambda rng, i: f\"{rng.randint(1, 999)}\\n\"", a = await StressLab.generate(gen, seeds: 5..<9, oracle: sum), b = await StressLab.generate(gen, seeds: 5..<9, oracle: sum); await g.check("the same seeds give the same cases", a.map(\.input) == b.map(\.input) && a.count == 4)
+    let ioDir = scratch("testio"), ioFile = ioDir.appending(path: "cases.json")
+    let sample = [TestCase(id: "t1", name: "Small", input: "2 3\n", expected: "5\n", comparison: .lines), TestCase(id: "t2", name: "Float", input: "1\n", expected: "1.0\n", comparison: .floating, enabled: false)]
+    do {
+        try TestCaseIO.save(sample, to: ioFile)
+        let back = try TestCaseIO.load(ioFile)
+        await g.equal("exported test cases load back identical", back, sample)
+    } catch { await g.check("exported test cases load back identical", false, error.localizedDescription) }
+    var threwBad = false; do { _ = try TestCaseIO.decode(Data("{not json".utf8)) } catch { threwBad = true }
+    await g.check("a broken test file is rejected", threwBad)
+    var threwVer = false; do { _ = try TestCaseIO.decode(Data("{\"version\":99,\"cases\":[]}".utf8)) } catch { threwVer = true }
+    await g.check("an unknown test file version is rejected", threwVer)
+    var threwEmpty = false; do { _ = try TestCaseIO.decode(Data("{\"version\":1,\"cases\":[]}".utf8)) } catch { threwEmpty = true }
+    await g.check("an empty test file list is rejected", threwEmpty)
+    if let dup = try? TestCaseIO.decode(Data("{\"version\":1,\"cases\":[{\"id\":\"x\",\"name\":\"A\",\"input\":\"\",\"expected\":\"\",\"comparison\":\"lines\",\"enabled\":true,\"pinned\":false,\"hidden\":false},{\"id\":\"x\",\"name\":\"B\",\"input\":\"\",\"expected\":\"\",\"comparison\":\"lines\",\"enabled\":true,\"pinned\":false,\"hidden\":false}]}".utf8)) {
+        await g.check("duplicate test ids are repaired on import", dup.count == 2 && dup[0].id != dup[1].id)
+    } else { await g.check("duplicate test ids are repaired on import", false) }
 }
 
 func a11() async {

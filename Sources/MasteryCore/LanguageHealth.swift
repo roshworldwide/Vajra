@@ -87,8 +87,12 @@ public struct ProjectPlan: Sendable, Equatable, Identifiable {
     public var fingerprint: String { digest(folder.resolvingSymlinksInPath().path + "\n" + ((try? String(contentsOf: folder.appending(path: marker), encoding: .utf8)) ?? "")) }
     /// A project's own virtual environment is used when it has one.
     public func executable(_ found: String) -> String { let v = folder.appending(path: ".venv/bin/python3").path; return tool == "python3" && FileManager.default.isExecutableFile(atPath: v) ? v : found }
-    public func process(_ a: Action, tool path: String) -> SupervisedProcess {
+    public func process(_ a: Action, tool path: String, pytest: String? = nil) -> SupervisedProcess {
         var e = ToolLocator.baseEnvironment; e["CARGO_NET_OFFLINE"] = "true"; e["GOFLAGS"] = "-mod=mod"; e["GOPROXY"] = "off"; e["GOTOOLCHAIN"] = "local"; e["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1"; e["DOTNET_NOLOGO"] = "1"
+        if tool == "python3", a.arguments == ["-m", "pytest"], let pytest {
+            let vpy = folder.appending(path: ".venv/bin/pytest").path
+            return SupervisedProcess(ProcessSpec(FileManager.default.isExecutableFile(atPath: vpy) ? vpy : pytest, [], environment: e, directory: folder, wall: 300, outputLimit: 4 << 20))
+        }
         return SupervisedProcess(ProcessSpec(executable(path), a.arguments, environment: e, directory: folder, wall: 300, outputLimit: 4 << 20))
     }
 }

@@ -128,7 +128,20 @@ public struct Highlighter: Sendable {
         guard p.count >= 1 else { return [] }
         let l = p.lowercased()
         var count: [String: Int] = [:]
-        for m in text.matches(of: /[A-Za-z_][A-Za-z0-9_]{2,}/) { count[String(m.0), default: 0] += 1 }
+        let bytes = Array(text.utf8), n = bytes.count
+        var i = 0
+        while i < n {
+            let b = bytes[i]
+            if (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || b == 95 {
+                var j = i + 1
+                while j < n {
+                    let c = bytes[j]
+                    if (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || (c >= 48 && c <= 57) || c == 95 { j += 1 } else { break }
+                }
+                if j - i >= 3 { count[String(decoding: bytes[i..<j], as: UTF8.self), default: 0] += 1 }
+                i = j
+            } else { i += 1 }
+        }
         count[p] = nil
         let own = count.filter { $0.key.lowercased().hasPrefix(l) }.sorted { ($1.value, $0.key) < ($0.value, $1.key) }.map(\.key)
         let lib = (Self.library[language] ?? []).filter { $0.lowercased().hasPrefix(l) }

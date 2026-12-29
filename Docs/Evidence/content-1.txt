@@ -1,0 +1,4 @@
+{'lessons': 162, 'exercises': 338, 'labs': 72, 'projects': 10}  verified=582  errors=0  warnings=0
+wrote Resources/content
+{'misconceptions': 45, 'glossary': 129, 'reference': 34, 'placement': 16, 'incidents': 6, 'briefs': 8, 'interviews': 8, 'patches': 12, 'bridges': 10, 'week': 7, 'plan': 28, 'interactive': 6, 'claims': 42} 0 errors
+wrote extras.json

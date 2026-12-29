@@ -1,39 +1,44 @@
 # Status
 
-29 December 2026, version 3.0.0 with the Thread interface.
+29 December 2026, version 3.0.0 with the Thread interface (`thread-mac` branch).
 
-**In one sentence:** the source is complete enough to build, its engine was tested on a Windows PC, and the app with the new interface still has to be built and opened on the Mac for the first time.
+**In one sentence:** the app is built, tested, measured, and pictured on this MacBook Air M3 with zero test failures (`1446` passed, `0` failed, `24` skipped), and it is waiting for the owner's yes before its first install to `Code Mastery.app`.
+
+Status labels used here: **tested on this Mac**, **built but not tested**, **a tool is missing**, **not supported**, **not finished**.
 
 ## What is true today
 
 | Question | Answer |
 |---|---|
-| Has the new interface been seen running? | **No.** A Mac is needed. The preview page is a drawing that uses real recordings |
-| Has the current source been compiled? | The engine and its tests, on Windows. **Not the app** |
-| Did an earlier version pass its tests on the Mac? | Yes: 1326 passed, 4 failed, 17 skipped. All four failures are one Java recording |
-| Is anything published or signed with a paid identity? | No |
+| Has the Thread interface been built and seen running on this Mac? | **Yes** — 13 real sample-data pictures saved in [Pictures/](Pictures/) |
+| Did all automatic checks pass on this Mac? | **Yes** — `1446` passed, `0` failed, `24` skipped ([Evidence/acceptance-4.txt](Evidence/acceptance-4.txt)) |
+| Did all window journeys and the smoke test pass? | **Yes** — 8/8 journeys ([Evidence/journeys-3.txt](Evidence/journeys-3.txt)) and smoke ([Evidence/smoke-3.txt](Evidence/smoke-3.txt)) |
+| Did the speed and memory targets pass? | **Yes** — 5/5 release runs exited `0`, no crashes ([Evidence/perf-1.txt](Evidence/perf-1.txt)); run 1 idle was `1.82%` before settling, runs 2–5 were `0.04%–0.15%` |
+| Is `Code Mastery.app` installed beside `Shastra` yet? | **Not yet** — waiting for the owner's yes before running `Scripts/rebuild-and-open` |
+| Was `LiveCompiler` touched? | **No** — all 8 checksums match `Docs/Evidence/livecompiler-baseline.sha256` |
+| Is anything pushed, published, or signed with a paid identity? | **No** |
 
 ## Milestones
 
 | Milestone | State |
 |---|---|
-| G0 Preserve | Done. The older `LiveCompiler` project was not touched |
-| G1 Core, G2 Reliable practice | Passed on the Mac before the Thread interface. To be repeated on the current source |
-| G3 Teach | Lessons, hints and reviews are written and checked by machine |
-| G4 Expand | 33 languages that run, 15 of them proven on the Mac. Project folders for 12 kinds of build file |
-| G5 Understand | All screens written. Thread interface added. No look at the real window yet |
-| G6 Complete content | 162 lessons, 338 exercises, 72 labs, 10 projects |
-| G7 Ship | **Not done.** Needs the first Mac build, the window checks, measurements and real pictures |
+| G0 Preserve | **tested on this Mac** — `LiveCompiler` untouched, previous `Shastra` moved to `Shastra before Thread` |
+| G1 Core, G2 Reliable practice | **tested on this Mac** — `A01`–`A11`, `SNIP`, `smoke-3` |
+| G3 Teach | **tested on this Mac** — `A17`–`A23`, `A36`, `A37`, `PLAN`, journeys `A16` and `A35` |
+| G4 Expand | **tested on this Mac** for 16 installed languages; **a tool is missing** for 17 others, `cmake`, `dotnet`, `pyright-langserver`, `rust-analyzer`, and offline Maven/Gradle caches |
+| G5 Understand | **tested on this Mac** — Thread interface, Visualizer (`23` demos), real pictures saved |
+| G6 Complete content | **tested on this Mac** — `162` lessons, `338` exercises, `72` labs, `10` projects verified (`0` errors, `0` warnings) |
+| G7 Ship (local build) | **not finished** — automated checks, pictures, and measurements are done; first install (`Scripts/rebuild-and-open`), manual VoiceOver check, beginner tryout, and Wi-Fi-off check remain for the owner |
 
-## Known gaps
+## Open gaps and honest limits
 
-1. The app has not been built on the Mac since the interface changed.
-2. Java recordings may still come back empty. Look at `Scripts/test STEP`.
-3. The debugger has never been checked by a machine. The new group `SERV` does it, on a Mac with Developer Mode on (`DevToolsSecurity -enable`). Its other half, editor help for C++, passed on the PC.
-4. Not in the app: importing or exporting test cases, moving a tab into its own window, and larger text outside the editor.
-5. Editor help does not list uses, show parameter hints, suggest fixes or rename.
-6. Live running does not watch memory pressure.
-7. Increase Contrast has no colours of its own. Nobody has tried the app by hand with VoiceOver.
-8. No saved speed or memory measurements. No walk-through with a real beginner.
+- **First install pending:** `Code Mastery.app` has not been installed yet. It stays inside `.build/bundle/Code Mastery.app` until the owner says yes.
+- **Debugger check (`SERV`):** **not finished** on this Mac because Developer Mode is off (`DevToolsSecurity -enable` needs the owner's password).
+- **Missing language tools and caches:** **a tool is missing** for 17 languages in `A13`, `cmake`, `dotnet`, `pyright-langserver`, and the `rust-analyzer` rustup component. Maven and Gradle are installed, but have no offline caches (`~/.m2/repository`, `~/.gradle/caches`) and downloads stay off.
+- **Rendered math in Notebook:** **not supported** — Notebook stores notes, templates, tags, backlinks, attachments, runnable blocks, revisions, and exports, but does not render LaTeX/math equations.
+- **Human checks remaining:** **not finished** — 10-minute manual VoiceOver walkthrough, 5-minute real beginner tryout, and network-off launch test (Wi-Fi off) need the owner.
+- **Offscreen `Today` capture:** SwiftUI's `.mask(...)` on the Metal star map is bypassed by offscreen `cacheDisplay` when Stage Manager shrinks the window-server capture; a real window thumbnail confirmed the mask hides stars behind text on screen.
+- **Pre-existing compiler warnings:** `LessonView.swift` uses deprecated `NSSpeechSynthesizer`, and `SystemTests.swift:99` has an unused `try?` warning. Zero warnings remain in newly changed Thread/Phase 6 files.
+- **Earlier parallel flake:** `A52-visualizer` flaked once under 3-way parallel load during Phase 4, then passed standalone and in `journeys-2.txt` and `journeys-3.txt`.
 
-The details are in [Requirements.md](Requirements.md) and [TestMatrix.md](TestMatrix.md).
+Details are in [Requirements.md](Requirements.md) and [TestMatrix.md](TestMatrix.md).

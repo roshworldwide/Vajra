@@ -1,0 +1,43 @@
+Code Mastery 3.0.0 Phase 7 measurements
+date: 2026-12-29 23:10 IST
+hardware: Mac15,13 (Apple M3), 16 GiB RAM
+os: macOS 27.3 (26C62)
+swift-driver version: 1.168.6 swift: Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)
+note: release bundle (.build/bundle/Code Mastery.app), --quiet --behind, fresh --profile-root per run, Stage Manager active
+targets (spec section 13): open < 2 s; typing 2000-line p95 < 50 ms; idle < 1% of one core after settling; footprint < 350 MiB
+
+=== run 1 ===
+measure window 0.930 s, editable 0.956 s
+measure typing lines=2000 keys=252 p50 33.27 ms p95 37.05 ms max 56.40 ms
+viz python Sort a list: step 1 of 29, Observed in your run. `numbers` starts as [5, 2, 4, 1].
+measure visualizer steps=29 p50 12.4 ms p95 15.5 ms max 18.1 ms, playing 3% of one core, visible yes
+measure idle 1.82% of one core over 30 s, footprint 182.2 MiB
+exit=0
+=== run 2 ===
+measure window 0.438 s, editable 0.474 s
+measure typing lines=2000 keys=252 p50 34.29 ms p95 37.96 ms max 43.12 ms
+viz python Sort a list: step 1 of 29, Observed in your run. `numbers` starts as [5, 2, 4, 1].
+measure visualizer steps=29 p50 11.7 ms p95 17.0 ms max 17.0 ms, playing 8% of one core, visible yes
+measure idle 0.15% of one core over 30 s, footprint 117.8 MiB
+exit=0
+=== run 3 ===
+measure window 0.332 s, editable 0.366 s
+measure typing lines=2000 keys=252 p50 33.39 ms p95 36.71 ms max 42.94 ms
+viz python Sort a list: step 1 of 29, Observed in your run. `numbers` starts as [5, 2, 4, 1].
+measure visualizer steps=29 p50 11.3 ms p95 14.9 ms max 16.8 ms, playing 3% of one core, visible yes
+measure idle 0.04% of one core over 30 s, footprint 115.0 MiB
+exit=0
+=== run 4 ===
+measure window 0.318 s, editable 0.346 s
+measure typing lines=2000 keys=252 p50 33.58 ms p95 37.22 ms max 46.67 ms
+viz python Sort a list: step 1 of 29, Observed in your run. `numbers` starts as [5, 2, 4, 1].
+measure visualizer steps=29 p50 12.5 ms p95 15.8 ms max 16.1 ms, playing 2% of one core, visible yes
+measure idle 0.04% of one core over 30 s, footprint 110.0 MiB
+exit=0
+=== run 5 ===
+measure window 0.336 s, editable 0.365 s
+measure typing lines=2000 keys=252 p50 33.53 ms p95 36.77 ms max 43.66 ms
+viz python Sort a list: step 1 of 29, Observed in your run. `numbers` starts as [5, 2, 4, 1].
+measure visualizer steps=29 p50 11.7 ms p95 16.5 ms max 16.9 ms, playing 2% of one core, visible yes
+measure idle 0.04% of one core over 30 s, footprint 111.2 MiB
+exit=0

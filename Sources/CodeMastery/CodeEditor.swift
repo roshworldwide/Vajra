@@ -50,11 +50,19 @@ final class EditorController: NSObject, NSTextViewDelegate, @preconcurrency NSLa
         view.breakUndoCoalescing()   // a whole replacement is its own undo step, never merged with the typing around it
         let r = NSRange(location: 0, length: (view.string as NSString).length)
         if undoable {
-            // Edits that arrive from a task have no event to close their group, so close it here: one replacement, one undo.
-            while undo.groupingLevel > 0 { undo.endUndoGrouping() }
-            undo.beginUndoGrouping(); if view.shouldChangeText(in: r, replacementString: s) { view.textStorage?.replaceCharacters(in: r, with: s); view.didChangeText() }; while undo.groupingLevel > 0 { undo.endUndoGrouping() }
+            // Give programmatic replacements their own balanced undo group without closing AppKit's open groups.
+            let byEvent = undo.groupsByEvent
+            undo.groupsByEvent = false
+            undo.beginUndoGrouping()
+            if view.shouldChangeText(in: r, replacementString: s) {
+                view.textStorage?.replaceCharacters(in: r, with: NSAttributedString(string: s, attributes: view.typingAttributes))
+                view.didChangeText()
+            }
+            undo.endUndoGrouping()
+            undo.groupsByEvent = byEvent
         } else { muted = true; view.string = s; muted = false; undo.removeAllActions(); onChange?(s) }
-        applyStyle(); rescan(from: 0)
+        needsFullRescan = true
+        applyStyle(); if !undoable { rescan(from: 0) }
     }
     private func applyStyle() {
         let p = NSMutableParagraphStyle(); p.lineSpacing = style.spacing
@@ -76,37 +84,76 @@ final class EditorController: NSObject, NSTextViewDelegate, @preconcurrency NSLa
     func range(ofLine n: Int) -> NSRange { guard n >= 1, n <= starts.count else { return NSRange(location: 0, length: 0) }; let s = starts[n - 1], e = n < starts.count ? starts[n] - 1 : (view.string as NSString).length; return NSRange(location: s, length: max(0, e - s)) }
     private func rescan(from offset: Int) {
         let s = view.string as NSString, n = s.length
-        var buf = [UInt16](repeating: 0, count: n); if n > 0 { s.getCharacters(&buf, range: NSRange(location: 0, length: n)) }
-        let oldCount = starts.count, first = max(0, line(at: min(offset, n)) - 2)
-        var st: [Int] = [0]; st.reserveCapacity(oldCount + 8)
-        for i in 0..<n where buf[i] == 10 { st.append(i + 1) }
-        let shift = st.count - oldCount, old = states
-        starts = st
-        var new = Array(old.prefix(first + 1)); if new.isEmpty { new = [.normal] }
+        let oldCount = starts.count, old = states
+        let full = needsFullRescan || starts.isEmpty || offset < 0 || offset > lastLength || n - lastLength != editLength - editOldLength
+        let st: [Int], first: Int
+        var fullBuf: [UInt16]?
+        if full {
+            var buf = [UInt16](repeating: 0, count: n); if n > 0 { s.getCharacters(&buf, range: NSRange(location: 0, length: n)) }
+            var tmp: [Int] = [0]; tmp.reserveCapacity(max(oldCount + 8, n / 32))
+            for i in 0..<n where buf[i] == 10 { tmp.append(i + 1) }
+            st = tmp; fullBuf = buf
+            first = max(0, line(at: min(max(0, offset), n)) - 2)
+        } else {
+            let delta = editLength - editOldLength
+            let lo = max(0, line(at: min(offset, lastLength)) - 1)
+            let oldEnd = offset + editOldLength
+            var hi = lo + 1
+            while hi < starts.count && starts[hi] <= oldEnd { hi += 1 }
+            let startPos = starts[lo]
+            let endNew = hi < starts.count ? max(startPos, starts[hi] + delta - 1) : n
+            let len = max(0, min(n, endNew) - startPos)
+            var seg = [UInt16](repeating: 0, count: len)
+            if len > 0 { s.getCharacters(&seg, range: NSRange(location: startPos, length: len)) }
+            var tmp: [Int] = []
+            tmp.reserveCapacity(lo + 4 + (starts.count - hi))
+            tmp.append(contentsOf: starts[0..<lo])
+            tmp.append(startPos)
+            for i in 0..<len where seg[i] == 10 { tmp.append(startPos + i + 1) }
+            if hi < starts.count { for p in starts[hi...] { tmp.append(p + delta) } }
+            st = tmp
+            first = max(0, lo - 1)
+        }
+        let shift = st.count - oldCount
+        starts = st; lastLength = n; needsFullRescan = true
+        var new = full && offset == 0 ? [LineState.normal] : Array(old.prefix(first + 1))
+        if new.isEmpty { new = [.normal] }
         guard let lm = view.layoutManager else { return }
         var k = min(first, new.count - 1), state = new[k]
         let touched = offset
+        var lineBuf: [UInt16] = []
         while k < st.count {
             let a = st[k], b = k + 1 < st.count ? st[k + 1] - 1 : n
-            let (tokens, next) = lexer.tokenize(Array(buf[a..<max(a, b)]), state: state)
+            let slice: [UInt16]
+            if let fullBuf {
+                slice = Array(fullBuf[a..<max(a, b)])
+            } else {
+                let len = max(0, b - a)
+                if lineBuf.count < len { lineBuf = [UInt16](repeating: 0, count: len) }
+                if len > 0 {
+                    lineBuf.withUnsafeMutableBufferPointer { p in s.getCharacters(p.baseAddress!, range: NSRange(location: a, length: len)) }
+                    slice = Array(lineBuf[0..<len])
+                } else { slice = [] }
+            }
+            let (tokens, next) = lexer.tokenize(slice, state: state)
             lm.removeTemporaryAttribute(.foregroundColor, forCharacterRange: NSRange(location: a, length: max(0, min(n, b + 1) - a)))
             for t in tokens { lm.addTemporaryAttribute(.foregroundColor, value: Self.color(t.kind, vivid: style.vivid), forCharacterRange: NSRange(location: a + t.start, length: min(t.length, b - a - t.start))) }
             state = next; k += 1
             if new.count <= k { new.append(state) } else { new[k] = state }
             // Settled: this line starts after the edit and its state is what it was before.
-            if offset > 0 || touched > 0, k < st.count, st[k] > touched + editLength, k - shift >= 0, k - shift < old.count, old[k - shift] == state { new += old[(k - shift + 1)...]; break }
+            if (!full || touched > 0), k < st.count, st[k] > touched + editLength, k - shift >= 0, k - shift < old.count, old[k - shift] == state { new += old[(k - shift + 1)...]; break }
         }
         states = Array(new.prefix(st.count)); while states.count < st.count { states.append(.normal) }
         view.needsDisplay = true
     }
-    private var editLength = 0
+    private var editLength = 0, editOldLength = 0, lastLength = 0, needsFullRescan = true
     private static let word = Ink.dyn(0x3D4F6E, 0xB9C6DC), kind = Ink.dyn(0x5A4F72, 0xC9C2DA), quote = Ink.dyn(0x4A6143, 0xB7C9A9), number = Ink.dyn(0x7A5540, 0xD9BFA8)
     /// Quiet by default: hues close to the text, so the one bright thing beside the code is what the program did.
     static func color(_ k: TokenKind, vivid: Bool = false) -> NSColor {
         if vivid { return switch k { case .keyword: Ink.nsIce; case .type, .directive, .attribute: Ink.nsViolet; case .string: Ink.nsPass; case .number, .constant: Ink.nsRose; case .comment: Ink.nsThird; case .function: Ink.nsText; case .symbol: Ink.nsSecond } }
         return switch k { case .keyword: word; case .type, .directive, .attribute: kind; case .string: quote; case .number, .constant: number; case .comment: Ink.nsThird; case .function: Ink.nsText; case .symbol: Ink.nsSecond }
     }
-    func textView(_ v: NSTextView, shouldChangeTextIn r: NSRange, replacementString s: String?) -> Bool { editStart = r.location; editLength = (s as NSString?)?.length ?? 0; return true }
+    func textView(_ v: NSTextView, shouldChangeTextIn r: NSRange, replacementString s: String?) -> Bool { editStart = r.location; editOldLength = r.length; editLength = (s as NSString?)?.length ?? 0; needsFullRescan = false; return true }
     private var editStart = 0
     func textDidChange(_ n: Notification) { guard !muted else { return }; rescan(from: editStart); view.values = [:]; onChange?(view.string); onComposing?(view.hasMarkedText()); view.refreshCompletion() }
     func textViewDidChangeSelection(_ n: Notification) { view.needsDisplay = true; onSelect?() }

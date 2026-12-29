@@ -4,6 +4,7 @@ import SwiftUI
 struct Shell: View {
     @Environment(AppModel.self) private var app
     @Environment(\.openSettings) private var openSettings
+    @Environment(\.openWindow) private var openWindow
     static let places: [(Route, String)] = [(.today, "Today"), (.playground, "Playground"), (.visualizer, "Visualizer"), (.learn, "Learn"), (.problems, "Problems"), (.visual, "Visual Lab"), (.projects, "Projects"), (.notebook, "Notebook"), (.mistakes, "Mistakes"), (.review, "Review"), (.progress, "Progress"), (.arena, "Arena"), (.design, "Design"), (.reference, "Reference"), (.languages, "Languages")]
     static func route(_ s: String) -> Route? { places.first { $0.1.lowercased().replacingOccurrences(of: " ", with: "") == s.lowercased() }?.0 ?? ["visual": .visual][s] }
     static func symbol(_ r: Route) -> String {
@@ -29,7 +30,11 @@ struct Shell: View {
         .overlay(alignment: .top) { RoundPill().padding(.top, 8) }
         .animation(.settle, value: app.toast).animation(.quick, value: app.palette)
         .foregroundStyle(Ink.text).tint(Ink.ion)
-        .onAppear { app.showSettings = { openSettings() } }
+        .onAppear {
+            app.showSettings = { openSettings() }
+            app.openDocWindow = { openWindow(id: "doc", value: $0) }
+            for id in app.detachedIDs.sorted() { openWindow(id: "doc", value: id) }
+        }
         .sheet(isPresented: $app.shortcuts) { ShortcutSheet().environment(app) }
         .dropDestination(for: URL.self) { u, _ in u.filter(\.isFileURL).forEach { app.studio.openFile($0) }; return true }
         .onChange(of: app.route) { if app.route == .playground, app.studio.doc.item != nil, let d = app.studio.tabs.last { app.studio.activate(d.id) } }

@@ -101,6 +101,76 @@ public enum TestLab {
     }
 }
 
+public struct TestCaseIO {
+    public struct File: Codable, Sendable {
+        public var version: Int
+        public var cases: [TestCase]
+    }
+    public struct Failure: Error, LocalizedError, Sendable, Equatable {
+        public var errorDescription: String?
+        public init(_ message: String) { self.errorDescription = message }
+    }
+    public static let maxBytes = 2 << 20
+    public static func export(_ cases: [TestCase]) throws -> Data {
+        let enc = JSONEncoder(); enc.outputFormatting = [.prettyPrinted, .sortedKeys]
+        return try enc.encode(File(version: 1, cases: cases))
+    }
+    public static func save(_ cases: [TestCase], to url: URL) throws {
+        try export(cases).write(to: url, options: .atomic)
+    }
+    public static func load(_ url: URL) throws -> [TestCase] {
+        let vals = try? url.resourceValues(forKeys: [.isDirectoryKey, .fileSizeKey])
+        guard vals?.isDirectory != true else { throw Failure("That is a folder, not a test file.") }
+        if let size = vals?.fileSize, size > maxBytes { throw Failure("This test file is larger than 2 MB, so it was not opened.") }
+        let data: Data
+        do { data = try Data(contentsOf: url) } catch { throw Failure("Could not read this file. \(error.localizedDescription)") }
+        return try decode(data)
+    }
+    public static func decode(_ data: Data) throws -> [TestCase] {
+        guard data.count <= maxBytes else { throw Failure("This test file is larger than 2 MB, so it was not opened.") }
+        guard !data.isEmpty else { throw Failure("This file is empty. No test cases were changed.") }
+        let file: File
+        do { file = try JSONDecoder().decode(File.self, from: data) }
+        catch { throw Failure("This file is not a valid Code Mastery test file. No test cases were changed.") }
+        guard file.version == 1 else { throw Failure("This test file uses version \(file.version), which this app cannot read. No test cases were changed.") }
+        guard !file.cases.isEmpty else { throw Failure("This file has no test cases. Nothing was changed.") }
+        var seen: Set<String> = []
+        return file.cases.enumerated().map { i, c in
+            var copy = c
+            if copy.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { copy.name = "Case \(i + 1)" }
+            if copy.id.isEmpty || !seen.insert(copy.id).inserted { copy.id = UUID().uuidString }
+            return copy
+        }
+    }
+}
+
+public enum InputLoader {
+    public static let maxBytes = 512 * 1024
+    public struct Loaded: Sendable, Equatable { public var text: String; public var byteCount: Int; public var note: String }
+    public struct Failure: Error, LocalizedError, Sendable, Equatable {
+        public var errorDescription: String?
+        public init(_ message: String) { self.errorDescription = message }
+    }
+    public static func load(_ url: URL, limit: Int = maxBytes) -> Result<Loaded, Failure> {
+        let vals = try? url.resourceValues(forKeys: [.isDirectoryKey, .fileSizeKey])
+        guard vals?.isDirectory != true else { return .failure(.init("That is a folder. Choose a text file instead.")) }
+        if let size = vals?.fileSize, size > limit {
+            let mb = String(format: "%.1f MB", Double(size) / 1_048_576), cap = limit >= 1_048_576 ? "\(limit / 1_048_576) MB" : "\(limit / 1024) KB"
+            return .failure(.init("This file is \(mb), which is larger than the \(cap) limit for typed program input."))
+        }
+        guard let data = try? Data(contentsOf: url) else { return .failure(.init("Could not read \(url.lastPathComponent).")) }
+        guard data.count <= limit else {
+            let cap = limit >= 1_048_576 ? "\(limit / 1_048_576) MB" : "\(limit / 1024) KB"
+            return .failure(.init("This file is larger than the \(cap) limit for typed program input."))
+        }
+        if data.isEmpty { return .success(.init(text: "", byteCount: 0, note: "Loaded an empty file.")) }
+        if data.contains(0) { return .failure(.init("\(url.lastPathComponent) looks like a binary file, not plain text.")) }
+        guard let text = String(data: data, encoding: .utf8) else { return .failure(.init("\(url.lastPathComponent) is not readable UTF-8 text.")) }
+        let lines = text.split(separator: "\n", omittingEmptySubsequences: false).count
+        return .success(.init(text: text, byteCount: data.count, note: "Loaded \(lines) \(lines == 1 ? "line" : "lines") from \(url.lastPathComponent)."))
+    }
+}
+
 /// Randomised comparison of a candidate with a trusted slow solution. Not finding a difference proves nothing.
 public enum StressLab {
     public struct Report: Sendable {

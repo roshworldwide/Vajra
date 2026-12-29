@@ -1,70 +1,41 @@
 # Changed files
 
-Every difference from the public `shastra` repository, as downloaded on 29 December 2026. Files that are not listed are byte for byte the same. Nothing was removed.
+Differences on the local `thread-mac` branch from the imported Thread package (`0748dbd`) through 29 December 2026, plus the original Thread package notes below. `LiveCompiler`, `Database.swift`, `Profile.swift`, `Info.plist`, and `VERSION` were not changed.
 
-The learning record was not touched: `Database.swift`, `Profile.swift`, `Info.plist` and `VERSION` are unchanged.
-
-## New files
-
-| File | What it is |
-|---|---|
-| `Sources/MasteryCore/Thread.swift` | Works out which line made which result |
-| `Sources/CodeMastery/ThreadView.swift` | Draws the notes and the lines that tie them to the code |
-| `Sources/acceptance/ThreadTests.swift` | Checks for `Thread.swift` |
-| `Sources/acceptance/ProjectTests.swift` | Checks for project folders |
-| `Sources/acceptance/ServiceTests.swift` | Checks for editor help and the debugger |
-| `Tests/journeys/A53-thread.txt` | Drives the new interface in the real window |
-| `Docs/Architecture.md` | How the app is built |
-| `Docs/DataAndRecovery.md` | Your data, backup and restore |
-| `Docs/Decisions.md` | What was decided, and why |
-| `Docs/LanguageSupport.md` | What works in each language |
-| `Docs/Requirements.md` | The specification, row by row |
-| `Docs/TestMatrix.md` | Test results, Mac and PC |
-| `Docs/ChangedFiles.md` | This list |
-| `Docs/Evidence/acceptance-pc.txt` | The saved PC test output |
-| `CHANGELOG.md` | What is new, in plain words |
-| `LICENSES.md` | Licences |
-
-## Changed: the screens
+## Added on this Mac (Phases 2–7)
 
 | File | What changed |
 |---|---|
-| `Sources/CodeMastery/StudioView.swift` | The lines between code and results. One amber time strip |
-| `Sources/CodeMastery/Lens.swift` | The Output panel shows notes level with their lines |
-| `Sources/CodeMastery/Studio.swift` | Remembers how far the code is scrolled, so the lines follow it |
-| `Sources/CodeMastery/CodeEditor.swift` | Quieter code colours. Tells the lines where to start |
-| `Sources/CodeMastery/Shell.swift` | The slim side panel |
-| `Sources/CodeMastery/Model.swift` | Three new settings. Older saved settings still load |
-| `Sources/CodeMastery/SettingsView.swift` | Switches for those settings |
-| `Sources/CodeMastery/Theme.swift` | One accent colour, amber |
-| `Sources/CodeMastery/Wire.swift` | The time strip's light is amber |
-| `Sources/CodeMastery/Sky.swift` | The star map uses the new colours |
-| `Sources/CodeMastery/Today.swift` | The star map fades out before the words |
-| `Sources/CodeMastery/Visualizer.swift` | Says when no steps were recorded, and offers **Try again** |
-| `Sources/CodeMastery/Markdown.swift` | Uses the new code colours |
-| `Sources/CodeMastery/App.swift` | Lets a journey test the threads |
-| `Sources/CodeMastery/BenchView.swift` | One colour name |
-| `Sources/CodeMastery/DesignStudio.swift` | One colour name |
-| `Sources/CodeMastery/Learn.swift` | One colour name |
-| `Sources/CodeMastery/NotebookView.swift` | One colour name |
-| `Sources/CodeMastery/VisualLabView.swift` | One colour name |
-| `Sources/CodeMastery/VisualizerView.swift` | One colour name, in seven places |
-| `Tools/icon.swift` | The icon in the new colours |
+| `Sources/CodeMastery/CodeEditor.swift` | Handed off `EditorSlot` properly when shrinking to narrow layout; replaced unsafe `endUndoGrouping` loop in `replaceAll` with a balanced undo group; made `rescan` incremental (avoiding full-file copies and duplicate scan on `replaceAll`) |
+| `Sources/MasteryCore/Highlighter.swift` | Replaced full-file regex in `completions` with an equivalent UTF-8 byte scan |
+| `Sources/CodeMastery/Studio.swift` | Added low-memory pressure monitor (`memorySource` / `setLowMemory`); added detached-tab `runDoc`/`saveDoc`; added `findReferences`, `showSignature`, `loadFixes`, `applyFix`, `prepareRename`, `applyRename`; fixed `onBattery` `takeUnretainedValue()` on `IOPSGetProvidingPowerSourceType` |
+| `Sources/CodeMastery/StudioView.swift` | Made `StudioSplit.side` `nonisolated`; added editor-help menu items, rename-symbol alert, and "Move tab to its own window" menu/context menu items |
+| `Sources/CodeMastery/Lens.swift` | Fixed narrow Output footer wrapping with `ViewThatFits`; added `ViewThatFits` overflow for tabs (`uiScale`) and Test Lab `Import…`/`Export…`; added `InputLoader` validation message; added editor-help panels (uses, parameter hints, suggested fixes, rename diff preview) |
+| `Sources/CodeMastery/Theme.swift` | Added `TypeScale` for UI text scaling outside the code editor; added `hcLight`/`hcDark` Increase Contrast palettes |
+| `Sources/CodeMastery/Model.swift` | Called `NSApp.appearance` in `applyAppearance()` (fixes light-mode Settings pickers); added `uiScale` (backward-compatible decode) and detached tab window state |
+| `Sources/CodeMastery/SettingsView.swift` | Added interface text size picker (`100%`, `115%`, `130%`, `145%`) |
+| `Sources/CodeMastery/Shell.swift` | Restored detached tab windows on reopen |
+| `Sources/CodeMastery/App.swift` | Added `WindowGroup("Program")` / `DetachedDocView`, editor-help menu commands, `uiscale`/`detach` check steps, and offscreen fallback in `SelfCheck.shot` when Stage Manager shrinks window-server captures |
+| `Sources/CodeMastery/Today.swift` | Nudged star-map mask range to `0.40..0.64` |
+| `Sources/CodeMastery/Visualizer.swift` | Avoided implicit strong capture warning (`[weak self]`) |
+| `Sources/CodeMastery/Library.swift` | Passed standalone `pytest` fallback to `ProjectPlan` |
+| `Sources/MasteryCore/Services.swift` | Normalized symlink URIs (`/var` vs `/private/var`) for `clangd`; detected rustup `rust-analyzer` proxy stub; added `references`, `signatureHelp`, `codeActions`, `renameEdits`, and `applyEdits` |
+| `Sources/MasteryCore/TestLab.swift` | Added `TestCaseIO` (versioned JSON import/export, 2 MB cap, atomic save, validation) and `InputLoader` (512 KB cap, rejects directories/binary/invalid UTF-8) |
+| `Sources/MasteryCore/Runner.swift` | Added `LivePauseState` helper for low-memory pause |
+| `Sources/MasteryCore/LanguageHealth.swift` | Supported standalone Homebrew `pytest` fallback |
+| `Sources/acceptance/StepTests.swift` | Cleared redundant `?? ""` warnings |
+| `Sources/acceptance/CoreTests.swift` | Added tests for `InputLoader` validation and `LivePauseState` |
+| `Sources/acceptance/SystemTests.swift` | Added tests for `TestCaseIO` import/export |
+| `Sources/acceptance/ProjectTests.swift` | Added `pytest` check and honest skips for absent tools/caches |
+| `Sources/acceptance/ServiceTests.swift` | Added `clangd` uses/signatures/fixes/rename checks and honest `rust-analyzer` stub skip |
+| `Tests/journeys/A33-advanced-workflow.txt` | Added missing `finish` before Arena and matched actual `ProofView` heading |
+| `Resources/content/` (16 files) | Rebuilt cleanly by `Scripts/content` (`582` verified, `0` errors; updated `ref_seconds`, version hash, and `B12-E24` randomized valid sum-free subset) |
+| `Docs/Pictures/` (13 PNGs) | Real sample-data screenshots from this Mac |
+| `Docs/Evidence/` | Added `acceptance-2.txt`, `acceptance-3.txt`, `acceptance-4.txt`, `content-1.txt`, `journeys-1.txt`, `journeys-2.txt`, `journeys-3.txt`, `smoke-1.txt`, `smoke-2.txt`, `smoke-3.txt`, `perf-1.txt` |
+| `Docs/*.md`, `CHANGELOG.md` | Updated with real Mac results, open gaps, and fixes |
 
-## Changed: the engine and its checks
+## Original Thread package changes (from `0748dbd`)
 
-| File | What changed |
-|---|---|
-| `Sources/MasteryCore/Services.swift` | Three faults fixed in the debugger and editor help. See the [changelog](../CHANGELOG.md) |
-| `Sources/MasteryCore/LanguageHealth.swift` | More kinds of project folder. Correct "recorded trace" label |
-| `Sources/MasteryCore/Recorder.swift` | An empty recording is reported as one |
-| `Sources/acceptance/StepTests.swift` | Java is recorded eight times |
-| `Sources/acceptance/main.swift` | Runs the three new groups |
+New: `Sources/MasteryCore/Thread.swift`, `Sources/CodeMastery/ThreadView.swift`, `Sources/acceptance/ThreadTests.swift`, `Sources/acceptance/ProjectTests.swift`, `Sources/acceptance/ServiceTests.swift`, `Tests/journeys/A53-thread.txt`, `Docs/Architecture.md`, `Docs/DataAndRecovery.md`, `Docs/Decisions.md`, `Docs/LanguageSupport.md`, `Docs/Requirements.md`, `Docs/TestMatrix.md`, `Docs/ChangedFiles.md`, `Docs/Evidence/acceptance-pc.txt`, `CHANGELOG.md`, `LICENSES.md`.
 
-## Changed: documents
-
-| File | What changed |
-|---|---|
-| `README.md` | A part on reading the screen |
-| `Docs/Status.md` | Where things stand now |
-| `Docs/Resume.md` | How to go on |
+Modified in the Thread package: `StudioView`, `Lens`, `Studio`, `CodeEditor`, `Shell`, `Model`, `SettingsView`, `Theme`, `Wire`, `Sky`, `Today`, `Visualizer`, `Markdown`, `App`, `BenchView`, `DesignStudio`, `Learn`, `NotebookView`, `VisualLabView`, `VisualizerView`, `Tools/icon.swift`, `Services`, `LanguageHealth`, `Recorder`, `StepTests`, `main.swift`, `README.md`, `Docs/Status.md`, `Docs/Resume.md`.

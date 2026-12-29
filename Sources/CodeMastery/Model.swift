@@ -9,7 +9,7 @@ enum Route: Hashable {
 
 /// Preferences that persist with the learner.
 struct Settings: Codable, Equatable {
-    var appearance = "dark", fontSize = 14.0, spacing = 5.0, font = "", wrap = true, whitespace = false, guides = true, tabWidth = 4, spaces = true, pairs = true, completion = true
+    var appearance = "dark", fontSize = 14.0, uiScale = 1.0, spacing = 5.0, font = "", wrap = true, whitespace = false, guides = true, tabWidth = 4, spaces = true, pairs = true, completion = true
     var predict = true, inlineValues = true, autoTrace = true, liveDefault = true, pauseOnBattery = false, minutes = 30, emphasis = "balanced", inspectorRight = true, split = 0.58
     var mode = StudyMode.learn, scheduler = SchedulerSettings(), simple = false, lowPower = false
     /// Results tied to their lines, a sidebar that folds away while you work, and louder code colors.
@@ -18,7 +18,7 @@ struct Settings: Codable, Equatable {
     init(from d: Decoder) throws {   // tolerate older saved settings
         self.init(); let c = try d.container(keyedBy: CodingKeys.self)
         func g<T: Decodable>(_ k: CodingKeys, _ v: inout T) { if let x = try? c.decodeIfPresent(T.self, forKey: k) { v = x } }
-        g(.appearance, &appearance); g(.fontSize, &fontSize); g(.spacing, &spacing); g(.font, &font); g(.wrap, &wrap); g(.whitespace, &whitespace); g(.guides, &guides); g(.tabWidth, &tabWidth); g(.spaces, &spaces); g(.pairs, &pairs); g(.completion, &completion)
+        g(.appearance, &appearance); g(.fontSize, &fontSize); g(.uiScale, &uiScale); g(.spacing, &spacing); g(.font, &font); g(.wrap, &wrap); g(.whitespace, &whitespace); g(.guides, &guides); g(.tabWidth, &tabWidth); g(.spaces, &spaces); g(.pairs, &pairs); g(.completion, &completion)
         g(.predict, &predict); g(.inlineValues, &inlineValues); g(.autoTrace, &autoTrace); g(.liveDefault, &liveDefault); g(.pauseOnBattery, &pauseOnBattery); g(.minutes, &minutes); g(.emphasis, &emphasis); g(.inspectorRight, &inspectorRight); g(.split, &split)
         g(.mode, &mode); g(.scheduler, &scheduler); g(.simple, &simple); g(.lowPower, &lowPower)
         g(.thread, &thread); g(.spine, &spine); g(.vivid, &vivid)
@@ -43,6 +43,17 @@ struct Settings: Codable, Equatable {
     var focus = false
     var toast: String?
     @ObservationIgnored var showSettings: () -> Void = {}
+    @ObservationIgnored var openDocWindow: (String) -> Void = { _ in }
+    var detachedIDs: Set<String> = []
+    func detach(_ id: String) {
+        guard studio.docs.contains(where: { $0.id == id }) else { return }
+        detachedIDs.insert(id); profile.set("detached", Array(detachedIDs).sorted())
+        openDocWindow(id)
+    }
+    func reattach(_ id: String) {
+        detachedIDs.remove(id); profile.set("detached", Array(detachedIDs).sorted())
+        studio.activate(id); route = .playground
+    }
     var paletteScope = PaletteScope.all
     var greeting = false
     func welcomed() { if greeting { withAnimation(.settle) { greeting = false }; profile.set("welcomed", true) } }
@@ -91,6 +102,7 @@ struct Settings: Codable, Equatable {
         syncRestriction()
         restoreRound()
         greeting = !profile.get("welcomed", false)
+        detachedIDs = Set(profile.get("detached", [String]()).filter { id in studio.docs.contains { $0.id == id } })
         if greeting { route = .playground } else { route = ["today": .today, "learn": .learn, "problems": .problems, "visual": .visual, "projects": .projects, "notebook": .notebook, "mistakes": .mistakes, "review": .review, "progress": .progress, "arena": .arena, "design": .design][profile.get("route", "playground")] ?? .playground }
         if recovered { toast = "Your profile could not be opened, so a recovery profile is in use. Nothing was deleted." }
     }
@@ -113,7 +125,10 @@ struct Settings: Codable, Equatable {
         return Paths.ensure(Paths.support.appending(path: "Workspace"))
     }
     /// Opens another record and puts every screen back to its first state.
-    func applyAppearance() { NSApp.appearance = settings.appearance == "dark" ? NSAppearance(named: .darkAqua) : settings.appearance == "light" ? NSAppearance(named: .aqua) : nil }
+    func applyAppearance() {
+        NSApp.appearance = settings.appearance == "dark" ? NSAppearance(named: .darkAqua) : settings.appearance == "light" ? NSAppearance(named: .aqua) : nil
+        TypeScale.shared.factor = CGFloat(min(1.5, max(0.85, settings.uiScale)))
+    }
     func use(_ p: Profile, remember: Bool) {
         studio.saveAll(); if remember { UserDefaults.standard.set(p.name, forKey: "profile") }
         solvers = [:]; benches = [:]; profile = p; settings = p.get("settings", Settings()); loadTools(); studio.reload(); refresh(); contest = p.contests().last { !$0.finished }; route = .today

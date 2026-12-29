@@ -36,6 +36,17 @@ func a03() async {
     await Runner.shared.send("Ada\n", document: doc)
     let r = await t.value
     await g.check("interactive reply", r.stdout.contains("Hi Ada"), r.stdout + r.stderr)
+    let inDir = scratch("inputload")
+    let emptyU = inDir.appending(path: "empty.txt"); try? Data().write(to: emptyU)
+    if case .success(let e) = InputLoader.load(emptyU) { await g.check("empty input file loads cleanly", e.text.isEmpty && e.note.contains("empty")) } else { await g.check("empty input file loads cleanly", false) }
+    let binU = inDir.appending(path: "image.bin"); try? Data([0x89, 0x50, 0x4E, 0x47, 0x00, 0xFF]).write(to: binU)
+    if case .failure(let err) = InputLoader.load(binU) { await g.check("binary input file is refused plainly", err.localizedDescription.contains("binary")) } else { await g.check("binary input file is refused plainly", false) }
+    let bigU = inDir.appending(path: "huge.txt"); try? Data(repeating: 0x61, count: 600 * 1024).write(to: bigU)
+    if case .failure(let err) = InputLoader.load(bigU) { await g.check("oversized input file is refused plainly", err.localizedDescription.contains("larger")) } else { await g.check("oversized input file is refused plainly", false) }
+    let utfU = inDir.appending(path: "ok.txt"); try? "1\n2\n3".write(to: utfU, atomically: true, encoding: .utf8)
+    if case .success(let ok) = InputLoader.load(utfU) { await g.equal("normal input file loads text", ok.text, "1\n2\n3") } else { await g.check("normal input file loads text", false) }
+    let badUtfU = inDir.appending(path: "badutf.txt"); try? Data([0xFF, 0xFE, 0xFC]).write(to: badUtfU)
+    if case .failure(let err) = InputLoader.load(badUtfU) { await g.check("invalid UTF-8 input file is refused plainly", err.localizedDescription.contains("UTF-8")) } else { await g.check("invalid UTF-8 input file is refused plainly", false) }
 }
 
 func a04() async {
@@ -73,6 +84,8 @@ func a05() async {
     let r = got.value[0]
     await g.check("changed input makes a result stale", !r.isCurrent(document: doc, revision: r.revision, stdin: .text("x")))
     await g.check("another tab never receives it", !r.isCurrent(document: "other", revision: r.revision, stdin: .none))
+    await g.check("low memory pauses live runs with a plain reason", LivePauseState.reason(thermalSerious: false, lowMemory: true, pauseOnBattery: false, onBattery: false)?.contains("memory") == true)
+    await g.equal("clearing pressure resumes live runs", LivePauseState.reason(thermalSerious: false, lowMemory: false, pauseOnBattery: false, onBattery: false), nil)
 }
 
 func a06() async {

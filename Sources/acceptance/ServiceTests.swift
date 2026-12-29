@@ -16,12 +16,45 @@ func serving() async {
         let items = await s.complete(at: ns.range(of: "return tot").location + 10); await g.check("it completes a name", items.contains { $0.insert.contains("total") || $0.label.contains("total") }, "\(items.prefix(5).map(\.label))")
         let call = ns.range(of: "add(2").location + 1
         await g.equal("it finds where a function is defined", await s.definition(at: call)?.line, 1); await g.check("it explains a name", await s.hover(at: call)?.contains("add") == true)
+        let refs = await s.references(at: call)
+        await g.check("it finds all uses of a function", refs.count >= 2 && refs.contains { $0.line == 1 } && refs.contains { $0.line == 6 }, "\(refs)")
+        let sig = await s.signatureHelp(at: ns.range(of: "add(2").location + 4)
+        await g.check("it shows parameter hints", sig?.parameters.count == 2, "\(String(describing: sig))")
+        let ren = await s.renameEdits(at: call, to: "sumTwo")
+        let renamed = LanguageServer.applyEdits(ren, to: code)
+        await g.check("it prepares a rename preview", ren.count >= 2 && renamed.contains("int sumTwo(") && renamed.contains("sumTwo(2, 3)"), "\(ren)")
+        let fixes = await s.codeActions(at: ns.range(of: "return tot").location + 8)
+        await g.check("code actions return cleanly", fixes.allSatisfy { !$0.title.isEmpty })
         let told = await until { await s.diagnostics.contains { $0.line == 7 && $0.severity == .error } }, lines = await s.diagnostics.map(\.line); await g.check("it reports the unknown name on its line", told, "\(lines)")
         await s.update(code.replacingOccurrences(of: "return tot;", with: "return total;")); await g.check("the report clears after the fix", await until { await s.diagnostics.isEmpty })
         await s.stop(); await s.start(text: code); try? await Task.sleep(for: .seconds(1.5))
         await g.equal("a quick restart is not closed by the old server", await s.state, .ready); await g.equal("and it still answers", await s.definition(at: call)?.line, 1)
         await s.stop(); await g.equal("it stops", await s.state, .off)
     } else { await g.skip("editor help for C++", "clangd was not found.") }
+
+    if await ToolLocator.shared.locate(ToolSpec("sourcekit-lsp", ["--version"])) != nil {
+        let scode = "func doubleIt(_ x: Int) -> Int {\n    return x * 2\n}\nlet ans = doubleIt(4)\n"
+        let sw = LanguageServer(language: "swift"); await sw.start(text: scode)
+        await g.equal("sourcekit-lsp starts", await sw.state, .ready)
+        await sw.stop()
+    } else { await g.skip("editor help for Swift", "sourcekit-lsp was not found.") }
+    if let ra = await ToolLocator.shared.locate(ToolSpec("rust-analyzer", ["--version"])) {
+        let probe = await SupervisedProcess(ProcessSpec(ra.path, ["--version"], environment: ToolLocator.baseEnvironment, directory: Paths.caches, wall: 5)).run()
+        if probe.succeeded {
+            let rcode = "fn add(a: i32, b: i32) -> i32 { a + b }\nfn main() { println!(\"{}\", add(2, 3)); }\n"
+            let rs = LanguageServer(language: "rust"); await rs.start(text: rcode)
+            await g.equal("rust-analyzer starts", await rs.state, .ready)
+            await rs.stop()
+        } else if (probe.err + probe.out).contains("Unknown binary") {
+            let rs = LanguageServer(language: "rust"); await rs.start(text: "fn main() {}")
+            if case .unavailable(let why) = await rs.state { await g.check("missing rust-analyzer component explains how to add it", why.contains("rustup component add rust-analyzer"), why) }
+            else { await g.check("missing rust-analyzer component explains how to add it", false) }
+            await g.skip("editor help for Rust", "rust-analyzer component is not installed in rustup. Add it with: rustup component add rust-analyzer")
+        } else { await g.check("rust-analyzer --version succeeds", false, probe.err + probe.out) }
+    } else { await g.skip("editor help for Rust", "rust-analyzer was not found.") }
+    if await ToolLocator.shared.locate(ToolSpec("pyright-langserver", ["--version"])) == nil {
+        await g.skip("editor help for Python", "pyright-langserver was not found.")
+    }
 
     // The first use of a debugger can open a password window, so this part runs only where that is already allowed.
     let allowed = await Debugger.permission().enabled || ProcessInfo.processInfo.environment["DEBUG_OK"] != nil

@@ -1,31 +1,36 @@
 # Changes
 
-## 3.0.0, Thread interface, 29 December 2026
+## 3.0.0, Thread interface — Mac verification and Phase 6/7 updates, 29 December 2026
 
-Written on a Windows PC. The engine was built and tested there. **The app itself has not been built or opened since these changes.** That needs the Mac. See [Docs/Status.md](Docs/Status.md).
+Built, tested, pictured, and measured on a MacBook Air M3 (`Mac15,13`, 16 GiB RAM, macOS `27.3`, Swift `6.4.4`). `1446` passed, `0` failed, `24` skipped ([Docs/Evidence/acceptance-4.txt](Docs/Evidence/acceptance-4.txt)); all 8 window journeys and the smoke test passed. See [Docs/Status.md](Docs/Status.md) and [Docs/TestMatrix.md](Docs/TestMatrix.md).
 
 ### New
 - **Threads.** After a run, each result sits beside the code, level with the line that made it and joined to it by a fine line. While you play a run back, the value that just changed is shown large, with one sentence about it. A mistake is tied to its line in the same way.
 - **Time strip.** The run is drawn as one amber line. Drag it, or use ⌥⌘← and ⌥⌘→, to go back and forward.
 - **Slim side panel.** It shows icons while you code, and names when the pointer is over it.
-- **Settings:** Tie results to their lines, the slim side panel, and brighter code colours. Each can be switched off.
-- **More project folders:** CMake, Maven, Gradle, .NET, and pytest for Python. The app asks before it trusts a folder, and downloads stay off.
-- **Checks:** the groups `THREAD`, `PROJ` and `SERV`, and the window journey `A53-thread`.
-- **Documents:** changed files, architecture, languages, data and recovery, requirements, decisions, test results, licences and this list.
-
-### Changed
-- One accent colour, amber, in the app, its icon and the star map. Code colours are quieter.
-- The star map on Today fades out before it reaches the words.
-- VoiceOver reads each note with its line number.
+- **Settings:** Tie results to their lines, the slim side panel, brighter code colours, and interface text size outside the code editor (`100%`, `115%`, `130%`, `145%`).
+- **Increase Contrast colors:** dedicated high-contrast light and dark palettes in `Theme.swift` (checked programmatically with 0 contrast failures).
+- **Test Lab import and export:** save and load test cases as versioned JSON with size and validity checks.
+- **Detached program windows:** move any playground tab into its own window, run or save from there, put it back, and restore it on reopen.
+- **More editor help:** find all uses, parameter hints, suggested fixes, and rename symbol with diff preview and single undo (verified with `clangd`).
+- **File input validation:** "Load a file…" refuses directories, binary data, invalid UTF-8, and files over 512 KB.
+- **Low-memory pause:** Live pauses automatically when macOS signals memory pressure and resumes when memory returns to normal.
+- **More project folders:** CMake, Maven, Gradle, .NET, and pytest for Python (with fallback to standalone Homebrew `pytest`). Downloads stay off.
+- **Checks and evidence:** `THREAD`, `PROJ`, `SERV`, `A53-thread`, rebuilt content (`582` verified, `0` errors), 13 real screenshots in `Docs/Pictures/`, and 5-run performance measurements in `Docs/Evidence/perf-1.txt`.
 
 ### Fixed
-- A run that passed but recorded no steps now says so and offers **Try again**. Before, it showed an empty recording.
-- The Languages page now says "recorded trace" for every language that has one, not only for some.
-- Each finished debugging session left a debugger program running until the app was closed. It now ends with the session.
-- If the debugger refused to start a program, the app waited for ever. It now says why.
-- A language server that was stopped and started again at once could be closed by the end of the old one.
-- The Java recording check now runs eight times, because the old failure came and went. It is **not yet confirmed fixed**: there was no Java on the PC.
+- Fixed a crash after programmatic text replacement (`EditorController.replaceAll` closed AppKit-owned undo groups). Replaced with a balanced undo group and verified single-step undo.
+- Fixed an over-release in `Studio.onBattery` (`IOPSGetProvidingPowerSourceType` follows Core Foundation's Get rule and must use `takeUnretainedValue()`).
+- Cut 2,000-line typing latency from `p95 ~56.3 ms` down to `36.71–37.96 ms` by making syntax line-offset rescans incremental and replacing the full-file regex in word completion with a direct UTF-8 byte scan.
+- Fixed `clangd` definition/reference/rename URI mismatch when `/var` resolves to `/private/var`.
+- Detected rustup's `rust-analyzer` stub cleanly and explained how to add the component.
+- Fixed a blank editor after shrinking the window to `760×500`, Output footer wrapping at narrow width, light-mode Settings picker text color, and narrow-width tab clipping at larger text scales.
+- Fixed stale `A33-advanced-workflow` journey script and Stage Manager thumbnail capture in `SelfCheck.shot`.
+- Confirmed Java recordings pass 8×8 across three separate test runs (`acceptance-2`, `acceptance-3`, `acceptance-4`).
+- Confirmed C, C++, and Objective-C memory checks pass (`SNIP`).
+- Cleared warnings in changed Thread files (`StudioView.swift`, `Visualizer.swift`, `StepTests.swift`).
 
 ### Not changed
-- The learning record keeps its layout (version 3). Lessons and exercises are the same files as before.
-- `LiveCompiler` was not touched.
+- The learning record keeps its layout (version 3).
+- `LiveCompiler` was not touched (all 8 baseline checksums match).
+- Not installed to `Code Mastery.app` yet — waiting for the owner's yes.

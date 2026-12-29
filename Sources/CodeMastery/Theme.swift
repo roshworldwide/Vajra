@@ -2,17 +2,34 @@ import AppKit
 import SwiftUI
 
 /// A dark room with one filament in it: neutral surfaces, one amber light, and any other colour only when it means something.
-/// Every text colour here has a contrast of at least 4.5 on both the page and a raised panel, in both appearances.
+/// Every text colour here has a contrast of at least 4.5 on both the page and a raised panel (and at least 7 with Increase Contrast), in both appearances.
 enum Ink {
-    static func dyn(_ light: UInt32, _ dark: UInt32, _ la: Double = 1, _ da: Double = 1) -> NSColor {
-        NSColor(name: nil) { $0.bestMatch(from: [.aqua, .darkAqua, .accessibilityHighContrastAqua, .accessibilityHighContrastDarkAqua])!.rawValue.lowercased().contains("dark") ? hex(dark, da) : hex(light, la) }
+    static func isDark(_ a: NSAppearance) -> Bool { a.bestMatch(from: [.aqua, .darkAqua, .accessibilityHighContrastAqua, .accessibilityHighContrastDarkAqua])!.rawValue.lowercased().contains("dark") }
+    static func isHighContrast(_ a: NSAppearance) -> Bool { a.bestMatch(from: [.aqua, .darkAqua, .accessibilityHighContrastAqua, .accessibilityHighContrastDarkAqua])!.rawValue.contains("HighContrast") }
+    static func dyn(_ light: UInt32, _ dark: UInt32, _ la: Double = 1, _ da: Double = 1, hcLight: UInt32? = nil, hcDark: UInt32? = nil) -> NSColor {
+        NSColor(name: nil) { a in
+            let darkMode = isDark(a), hc = isHighContrast(a)
+            if darkMode { return hex(hc ? (hcDark ?? dark) : dark, hc && da < 1 ? min(1, da * 1.8) : da) }
+            return hex(hc ? (hcLight ?? light) : light, hc && la < 1 ? min(1, la * 1.8) : la)
+        }
     }
     static func hex(_ v: UInt32, _ a: Double = 1) -> NSColor { NSColor(srgbRed: Double(v >> 16 & 255) / 255, green: Double(v >> 8 & 255) / 255, blue: Double(v & 255) / 255, alpha: a) }
 
-    static let nsVoid = dyn(0xF2F1ED, 0x0A0A0C), nsSurface = dyn(0xFBFAF7, 0x111114), nsRaised = dyn(0xFFFFFF, 0x18181C)
-    static let nsText = dyn(0x17171A, 0xEDECE9), nsSecond = dyn(0x54535A, 0xA5A4A8), nsThird = dyn(0x6B6A71, 0x86858C)
-    static let nsLine = dyn(0x17171A, 0xFFFFFF, 0.10, 0.075), nsFill = dyn(0x17171A, 0xFFFFFF, 0.05, 0.05)
-    static let nsIon = dyn(0x9C540A, 0xFFB454), nsPass = dyn(0x1B7044, 0x7FD6A6), nsFail = dyn(0xB5321F, 0xFF7F6E), nsWarn = dyn(0x6F6300, 0xE8DC8A), nsIce = dyn(0x38547F, 0x9DB6DC), nsRose = dyn(0x8C3F61, 0xE3A0BA), nsViolet = dyn(0x5C4B86, 0xBDB1E0)
+    static let nsVoid = dyn(0xF2F1ED, 0x0A0A0C, hcLight: 0xF6F5F1, hcDark: 0x000000)
+    static let nsSurface = dyn(0xFBFAF7, 0x111114, hcLight: 0xFFFFFF, hcDark: 0x08080B)
+    static let nsRaised = dyn(0xFFFFFF, 0x18181C, hcLight: 0xFFFFFF, hcDark: 0x101014)
+    static let nsText = dyn(0x17171A, 0xEDECE9, hcLight: 0x000000, hcDark: 0xFFFFFF)
+    static let nsSecond = dyn(0x54535A, 0xA5A4A8, hcLight: 0x2F2E33, hcDark: 0xD6D5D9)
+    static let nsThird = dyn(0x6B6A71, 0x86858C, hcLight: 0x45444A, hcDark: 0xB8B7BE)
+    static let nsLine = dyn(0x17171A, 0xFFFFFF, 0.10, 0.075, hcLight: 0x17171A, hcDark: 0xFFFFFF)
+    static let nsFill = dyn(0x17171A, 0xFFFFFF, 0.05, 0.05, hcLight: 0x17171A, hcDark: 0xFFFFFF)
+    static let nsIon = dyn(0x9C540A, 0xFFB454, hcLight: 0x6D3700, hcDark: 0xFFCE84)
+    static let nsPass = dyn(0x1B7044, 0x7FD6A6, hcLight: 0x0E4E2D, hcDark: 0x9EF0BF)
+    static let nsFail = dyn(0xB5321F, 0xFF7F6E, hcLight: 0x8A1F10, hcDark: 0xFFB0A3)
+    static let nsWarn = dyn(0x6F6300, 0xE8DC8A, hcLight: 0x4D4400, hcDark: 0xF7EEAC)
+    static let nsIce = dyn(0x38547F, 0x9DB6DC, hcLight: 0x1E3963, hcDark: 0xC2D7F7)
+    static let nsRose = dyn(0x8C3F61, 0xE3A0BA, hcLight: 0x6A2243, hcDark: 0xF5C2D7)
+    static let nsViolet = dyn(0x5C4B86, 0xBDB1E0, hcLight: 0x3D2D66, hcDark: 0xDCD3F5)
 
     static let void = Color(nsColor: nsVoid), surface = Color(nsColor: nsSurface), raised = Color(nsColor: nsRaised)
     static let text = Color(nsColor: nsText), second = Color(nsColor: nsSecond), third = Color(nsColor: nsThird)
@@ -22,11 +39,16 @@ enum Ink {
     static let film = LinearGradient(colors: [ion.opacity(0.45), ion, ion.opacity(0.45)], startPoint: .leading, endPoint: .trailing)
 }
 
+@Observable final class TypeScale {
+    static let shared = TypeScale()
+    var factor: CGFloat = 1.0
+}
 enum Type {
-    static func display(_ s: CGFloat, _ w: Font.Weight = .light) -> Font { .system(size: s, weight: w).width(.expanded) }
-    static func body(_ s: CGFloat = 13, _ w: Font.Weight = .regular) -> Font { .system(size: s, weight: w) }
+    static var scale: CGFloat { TypeScale.shared.factor }
+    static func display(_ s: CGFloat, _ w: Font.Weight = .light) -> Font { .system(size: s * scale, weight: w).width(.expanded) }
+    static func body(_ s: CGFloat = 13, _ w: Font.Weight = .regular) -> Font { .system(size: s * scale, weight: w) }
     static func code(_ s: CGFloat = 13, _ w: Font.Weight = .regular) -> Font { .system(size: s, weight: w, design: .monospaced) }
-    static let label = Font.system(size: 11, weight: .medium)
+    static var label: Font { .system(size: 11 * scale, weight: .medium) }
 }
 extension Optional where Wrapped == Animation {
     static var settle: Animation? { Still.on ? nil : .spring(response: 0.34, dampingFraction: 0.86) }
@@ -92,14 +114,16 @@ struct Tabs<T: Hashable>: View {
     var size: CGFloat = 13
     @Namespace private var ns
     var body: some View {
-        HStack(spacing: 18) {
-            ForEach(items, id: \.0) { v, t in
-                Button { withAnimation(.settle) { selection = v } } label: {
-                    Text(t).font(Type.body(size, selection == v ? .semibold : .regular)).lineLimit(1).fixedSize().padding(.vertical, 6)
-                        .overlay(alignment: .bottom) { if selection == v { Capsule(style: .circular).fill(Ink.ion).frame(height: 2).matchedGeometryEffect(id: "tab", in: ns) } }
-                }.buttonStyle(BareButton(active: selection == v)).accessibilityAddTraits(selection == v ? .isSelected : [])
+        ScrollView(.horizontal) {
+            HStack(spacing: Type.scale > 1.1 ? 12 : 18) {
+                ForEach(items, id: \.0) { v, t in
+                    Button { withAnimation(.settle) { selection = v } } label: {
+                        Text(t).font(Type.body(size, selection == v ? .semibold : .regular)).lineLimit(1).fixedSize().padding(.vertical, 6)
+                            .overlay(alignment: .bottom) { if selection == v { Capsule(style: .circular).fill(Ink.ion).frame(height: 2).matchedGeometryEffect(id: "tab", in: ns) } }
+                    }.buttonStyle(BareButton(active: selection == v)).accessibilityAddTraits(selection == v ? .isSelected : [])
+                }
             }
-        }
+        }.scrollIndicators(.never).scrollBounceBehavior(.basedOnSize)
     }
 }
 /// A choice from a list, drawn like the other quiet buttons.

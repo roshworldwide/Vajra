@@ -46,8 +46,32 @@ enum LensTab: String, CaseIterable { case output, input, tests, explain, trace
     var cursor = (line: 1, column: 1)
     var conflict: String?
     var hoverText: String?
+    var references: [LSPRef] = []
+    var signature: SignatureInfo?
+    var codeFixes: [CodeFix] = []
+    var renamePreview: (old: String, new: String, edits: [LSPEdit], before: String, after: String)?
+    private(set) var lowMemory = false
+    @ObservationIgnored private var memorySource: DispatchSourceMemoryPressure?
 
-    init(app: AppModel) { self.app = app; reload() }
+    init(app: AppModel) {
+        self.app = app; reload()
+        let src = DispatchSource.makeMemoryPressureSource(eventMask: [.normal, .warning, .critical], queue: .main)
+        src.setEventHandler { [weak self, weak src] in
+            guard let src else { return }
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                let low = src.data.contains(.warning) || src.data.contains(.critical)
+                self.setLowMemory(low)
+            }
+        }
+        src.resume(); memorySource = src
+    }
+    func setLowMemory(_ low: Bool) {
+        guard low != lowMemory else { return }
+        lowMemory = low
+        if low { live?.cancel() }
+        else if doc.live && doc.trusted && adapter.isExecutable { scheduleLive(editor) }
+    }
     func reload() {
         docs = app.profile.documents(openOnly: true); editors = [:]; results = [:]; traces = [:]
         if docs.isEmpty { var d = Doc(title: "Loop", language: "python", body: LanguageRegistry.shared.adapter("python")!.template); d.live = true; docs = [d]; try? app.profile.save(d) }
@@ -99,11 +123,18 @@ enum LensTab: String, CaseIterable { case output, input, tests, explain, trace
     func saveAll() { saver?.cancel(); persist() }
 
     // MARK: Live
-    static var onBattery: Bool { (IOPSGetProvidingPowerSourceType(IOPSCopyPowerSourcesInfo()?.takeRetainedValue())?.takeRetainedValue() as String?) == "Battery Power" }
+    static var onBattery: Bool {
+        guard let info = IOPSCopyPowerSourcesInfo()?.takeRetainedValue(),
+              let source = IOPSGetProvidingPowerSourceType(info)?.takeUnretainedValue() as String? else { return false }
+        return source == "Battery Power"
+    }
     var livePaused: String? {
-        if ProcessInfo.processInfo.thermalState.rawValue >= ProcessInfo.ThermalState.serious.rawValue { return "Live is paused while the Mac cools down." }
-        if app.settings.pauseOnBattery && Self.onBattery { return "Live is paused on battery." }
-        return nil
+        LivePauseState.reason(
+            thermalSerious: ProcessInfo.processInfo.thermalState.rawValue >= ProcessInfo.ThermalState.serious.rawValue,
+            lowMemory: lowMemory,
+            pauseOnBattery: app.settings.pauseOnBattery,
+            onBattery: Self.onBattery
+        )
     }
     private func scheduleLive(_ e: EditorController) {
         live?.cancel()
@@ -288,8 +319,83 @@ enum LensTab: String, CaseIterable { case output, input, tests, explain, trace
         let l = doc.language, s = servers[l] ?? LanguageServer(language: l); servers[l] = s
         await s.start(text: doc.body); await s.update(doc.body); return await s.state == .ready ? s : nil
     }
-    func hover() { let o = editor.view.selectedRange().location; Task { if let s = await server() { hoverText = await s.hover(at: o) ?? "Nothing is known about this symbol." } else { hoverText = "No language server is running for \(adapter.name). Basic editing still works." } } }
+    func runDoc(_ id: String) {
+        guard let d = docs.first(where: { $0.id == id }) else { return }
+        let a = LanguageRegistry.shared.adapter(d.language) ?? LanguageRegistry.shared.adapter("text")!
+        guard a.isExecutable else { return }
+        try? app.profile.snapshot(d)
+        let q = RunRequest(session: app.session, document: d.id, revision: d.revision, language: d.language, source: d.body, fileName: d.path.map { ($0 as NSString).lastPathComponent }, workingDirectory: d.path.map { URL(filePath: $0).deletingLastPathComponent() }, stdin: stdin(d), policy: .scratch, kind: .manual, trusted: d.trusted)
+        Task {
+            let r = await Runner.shared.execute(q)
+            guard let now = self.docs.first(where: { $0.id == d.id }), now.revision == d.revision, r.stdinDigest == digest(self.stdin(now).digestText) else { return }
+            self.previous[d.id] = self.results[d.id]; self.results[d.id] = r
+            if let i = self.docs.firstIndex(where: { $0.id == d.id }) { self.docs[i].lastResult = String(r.stdout.prefix(2000)); try? self.app.profile.save(self.docs[i]) }
+        }
+    }
+    func saveDoc(_ id: String) {
+        guard let i = docs.firstIndex(where: { $0.id == id }) else { return }
+        var d = docs[i]
+        if let p = d.path {
+            do { try Workspace.save(&d, to: URL(filePath: p)); docs[i] = d; persist(); app.toast = "Saved." }
+            catch { app.toast = "Not saved: \(error.localizedDescription). Your draft is safe here." }
+        } else {
+            let p = NSSavePanel(); p.directoryURL = app.workspace; p.nameFieldStringValue = d.title.replacingOccurrences(of: " ", with: "_").lowercased() + "." + ((LanguageRegistry.shared.adapter(d.language)?.extensions.first) ?? "txt")
+            guard p.runModal() == .OK, let u = p.url else { return }
+            do { try Workspace.save(&d, to: u, force: true); docs[i] = d; persist(); app.toast = "Saved \(u.lastPathComponent)." }
+            catch { app.toast = "Not saved: \(error.localizedDescription). Your draft is safe here." }
+        }
+    }
+    func hover() { let o = editor.view.selectedRange().location; clearEditorHelp(); Task { if let s = await server() { hoverText = await s.hover(at: o) ?? "Nothing is known about this symbol." } else { hoverText = "No language server is running for \(adapter.name). Basic editing still works." } } }
     func definition() { let o = editor.view.selectedRange().location; Task { if let p = await server()?.definition(at: o) { editor.reveal(line: p.line) } else { app.toast = "No definition found in this file." } } }
+    func findReferences() {
+        let o = editor.view.selectedRange().location; clearEditorHelp(); tab = .explain
+        Task {
+            guard let s = await server() else { hoverText = "No language server is running for \(adapter.name)."; return }
+            let refs = await s.references(at: o)
+            references = refs
+            if refs.isEmpty { hoverText = "No uses found in this file." }
+        }
+    }
+    func showSignature() {
+        let o = editor.view.selectedRange().location; clearEditorHelp(); tab = .explain
+        Task {
+            guard let s = await server() else { hoverText = "No language server is running for \(adapter.name)."; return }
+            signature = await s.signatureHelp(at: o)
+            if signature == nil { hoverText = "No parameter hint is available here. Put the cursor inside a function call's parentheses." }
+        }
+    }
+    func loadFixes() {
+        let o = editor.view.selectedRange().location; clearEditorHelp(); tab = .explain
+        let diags = result?.diagnostics ?? []
+        Task {
+            guard let s = await server() else { hoverText = "No language server is running for \(adapter.name)."; return }
+            codeFixes = await s.codeActions(at: o, diagnostics: diags)
+            if codeFixes.isEmpty { hoverText = "No suggested fixes are available here." }
+        }
+    }
+    func applyFix(_ fix: CodeFix) {
+        let updated = LanguageServer.applyEdits(fix.edits, to: doc.body)
+        editor.replaceAll(updated, undoable: true)
+        codeFixes = []; app.toast = "Applied “\(fix.title)”. Undo brings it back."
+    }
+    func prepareRename(to newName: String) {
+        let clean = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !clean.isEmpty else { app.toast = "Enter a new name first."; return }
+        let o = editor.view.selectedRange().location, word = editor.view.wordPrefix(), before = doc.body
+        clearEditorHelp(); tab = .explain
+        Task {
+            guard let s = await server() else { hoverText = "No language server is running for \(adapter.name)."; return }
+            let edits = await s.renameEdits(at: o, to: clean)
+            guard !edits.isEmpty else { hoverText = "The language server cannot rename what is at the cursor."; return }
+            renamePreview = (old: word.isEmpty ? "symbol" : word, new: clean, edits: edits, before: before, after: LanguageServer.applyEdits(edits, to: before))
+        }
+    }
+    func applyRename() {
+        guard let p = renamePreview, p.before == doc.body else { renamePreview = nil; app.toast = "The file changed while previewing. Run rename again."; return }
+        editor.replaceAll(p.after, undoable: true)
+        renamePreview = nil; app.toast = "Renamed to \(p.new). Undo brings the old name back."
+    }
+    func clearEditorHelp() { hoverText = nil; references = []; signature = nil; codeFixes = []; renamePreview = nil }
     func format() {
         guard var f = adapter.formatter else { app.toast = "No formatter is set up for \(adapter.name)."; return }
         let d = doc, name = f.removeFirst()

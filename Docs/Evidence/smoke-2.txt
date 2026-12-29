@@ -1,0 +1,7 @@
+output=1
+4
+9
+16
+25 verdict=passed current=true steps=7 step=6 route=playground
+footprint=114.9MiB cpu=0.495s uptime=488706.05
+Smoke test passed.
