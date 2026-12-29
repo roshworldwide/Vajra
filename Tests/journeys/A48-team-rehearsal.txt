@@ -1,0 +1,19 @@
+# A team round alone is labelled as a rehearsal and never mixes with official results.
+size 1280x800
+welcomed
+round team B01 B04
+wait 700
+expect rehearsal
+check official results == 0
+problem 0
+wait 500
+expect Problem A
+solve reference
+wait 800
+go visual
+expect Closed until you finish
+finish
+wait 700
+check contests == 1 practice
+check official results == 0
+quit

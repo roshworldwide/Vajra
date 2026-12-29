@@ -1,0 +1,17 @@
+#!/bin/bash
+# Scripts/test [A03 A05 …]   Runs acceptance groups in a disposable place. Exits nonzero when a required check fails.
+source "$(dirname "$0")/common.sh"; swift_tools; cd "$ROOT"
+swift build --product acceptance >/dev/null; swift build --product cmguard >/dev/null
+out="$(mktemp -d)"; trap 'rm -rf "$out"' EXIT
+bin=.build/debug/acceptance
+if [ $# -gt 0 ]; then "$bin" "$@"; exit $?; fi
+# Three lanes. Timing checks run alone at the end, so other work cannot disturb them.
+ids=($("$bin" --list)); quiet=(A05 A06 A13); lanes=("" "" ""); n=0
+for i in "${ids[@]}"; do case " ${quiet[*]} " in *" $i "*) continue;; esac; lanes[$((n % 3))]+=" $i"; n=$((n + 1)); done
+pids=(); for k in 0 1 2; do "$bin" ${lanes[$k]} >"$out/$k" 2>&1 & pids+=($!); done
+bad=0; for p in "${pids[@]}"; do wait "$p" || bad=1; done
+"$bin" ${quiet[*]} >"$out/3" 2>&1 || bad=1
+grep -h -v '^pass ' "$out"/[0-3] | sort -s -k1,1 || true
+awk '/^pass /{p+=$2; f+=$4; s+=$6} END{printf "TOTAL  pass %d  fail %d  skipped %d\n", p, f, s}' "$out"/[0-3]
+lines=$(cat "$out"/[0-3] | grep -c '^pass '); [ "$lines" -eq 4 ] || { say "One lane did not finish."; bad=1; }
+exit $bad

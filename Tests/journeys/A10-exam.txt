@@ -1,0 +1,15 @@
+# Exam mode closes hints, titles, lessons and answers.
+size 1280x800
+welcomed
+mode exam
+open B02-E01
+wait 700
+refuse robot between
+refuse Show a hint
+open B02-L01
+expect Closed until you finish
+mode learn
+open B02-E01
+wait 500
+expect robot between
+quit

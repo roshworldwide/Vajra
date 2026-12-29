@@ -1,0 +1,1320 @@
+=== python | count | Count up |
+limit = 5
+total = 0
+
+for number in range(1, limit + 1):
+    total += number
+
+print(total)
+=== python | sort | Sort a list |
+numbers = [5, 2, 4, 1]
+
+for i in range(len(numbers)):
+    for j in range(len(numbers) - 1 - i):
+        if numbers[j] > numbers[j + 1]:
+            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]
+
+print(numbers)
+=== python | recursion | A function that calls itself |
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+answer = factorial(4)
+print(answer)
+=== python | special | Two names, one list |
+first = [1, 2]
+second = first
+copy = list(first)
+
+second.append(3)
+copy.append(9)
+
+print(first)
+print(copy)
+=== cpp | count | Count up |
+#include <iostream>
+
+int main() {
+    int limit = 5;
+    int total = 0;
+
+    for (int number = 1; number <= limit; ++number) {
+        total += number;
+    }
+
+    std::cout << total << '\n';
+}
+=== cpp | sort | Sort a list |
+#include <iostream>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<int> numbers = {5, 2, 4, 1};
+    int n = numbers.size();
+
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j + 1 < n - i; ++j) {
+            if (numbers[j] > numbers[j + 1]) {
+                std::swap(numbers[j], numbers[j + 1]);
+            }
+        }
+    }
+
+    for (int x : numbers) std::cout << x << ' ';
+    std::cout << '\n';
+}
+=== cpp | recursion | A function that calls itself |
+#include <iostream>
+
+long long factorial(int n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+int main() {
+    long long answer = factorial(4);
+    std::cout << answer << '\n';
+}
+=== cpp | special | A reference is another name |
+#include <iostream>
+#include <map>
+#include <string>
+#include <vector>
+
+void addBonus(std::vector<int>& scores, int bonus) {
+    for (int& s : scores) s += bonus;
+}
+
+int main() {
+    std::vector<int> scores = {7, 9};
+    std::vector<int> copy = scores;
+    addBonus(scores, 5);
+
+    std::map<std::string, int> best;
+    best["Ada"] = scores[0];
+    best["Lin"] = scores[1];
+
+    std::cout << scores[0] << ' ' << copy[0] << ' ' << best["Lin"] << '\n';
+}
+=== rust | count | Count up |
+fn main() {
+    let limit = 5;
+    let mut total = 0;
+
+    for number in 1..=limit {
+        total += number;
+    }
+
+    println!("{total}");
+}
+=== rust | sort | Sort a list |
+fn main() {
+    let mut numbers = vec![5, 2, 4, 1];
+    let n = numbers.len();
+
+    for i in 0..n {
+        for j in 0..n - 1 - i {
+            if numbers[j] > numbers[j + 1] {
+                numbers.swap(j, j + 1);
+            }
+        }
+    }
+
+    println!("{numbers:?}");
+}
+=== rust | recursion | A function that calls itself |
+fn factorial(n: u64) -> u64 {
+    if n <= 1 {
+        return 1;
+    }
+    n * factorial(n - 1)
+}
+
+fn main() {
+    let answer = factorial(4);
+    println!("{answer}");
+}
+=== rust | special | A value that moves away |
+fn total_length(words: Vec<String>) -> usize {
+    let mut total = 0;
+    for word in &words {
+        total += word.len();
+    }
+    total
+}
+
+fn main() {
+    let names = vec![String::from("Ada"), String::from("Grace")];
+    let copy = names.clone();
+    let letters = total_length(names);
+    println!("{letters} letters");
+    println!("still here: {}", copy.len());
+}
+=== c | count | Count up |
+#include <stdio.h>
+
+int main(void) {
+    int limit = 5;
+    int total = 0;
+
+    for (int number = 1; number <= limit; ++number) {
+        total += number;
+    }
+
+    printf("%d\n", total);
+    return 0;
+}
+=== c | sort | Sort a list |
+#include <stdio.h>
+
+int main(void) {
+    int numbers[4] = {5, 2, 4, 1};
+    int n = 4;
+
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j + 1 < n - i; ++j) {
+            if (numbers[j] > numbers[j + 1]) {
+                int keep = numbers[j];
+                numbers[j] = numbers[j + 1];
+                numbers[j + 1] = keep;
+            }
+        }
+    }
+
+    for (int i = 0; i < n; ++i) printf("%d ", numbers[i]);
+    printf("\n");
+    return 0;
+}
+=== c | recursion | A function that calls itself |
+#include <stdio.h>
+
+long factorial(int n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+int main(void) {
+    long answer = factorial(4);
+    printf("%ld\n", answer);
+    return 0;
+}
+=== c | special | Memory you ask for |
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Point { int x; int y; };
+
+int main(void) {
+    int *squares = malloc(4 * sizeof(int));
+    int count;
+    for (int i = 0; i < 4; ++i) {
+        squares[i] = i * i;
+    }
+    count = 4;
+
+    struct Point p = {3, 4};
+    p.x += squares[2];
+
+    printf("%d %d\n", p.x, count);
+    free(squares);
+    return 0;
+}
+=== objc | count | Count up |
+#import <Foundation/Foundation.h>
+
+int main(void) {
+    @autoreleasepool {
+        int total = 0;
+        for (int number = 1; number <= 5; number++) {
+            total += number;
+        }
+        printf("%d\n", total);
+    }
+    return 0;
+}
+=== objc | sort | Sort a list |
+#import <Foundation/Foundation.h>
+
+int main(void) {
+    @autoreleasepool {
+        NSMutableArray *numbers = [@[@5, @2, @4, @1] mutableCopy];
+        NSUInteger n = numbers.count;
+        for (NSUInteger i = 0; i < n; i++) {
+            for (NSUInteger j = 0; j + 1 < n - i; j++) {
+                if ([numbers[j] intValue] > [numbers[j + 1] intValue]) {
+                    [numbers exchangeObjectAtIndex:j withObjectAtIndex:j + 1];
+                }
+            }
+        }
+        printf("%s\n", [[numbers componentsJoinedByString:@" "] UTF8String]);
+    }
+    return 0;
+}
+=== objc | recursion | A function that calls itself |
+#import <Foundation/Foundation.h>
+
+long factorial(int n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+int main(void) {
+    @autoreleasepool {
+        long answer = factorial(4);
+        printf("%ld\n", answer);
+    }
+    return 0;
+}
+=== objc | special | Count words with a dictionary |
+#import <Foundation/Foundation.h>
+
+int main(void) {
+    @autoreleasepool {
+        NSArray *words = @[@"sun", @"moon", @"sun"];
+        NSMutableDictionary *seen = [NSMutableDictionary dictionary];
+        for (NSString *word in words) {
+            int before = [seen[word] intValue];
+            seen[word] = @(before + 1);
+        }
+        printf("%d\n", [seen[@"sun"] intValue]);
+    }
+    return 0;
+}
+=== swift | count | Count up |
+let limit = 5
+var total = 0
+
+for number in 1...limit {
+    total += number
+}
+
+print(total)
+=== swift | sort | Sort a list |
+var numbers = [5, 2, 4, 1]
+
+for i in 0..<numbers.count {
+    for j in 0..<(numbers.count - 1 - i) {
+        if numbers[j] > numbers[j + 1] {
+            numbers.swapAt(j, j + 1)
+        }
+    }
+}
+
+print(numbers)
+=== swift | recursion | A function that calls itself |
+func factorial(_ n: Int) -> Int {
+    if n <= 1 { return 1 }
+    return n * factorial(n - 1)
+}
+
+let answer = factorial(4)
+print(answer)
+=== swift | special | A struct copies, a class shares |
+struct Point { var x: Int }
+class Counter { var value = 0 }
+
+var a = Point(x: 1)
+var b = a
+b.x = 9
+
+let first = Counter()
+let second = first
+second.value += 5
+
+print(a.x, b.x, first.value)
+=== go | count | Count up |
+package main
+
+import "fmt"
+
+func main() {
+	limit, total := 5, 0
+
+	for number := 1; number <= limit; number++ {
+		total += number
+	}
+
+	fmt.Println(total)
+}
+=== go | sort | Sort a list |
+package main
+
+import "fmt"
+
+func main() {
+	numbers := []int{5, 2, 4, 1}
+
+	for i := 0; i < len(numbers); i++ {
+		for j := 0; j+1 < len(numbers)-i; j++ {
+			if numbers[j] > numbers[j+1] {
+				numbers[j], numbers[j+1] = numbers[j+1], numbers[j]
+			}
+		}
+	}
+
+	fmt.Println(numbers)
+}
+=== go | recursion | A function that calls itself |
+package main
+
+import "fmt"
+
+func factorial(n int) int {
+	if n <= 1 {
+		return 1
+	}
+	return n * factorial(n-1)
+}
+
+func main() {
+	answer := factorial(4)
+	fmt.Println(answer)
+}
+=== go | special | Slices share, maps count |
+package main
+
+import "fmt"
+
+func main() {
+	words := []string{"sun", "moon", "sun"}
+	seen := map[string]int{}
+
+	for _, word := range words {
+		seen[word]++
+	}
+
+	part := words[:2]
+	part[0] = "star"
+
+	fmt.Println(seen["sun"], words[0])
+}
+=== javascript | count | Count up |
+const limit = 5;
+let total = 0;
+
+for (let number = 1; number <= limit; number++) {
+  total += number;
+}
+
+console.log(total);
+=== javascript | sort | Sort a list |
+const numbers = [5, 2, 4, 1];
+
+for (let i = 0; i < numbers.length; i++) {
+  for (let j = 0; j + 1 < numbers.length - i; j++) {
+    if (numbers[j] > numbers[j + 1]) {
+      [numbers[j], numbers[j + 1]] = [numbers[j + 1], numbers[j]];
+    }
+  }
+}
+
+console.log(numbers.join(' '));
+=== javascript | recursion | A function that calls itself |
+function factorial(n) {
+  if (n <= 1) return 1;
+  return n * factorial(n - 1);
+}
+
+const answer = factorial(4);
+console.log(answer);
+=== javascript | special | Two names, one object |
+const first = { name: 'Ada', points: 1 };
+const second = first;
+const copy = { ...first };
+
+second.points += 10;
+copy.points += 100;
+
+const seen = new Map();
+for (const word of ['sun', 'moon', 'sun']) {
+  seen.set(word, (seen.get(word) ?? 0) + 1);
+}
+
+console.log(first.points, copy.points, seen.get('sun'));
+=== typescript | count | Count up |
+const limit: number = 5;
+let total = 0;
+
+for (let n = 1; n <= limit; n++) {
+  total += n;
+}
+
+console.log(total);
+=== typescript | sort | Sort a list |
+const numbers: number[] = [5, 2, 4, 1];
+
+for (let i = 0; i < numbers.length; i++) {
+  for (let j = 0; j + 1 < numbers.length - i; j++) {
+    if (numbers[j] > numbers[j + 1]) {
+      const keep = numbers[j];
+      numbers[j] = numbers[j + 1];
+      numbers[j + 1] = keep;
+    }
+  }
+}
+
+console.log(numbers.join(' '));
+=== typescript | recursion | A function that calls itself |
+function factorial(n: number): number {
+  if (n <= 1) return 1;
+  return n * factorial(n - 1);
+}
+
+const answer = factorial(4);
+console.log(answer);
+=== typescript | special | A shape for your data |
+type Book = { title: string; pages: number };
+
+const shelf: Book[] = [];
+shelf.push({ title: 'Emma', pages: 474 });
+shelf.push({ title: 'Dune', pages: 412 });
+
+let longest: Book = shelf[0];
+for (const book of shelf) {
+  if (book.pages > longest.pages) longest = book;
+}
+
+console.log(longest.title);
+=== java | count | Count up |
+public class Practice {
+    public static void main(String[] args) {
+        int limit = 5;
+        int total = 0;
+
+        for (int number = 1; number <= limit; number++) {
+            total += number;
+        }
+
+        System.out.println(total);
+    }
+}
+=== java | sort | Sort a list |
+import java.util.Arrays;
+
+public class Practice {
+    public static void main(String[] args) {
+        int[] numbers = {5, 2, 4, 1};
+
+        for (int i = 0; i < numbers.length; i++) {
+            for (int j = 0; j + 1 < numbers.length - i; j++) {
+                if (numbers[j] > numbers[j + 1]) {
+                    int keep = numbers[j];
+                    numbers[j] = numbers[j + 1];
+                    numbers[j + 1] = keep;
+                }
+            }
+        }
+
+        System.out.println(Arrays.toString(numbers));
+    }
+}
+=== java | recursion | A function that calls itself |
+public class Practice {
+    static long factorial(int n) {
+        if (n <= 1) return 1;
+        return n * factorial(n - 1);
+    }
+
+    public static void main(String[] args) {
+        long answer = factorial(4);
+        System.out.println(answer);
+    }
+}
+=== java | special | An object with its own values |
+import java.util.*;
+
+public class Practice {
+    static class Account {
+        int balance = 0;
+
+        void add(int amount) {
+            balance += amount;
+        }
+    }
+
+    public static void main(String[] args) {
+        Account mine = new Account();
+        Account same = mine;
+        same.add(30);
+        mine.add(12);
+
+        Map<String, Integer> book = new HashMap<>();
+        book.put("mine", mine.balance);
+        System.out.println(book);
+    }
+}
+=== ruby | count | Count up |
+limit = 5
+total = 0
+
+(1..limit).each do |number|
+  total += number
+end
+
+puts total
+=== ruby | sort | Sort a list |
+numbers = [5, 2, 4, 1]
+
+(0...numbers.size).each do |i|
+  (0...numbers.size - 1 - i).each do |j|
+    if numbers[j] > numbers[j + 1]
+      numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]
+    end
+  end
+end
+
+p numbers
+=== ruby | recursion | A function that calls itself |
+def factorial(n)
+  return 1 if n <= 1
+  n * factorial(n - 1)
+end
+
+answer = factorial(4)
+puts answer
+=== ruby | special | Count words with a hash |
+words = %w[sun moon sun]
+seen = Hash.new(0)
+
+words.each do |word|
+  seen[word] += 1
+end
+
+same = words
+same << "star"
+
+puts seen["sun"]
+puts words.size
+=== perl | count | Count up |
+my $limit = 5;
+my $total = 0;
+
+for my $number (1 .. $limit) {
+    $total += $number;
+}
+
+print "$total\n";
+=== perl | sort | Sort a list |
+my @numbers = (5, 2, 4, 1);
+
+for my $i (0 .. $#numbers) {
+    for my $j (0 .. $#numbers - 1 - $i) {
+        if ($numbers[$j] > $numbers[$j + 1]) {
+            @numbers[$j, $j + 1] = @numbers[$j + 1, $j];
+        }
+    }
+}
+
+print "@numbers\n";
+=== perl | recursion | A function that calls itself |
+sub factorial {
+    my $n = shift;
+    return 1 if $n <= 1;
+    return $n * factorial($n - 1);
+}
+
+my $answer = factorial(4);
+print "$answer\n";
+=== perl | special | Count words with a hash |
+my @words = ("sun", "moon", "sun");
+my %seen;
+
+for my $word (@words) {
+    $seen{$word}++;
+}
+
+my $list = \@words;
+push @$list, "star";
+
+print "$seen{sun} ", scalar(@words), "\n";
+=== bash | count | Count up |
+limit=5
+total=0
+
+for ((number = 1; number <= limit; number++)); do
+  total=$((total + number))
+done
+
+echo "$total"
+=== bash | sort | Sort a list |
+numbers=(5 2 4 1)
+n=${#numbers[@]}
+
+for ((i = 0; i < n; i++)); do
+  for ((j = 0; j < n - 1 - i; j++)); do
+    if ((numbers[j] > numbers[j + 1])); then
+      keep=${numbers[j]}
+      numbers[j]=${numbers[j + 1]}
+      numbers[j + 1]=$keep
+    fi
+  done
+done
+
+echo "${numbers[@]}"
+=== bash | recursion | A function that calls itself |
+answer=1
+
+factorial() {
+  local n=$1
+  if ((n <= 1)); then
+    return
+  fi
+  answer=$((answer * n))
+  factorial $((n - 1))
+}
+
+factorial 4
+echo "$answer"
+=== bash | special | Walk through words |
+sentence="the sea is calm"
+longest=""
+
+for word in $sentence; do
+  if ((${#word} > ${#longest})); then
+    longest=$word
+  fi
+done
+
+echo "$longest"
+=== zsh | count | Count up |
+limit=5
+total=0
+
+for number in {1..$limit}; do
+  (( total += number ))
+done
+
+print $total
+=== zsh | sort | Sort a list |
+numbers=(5 2 4 1)
+n=$#numbers
+
+for (( i = 1; i <= n; i++ )); do
+  for (( j = 1; j <= n - i; j++ )); do
+    if (( numbers[j] > numbers[j + 1] )); then
+      keep=$numbers[j]
+      numbers[j]=$numbers[j+1]
+      numbers[j+1]=$keep
+    fi
+  done
+done
+
+print $numbers
+=== zsh | recursion | A function that calls itself |
+answer=1
+
+factorial() {
+  local n=$1
+  if (( n <= 1 )); then
+    return
+  fi
+  (( answer *= n ))
+  factorial $(( n - 1 ))
+}
+
+factorial 4
+print $answer
+=== zsh | special | Count words with a map |
+typeset -A seen
+words=(sun moon sun)
+
+for word in $words; do
+  (( seen[$word] += 1 ))
+done
+
+print $seen[sun]
+=== sql | count | Add up rows |
+CREATE TABLE study(day INTEGER, minutes INTEGER);
+INSERT INTO study VALUES (1, 20), (2, 35), (3, 15);
+
+SELECT day, SUM(minutes) OVER (ORDER BY day) AS so_far
+FROM study
+ORDER BY day;
+=== sql | group | Filter, group, sort |
+CREATE TABLE sales(city TEXT, amount INTEGER);
+INSERT INTO sales VALUES
+  ('Pune', 40), ('Oslo', 15), ('Pune', 25),
+  ('Lima', 5), ('Oslo', 30), ('Lima', 60);
+
+SELECT city, SUM(amount) AS total
+FROM sales
+WHERE amount >= 10
+GROUP BY city
+HAVING COUNT(*) > 1
+ORDER BY total DESC;
+=== sql | join | Match two tables |
+CREATE TABLE people(id INTEGER, name TEXT);
+CREATE TABLE books(owner INTEGER, title TEXT);
+INSERT INTO people VALUES (1, 'Ada'), (2, 'Lin');
+INSERT INTO books VALUES (1, 'Emma'), (2, 'Dune'), (1, 'Ulysses');
+
+SELECT name, title
+FROM people
+JOIN books ON books.owner = people.id
+WHERE title <> 'Dune';
+
+UPDATE people SET name = 'Lina' WHERE id = 2;
+=== html | page | A small page |
+<!doctype html>
+<main class="card">
+  <h1>Night sky</h1>
+  <p>Three stars are <strong>visible</strong>.</p>
+  <ul id="stars">
+    <li>Vega</li>
+    <li>Deneb</li>
+    <li>Altair</li>
+  </ul>
+  <img src="sky.png" alt="The night sky">
+</main>
+=== css | rules | Three rules |
+:root {
+  --glow: #8fd3ff;
+}
+
+.card {
+  padding: 24px;
+  border-radius: 18px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .card {
+    color: var(--glow);
+  }
+}
+=== json | nested | Values inside values |
+{
+  "name": "Vega",
+  "distance": 25.04,
+  "visible": true,
+  "colours": ["blue", "white"],
+  "place": {
+    "constellation": "Lyra",
+    "rank": 5
+  }
+}
+=== yaml | nested | Indents make the shape |
+name: night-build
+steps:
+  - name: fetch
+    retries: 2
+  - name: test
+    parallel: true
+notify:
+  email: team@example.com
+=== toml | tables | Tables and values |
+title = "Night build"
+
+[server]
+port = 8080
+hosts = ["a", "b"]
+
+[limits]
+memory = 256
+=== markdown | headings | Headings make the shape |
+# Night sky
+
+What you can see tonight.
+
+## Stars
+
+- Vega
+- Deneb
+
+## Planets
+
+Jupiter rises late.
+=== text | lines | Line by line |
+Vega is bright.
+Deneb is far away.
+Altair spins fast.
+=== kotlin | count | Count up | limit=2 total=3 loop=5 body=6 print=9
+fun main() {
+    val limit = 5
+    var total = 0
+
+    for (number in 1..limit) {
+        total += number
+    }
+
+    println(total)
+}
+=== kotlin | sort | Sort a list | list=2 outer=4 inner=5 if=6 swap=7 print=14
+fun main() {
+    val numbers = mutableListOf(5, 2, 4, 1)
+
+    for (i in numbers.indices) {
+        for (j in 0 until numbers.size - 1 - i) {
+            if (numbers[j] > numbers[j + 1]) {
+                numbers[j] = numbers[j + 1].also { numbers[j + 1] = numbers[j] }
+
+            }
+        }
+    }
+
+
+    println(numbers)
+}
+=== kotlin | recursion | A function that calls itself | fn=1 base=2 rec=3 call=7 print=8
+fun factorial(n: Int): Int {
+    if (n <= 1) return 1
+    return n * factorial(n - 1)
+}
+
+fun main() {
+    val answer = factorial(4)
+    println(answer)
+}
+=== scala | count | Count up | limit=2 total=3 loop=5 body=6 print=8
+@main def run() =
+  val limit = 5
+  var total = 0
+
+  for number <- 1 to limit do
+    total += number
+
+  println(total)
+=== scala | sort | Sort a list | list=2 outer=4 inner=5 if=6 swap=7 print=11
+@main def run() =
+  val numbers = Array(5, 2, 4, 1)
+
+  for i <- numbers.indices do
+    for j <- 0 until numbers.length - 1 - i do
+      if numbers(j) > numbers(j + 1) then
+        val keep = numbers(j)
+        numbers(j) = numbers(j + 1)
+        numbers(j + 1) = keep
+
+  println(numbers.mkString(" "))
+=== scala | recursion | A function that calls itself | fn=1 base=2 rec=3 call=6 print=7
+def factorial(n: Int): Int =
+  if n <= 1 then 1
+  else n * factorial(n - 1)
+
+@main def run() =
+  val answer = factorial(4)
+  println(answer)
+=== csharp | count | Count up | limit=1 total=2 loop=4 body=6 print=9
+var limit = 5;
+var total = 0;
+
+for (var number = 1; number <= limit; number++)
+{
+    total += number;
+}
+
+Console.WriteLine(total);
+=== csharp | sort | Sort a list | list=1 outer=3 inner=5 if=7 swap=9 print=14
+int[] numbers = { 5, 2, 4, 1 };
+
+for (var i = 0; i < numbers.Length; i++)
+{
+    for (var j = 0; j + 1 < numbers.Length - i; j++)
+    {
+        if (numbers[j] > numbers[j + 1])
+        {
+            (numbers[j], numbers[j + 1]) = (numbers[j + 1], numbers[j]);
+        }
+    }
+}
+
+Console.WriteLine(string.Join(" ", numbers));
+=== csharp | recursion | A function that calls itself | fn=1 base=3 rec=4 call=7 print=8
+int Factorial(int n)
+{
+    if (n <= 1) return 1;
+    return n * Factorial(n - 1);
+}
+
+var answer = Factorial(4);
+Console.WriteLine(answer);
+=== fsharp | count | Count up | limit=1 total=2 loop=4 body=5 print=7
+let limit = 5
+let mutable total = 0
+
+for number in 1 .. limit do
+    total <- total + number
+
+printfn "%d" total
+=== fsharp | sort | Sort a list | list=1 outer=3 inner=4 if=5 swap=6 print=10
+let numbers = [| 5; 2; 4; 1 |]
+
+for i in 0 .. numbers.Length - 1 do
+    for j in 0 .. numbers.Length - 2 - i do
+        if numbers.[j] > numbers.[j + 1] then
+            let keep = numbers.[j]
+            numbers.[j] <- numbers.[j + 1]
+            numbers.[j + 1] <- keep
+
+printfn "%A" numbers
+=== fsharp | recursion | A function that calls itself | fn=1 base=2 rec=3 call=5 print=6
+let rec factorial n =
+    if n <= 1 then 1
+    else n * factorial (n - 1)
+
+let answer = factorial 4
+printfn "%d" answer
+=== php | count | Count up | limit=2 total=3 loop=5 body=6 print=9
+<?php
+$limit = 5;
+$total = 0;
+
+for ($number = 1; $number <= $limit; $number++) {
+    $total += $number;
+}
+
+echo $total, "\n";
+=== php | sort | Sort a list | list=2 outer=4 inner=5 if=6 swap=7 print=12
+<?php
+$numbers = [5, 2, 4, 1];
+
+for ($i = 0; $i < count($numbers); $i++) {
+    for ($j = 0; $j + 1 < count($numbers) - $i; $j++) {
+        if ($numbers[$j] > $numbers[$j + 1]) {
+            [$numbers[$j], $numbers[$j + 1]] = [$numbers[$j + 1], $numbers[$j]];
+        }
+    }
+}
+
+echo implode(' ', $numbers), "\n";
+=== php | recursion | A function that calls itself | fn=2 base=3 rec=4 call=7 print=8
+<?php
+function factorial($n) {
+    if ($n <= 1) return 1;
+    return $n * factorial($n - 1);
+}
+
+$answer = factorial(4);
+echo $answer, "\n";
+=== lua | count | Count up | limit=1 total=2 loop=4 body=5 print=8
+local limit = 5
+local total = 0
+
+for number = 1, limit do
+  total = total + number
+end
+
+print(total)
+=== lua | sort | Sort a list | list=1 outer=3 inner=4 if=5 swap=6 print=11
+local numbers = {5, 2, 4, 1}
+
+for i = 1, #numbers do
+  for j = 1, #numbers - i do
+    if numbers[j] > numbers[j + 1] then
+      numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]
+    end
+  end
+end
+
+print(table.concat(numbers, " "))
+=== lua | recursion | A function that calls itself | fn=1 base=2 rec=3 call=6 print=7
+local function factorial(n)
+  if n <= 1 then return 1 end
+  return n * factorial(n - 1)
+end
+
+local answer = factorial(4)
+print(answer)
+=== r | count | Count up | limit=1 total=2 loop=4 body=5 print=8
+limit <- 5
+total <- 0
+
+for (number in 1:limit) {
+  total <- total + number
+}
+
+cat(total, "\n")
+=== r | sort | Sort a list | list=1 outer=3 inner=4 if=5 swap=6 print=13
+numbers <- c(5, 2, 4, 1)
+
+for (i in 1:(length(numbers) - 1)) {
+  for (j in 1:(length(numbers) - i)) {
+    if (numbers[j] > numbers[j + 1]) {
+      keep <- numbers[j]
+      numbers[j] <- numbers[j + 1]
+      numbers[j + 1] <- keep
+    }
+  }
+}
+
+cat(numbers, "\n")
+=== r | recursion | A function that calls itself | fn=1 base=2 rec=3 call=6 print=7
+factorial_of <- function(n) {
+  if (n <= 1) return(1)
+  n * factorial_of(n - 1)
+}
+
+answer <- factorial_of(4)
+cat(answer, "\n")
+=== julia | count | Count up | limit=2 total=3 loop=5 body=6 print=9
+function main()
+    limit = 5
+    total = 0
+
+    for number in 1:limit
+        total += number
+    end
+
+    println(total)
+end
+main()
+=== julia | sort | Sort a list | list=1 outer=3 inner=4 if=5 swap=6 print=11
+numbers = [5, 2, 4, 1]
+
+for i in 1:length(numbers)
+    for j in 1:length(numbers) - i
+        if numbers[j] > numbers[j + 1]
+            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]
+        end
+    end
+end
+
+println(numbers)
+=== julia | recursion | A function that calls itself | fn=1 base=2 rec=3 call=6 print=7
+function factorial_of(n)
+    n <= 1 && return 1
+    return n * factorial_of(n - 1)
+end
+
+answer = factorial_of(4)
+println(answer)
+=== dart | count | Count up | limit=2 total=3 loop=5 body=6 print=9
+void main() {
+  var limit = 5;
+  var total = 0;
+
+  for (var number = 1; number <= limit; number++) {
+    total += number;
+  }
+
+  print(total);
+}
+=== dart | sort | Sort a list | list=2 outer=4 inner=5 if=6 swap=7 print=14
+void main() {
+  var numbers = [5, 2, 4, 1];
+
+  for (var i = 0; i < numbers.length; i++) {
+    for (var j = 0; j + 1 < numbers.length - i; j++) {
+      if (numbers[j] > numbers[j + 1]) {
+        final keep = numbers[j];
+        numbers[j] = numbers[j + 1];
+        numbers[j + 1] = keep;
+      }
+    }
+  }
+
+  print(numbers);
+}
+=== dart | recursion | A function that calls itself | fn=1 base=2 rec=3 call=7 print=8
+int factorial(int n) {
+  if (n <= 1) return 1;
+  return n * factorial(n - 1);
+}
+
+void main() {
+  var answer = factorial(4);
+  print(answer);
+}
+=== zig | count | Count up | limit=4 total=5 loop=7 body=8 print=11
+const std = @import("std");
+
+pub fn main() void {
+    const limit: u32 = 5;
+    var total: u32 = 0;
+
+    for (1..limit + 1) |number| {
+        total += @intCast(number);
+    }
+
+    std.debug.print("{d}\n", .{total});
+}
+=== zig | sort | Sort a list | list=4 outer=6 inner=7 if=8 swap=9 print=14
+const std = @import("std");
+
+pub fn main() void {
+    var numbers = [_]i32{ 5, 2, 4, 1 };
+
+    for (0..numbers.len) |i| {
+        for (0..numbers.len - 1 - i) |j| {
+            if (numbers[j] > numbers[j + 1]) {
+                std.mem.swap(i32, &numbers[j], &numbers[j + 1]);
+            }
+        }
+    }
+
+    std.debug.print("{any}\n", .{numbers});
+}
+=== zig | recursion | A function that calls itself | fn=3 base=4 rec=5 call=9 print=10
+const std = @import("std");
+
+fn factorial(n: u64) u64 {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+pub fn main() void {
+    const answer = factorial(4);
+    std.debug.print("{d}\n", .{answer});
+}
+=== nim | count | Count up | limit=1 total=2 loop=4 body=5 print=7
+let limit = 5
+var total = 0
+
+for number in 1 .. limit:
+  total += number
+
+echo total
+=== nim | sort | Sort a list | list=1 outer=3 inner=4 if=5 swap=6 print=8
+var numbers = @[5, 2, 4, 1]
+
+for i in 0 ..< numbers.len:
+  for j in 0 ..< numbers.len - 1 - i:
+    if numbers[j] > numbers[j + 1]:
+      swap numbers[j], numbers[j + 1]
+
+echo numbers
+=== nim | recursion | A function that calls itself | fn=1 base=2 rec=3 call=5 print=6
+proc factorial(n: int): int =
+  if n <= 1: return 1
+  n * factorial(n - 1)
+
+let answer = factorial(4)
+echo answer
+=== fortran | count | Count up | limit=3 total=4 loop=6 body=7 print=10
+program practice
+  integer :: number, total, limit
+  limit = 5
+  total = 0
+
+  do number = 1, limit
+    total = total + number
+  end do
+
+  print '(I0)', total
+end program
+=== fortran | sort | Sort a list | list=3 outer=5 inner=6 if=7 swap=8 print=15
+program practice
+  integer :: numbers(4), i, j, keep
+  numbers = [5, 2, 4, 1]
+
+  do i = 1, 4
+    do j = 1, 4 - i
+      if (numbers(j) > numbers(j + 1)) then
+        keep = numbers(j)
+        numbers(j) = numbers(j + 1)
+        numbers(j + 1) = keep
+      end if
+    end do
+  end do
+
+  print '(4(I0, 1X))', numbers
+end program
+=== fortran | recursion | A function that calls itself | fn=8 base=11 rec=13 call=3 print=4
+program practice
+  integer :: answer
+  answer = factorial(4)
+  print '(I0)', answer
+
+contains
+
+  recursive integer function factorial(n) result(f)
+    integer, intent(in) :: n
+    if (n <= 1) then
+      f = 1
+    else
+      f = n * factorial(n - 1)
+    end if
+  end function
+end program
+=== ocaml | count | Count up | limit=2 total=3 loop=4 body=5 print=7
+let () =
+  let limit = 5 in
+  let total = ref 0 in
+  for number = 1 to limit do
+    total := !total + number
+  done;
+  Printf.printf "%d\n" !total
+=== ocaml | sort | Sort a list | list=2 outer=3 inner=4 if=5 swap=6 print=12
+let () =
+  let numbers = [| 5; 2; 4; 1 |] in
+  for i = 0 to 3 do
+    for j = 0 to 2 - i do
+      if numbers.(j) > numbers.(j + 1) then begin
+        let keep = numbers.(j) in
+        numbers.(j) <- numbers.(j + 1);
+        numbers.(j + 1) <- keep
+      end
+    done
+  done;
+  Array.iter (Printf.printf "%d ") numbers
+=== ocaml | recursion | A function that calls itself | fn=1 base=2 rec=3 call=6 print=7
+let rec factorial n =
+  if n <= 1 then 1
+  else n * factorial (n - 1)
+
+let () =
+  let answer = factorial 4 in
+  Printf.printf "%d\n" answer
+=== haskell | recursion | A function that calls itself | fn=1 base=2 rec=3 call=7 print=8
+factorial :: Int -> Int
+factorial 1 = 1
+factorial n = n * factorial (n - 1)
+
+main :: IO ()
+main = do
+  let answer = factorial 4
+  print answer
+=== haskell | count | Fold numbers together | limit=5 total=6 loop=6 body=6 print=7
+import Data.List (foldl')
+
+main :: IO ()
+main = do
+  let limit = 5 :: Int
+      total = foldl' (+) 0 [1 .. limit]
+  print total
+=== elixir | recursion | A function that calls itself | fn=2 base=2 rec=3 call=6 print=7
+defmodule Practice do
+  def factorial(1), do: 1
+  def factorial(n), do: n * factorial(n - 1)
+end
+
+answer = Practice.factorial(4)
+IO.puts(answer)
+=== elixir | count | Fold numbers together | limit=1 total=3 loop=3 body=3 print=5
+limit = 5
+
+total = Enum.reduce(1..limit, 0, fn number, total -> total + number end)
+
+IO.puts(total)
+=== erlang | recursion | A function that calls itself | fn=3 base=3 rec=4 call=7 print=8
+#!/usr/bin/env escript
+
+factorial(1) -> 1;
+factorial(N) -> N * factorial(N - 1).
+
+main(_) ->
+    Answer = factorial(4),
+    io:format("~p~n", [Answer]).
+=== erlang | count | Fold numbers together | limit=4 total=5 loop=5 body=5 print=6
+#!/usr/bin/env escript
+
+main(_) ->
+    Limit = 5,
+    Total = lists:foldl(fun(Number, Sum) -> Sum + Number end, 0, lists:seq(1, Limit)),
+    io:format("~p~n", [Total]).
+=== clojure | recursion | A function that calls itself | fn=1 base=3 rec=4 call=6 print=7
+(defn factorial [n]
+  (if (<= n 1)
+    1
+    (* n (factorial (dec n)))))
+
+(def answer (factorial 4))
+(println answer)
+=== clojure | count | Fold numbers together | limit=1 total=3 loop=3 body=3 print=5
+(def limit 5)
+
+(def total (reduce (fn [sum number] (+ sum number)) 0 (range 1 (inc limit))))
+
+(println total)

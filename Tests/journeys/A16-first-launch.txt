@@ -1,0 +1,24 @@
+# A new learner changes one value, makes a typo and recovers. No Terminal, no jargon.
+size 1280x800
+expect Change a number. Watch what happens.
+expect Nothing leaves it
+check attempts == 0
+tap Try a loop
+expect If the limit is 5, what will the total be?
+fill Your guess => 15
+tap See the result
+until
+check output == 15
+replace limit = 5 => limit = 10
+until
+check output == 55
+replace print(total) => prnt(total)
+until
+check verdict == runtimeError
+tap Explain
+expect prnt
+undo
+until
+check output == 55
+check drafts == 1
+quit

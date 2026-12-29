@@ -1,0 +1,5 @@
+#!/bin/bash
+# Runs every lesson, exercise, lab and project program, then writes the content pack. Nothing is written when a check fails.
+source "$(dirname "$0")/common.sh"; need python3 "Install with: brew install python"; cd "$ROOT"
+python3 Content/build.py --native --jobs "${JOBS:-4}"
+python3 Content/extras_build.py

@@ -1,0 +1,70 @@
+  FAIL STEP java.recursion plays and says where it comes from: 0 steps, passed   
+  FAIL STEP java.recursion call tree is one chain of four: ["program() -"]
+  FAIL STEP java.recursion goes four calls deep: got nil, expected Optional(4)
+  FAIL STEP java.recursion returns 1, 2, 6, 24: got [], expected ["1", "2", "6", "24"]
+  skip A13 Scala sample: `scala` was not found. Install with Homebrew: `brew install scala`.
+  skip A13 Kotlin sample: `kotlinc` was not found. Install with Homebrew: `brew install kotlin`.
+  skip A13 C# sample: `dotnet` was not found. Needs the .NET 10 SDK or later for single files.
+  skip A13 F# sample: `dotnet` was not found. Needs the .NET SDK.
+  skip A13 PHP sample: `php` was not found. Install with Homebrew: `brew install php`.
+  skip A13 R sample: `Rscript` was not found. Install with Homebrew: `brew install r`.
+  skip A13 Lua sample: `lua` was not found. Install with Homebrew: `brew install lua`.
+  skip A13 Julia sample: `julia` was not found. Install with Homebrew: `brew install julia`.
+  skip A13 Zig sample: `zig` was not found. Install with Homebrew: `brew install zig`.
+  skip A13 Dart sample: `dart` was not found. Install with Homebrew: `brew install dart`.
+  skip A13 Haskell sample: `runghc` was not found. Install with Homebrew: `brew install ghc`.
+  skip A13 OCaml sample: `ocaml` was not found. Install with Homebrew: `brew install ocaml`.
+  skip A13 Elixir sample: `elixir` was not found. Install with Homebrew: `brew install elixir`.
+  skip A13 Erlang sample: `escript` was not found. Install with Homebrew: `brew install erlang`.
+  skip A13 Clojure sample: `clojure` was not found. Install with Homebrew: `brew install clojure/tools/clojure`.
+  skip A13 Fortran sample: `gfortran` was not found. Install with Homebrew: `brew install gcc`.
+  skip A13 Nim sample: `nim` was not found. Install with Homebrew: `brew install nim`.
+A01  0.1s
+A02  1.0s
+A03  3.4s
+A04  2.0s
+A05  1.3s
+A06  5.3s
+A07  0.1s
+A08  5.2s
+A09  0.2s
+A10  0.0s
+A11  2.3s
+A13  12.0s
+A17  0.1s
+A18  0.0s
+A19  0.0s
+A20  0.0s
+A21  0.0s
+A22  0.5s
+A23  3.2s
+A24  2.5s
+A25  0.0s
+A26  0.0s
+A27  2.2s
+A28  0.0s
+A29  0.0s
+A30  0.0s
+A31  0.0s
+A32  0.0s
+A34  1.0s
+A36  0.0s
+A37  0.0s
+A38  1.0s
+A39  1.2s
+A40  0.0s
+A41  0.4s
+A42  0.0s
+A43  0.0s
+A44  0.4s
+A45  1.3s
+A46  0.0s
+A47  3.8s
+A49  0.0s
+A50  0.0s
+A51  0.0s
+PLAN  0.0s
+STEP  23.0s
+STEP2  45.8s
+VIS  0.1s
+TOTAL  pass 1326  fail 4  skipped 17

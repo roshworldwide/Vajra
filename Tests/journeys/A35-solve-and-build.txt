@@ -1,0 +1,21 @@
+# One Solve and one Build task. Time is counted once and neither passes for the other.
+size 1280x800
+welcomed
+open B00-E07
+wait 700
+solve reference
+wait 500
+check passes == 1
+check solve skills == 1
+check build evidence == 0
+open E02-X03
+wait 1500
+answer-lab reference
+wait 800
+check passes == 2
+check minutes counted once == yes
+go progress
+sub progress Evidence
+expect Debugging
+expect Implementation
+quit

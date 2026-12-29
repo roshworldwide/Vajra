@@ -1,0 +1,15 @@
+#!/bin/bash
+# Scripts/journeys [app] [name …]   Drives the real app through whole tasks, as a learner would, with throwaway profiles.
+# The windows stay behind yours. Text on screen and the stored record are both checked. Exits nonzero on any failure.
+source "$(dirname "$0")/common.sh"; app="$BUNDLE"; if [ $# -gt 0 ] && [ -d "$1" ]; then app="$1"; shift; fi
+bin="$app/Contents/MacOS/CodeMastery"; [ -x "$bin" ] || fail "no app at $app. Run Scripts/bundle first."
+t="$(mktemp -d)"; trap 'rm -rf "$t"' EXIT; cd "$t"; names=("$@"); [ ${#names[@]} -gt 0 ] || { for f in "$ROOT"/Tests/journeys/*.txt; do names+=("$(basename "$f" .txt)"); done; }
+one() {   # name
+  local extra=""; grep -q '^days ' "$ROOT/Tests/journeys/$1.txt" && extra="--simulated-clock"
+  "$bin" --profile-root "$t/$1" --script "$ROOT/Tests/journeys/$1.txt" --quiet --behind $extra >"$t/$1.out" 2>&1 & local p=$!
+  for _ in $(seq 1 450); do kill -0 $p 2>/dev/null || break; sleep 0.2; done
+  if kill -0 $p 2>/dev/null; then kill $p; echo "FAIL $1 did not finish in 90 seconds" >>"$t/$1.out"; fi; wait $p 2>/dev/null || true
+}
+n=0; for j in "${names[@]}"; do one "$j" & n=$((n + 1)); [ $((n % 3)) -eq 0 ] && wait; done; wait
+bad=0; for j in "${names[@]}"; do ok=$(grep -c '^ok' "$t/$j.out" || true); f=$(grep -c 'FAIL\|cannot be pressed\|no control named\|unknown step' "$t/$j.out" || true); printf '%-28s ok %2d  fail %d\n' "$j" "$ok" "$f"; [ "$f" -eq 0 ] && [ "$ok" -gt 0 ] || { bad=1; grep 'FAIL\|cannot be pressed\|no control named\|unknown step' "$t/$j.out" || true; }; done
+exit $bad

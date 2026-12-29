@@ -1,0 +1,50 @@
+size 1280x800
+go visualizer
+wait 600
+viz python sort
+viz stop
+expect Observed in your run
+viz step 4
+expect trade.
+expect numbers, list
+viz verify 24
+viz step 28
+expect Printed so far: [1, 2, 4, 5]
+viz rust special
+viz stop
+viz step 5
+expect Observed in your run
+viz lens calls
+expect total_length
+viz sql group
+viz stop
+viz step 6
+expect SELECT builds only the columns
+viz json nested
+expect Read from your file
+viz kotlin sort
+viz stop
+expect Simplified example
+refuse Observed in your run
+viz edit fun main() { println(1) }
+tap Visualize
+expect cannot be recorded here
+tap Show the example
+expect Simplified example
+viz cpp count
+viz edit int main() { return 5 }
+tap Visualize
+expect It does not build yet
+viz python count
+viz stop
+viz edit print(1 / 0)
+tap Visualize
+wait 1200
+viz stop
+viz step 99
+expect nothing caught the error
+go playground
+viz program
+expect Observed in your run
+audit visualizer
+quit

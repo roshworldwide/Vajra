@@ -1,0 +1,25 @@
+#!/bin/bash
+# Reports what this Mac can do. Changes nothing.
+source "$(dirname "$0")/common.sh"
+bad=0
+row() { printf '  %-10s %s\n' "$1" "$2"; }
+say "Needed to build"
+v="$(sw_vers -productVersion)"; [ "${v%%.*}" -ge 15 ] && row ok "macOS $v" || { row MISSING "macOS 15 or later (this is $v)"; bad=1; }
+if xcode-select -p >/dev/null 2>&1 && command -v swift >/dev/null; then row ok "$(swift --version 2>/dev/null | head -1)"; else row MISSING "Swift 6.2 or later. Install with: xcode-select --install"; bad=1; fi
+for t in codesign iconutil; do command -v $t >/dev/null && row ok "$t" || { row MISSING "$t"; bad=1; }; done
+free=$(df -k "$ROOT" | awk 'NR==2{print int($4/1048576)}'); [ "$free" -ge 3 ] && row ok "$free GB free" || { row LOW "$free GB free, 3 GB is needed"; bad=1; }
+[ -w "$PLACE" ] && row ok "can write beside the project" || { row MISSING "permission to write in the parent folder"; bad=1; }
+say "Languages (each one is optional)"
+while IFS='|' read -r n t h; do
+  p="$(PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.cargo/bin:$PATH" command -v "$t" || true)"; [ -n "$p" ] && row found "$n" || row absent "$n. $h"
+done <<'LIST'
+Python|python3|brew install python
+C and C++|clang++|xcode-select --install
+Rust|rustc|brew install rust
+Swift|swift|xcode-select --install
+JavaScript|node|brew install node
+Go|go|brew install go
+Ruby|ruby|brew install ruby
+LIST
+say "App"; [ -d "$APP" ] && row found "Code Mastery.app $(/usr/bin/defaults read "$APP/Contents/Info" CFBundleShortVersionString 2>/dev/null || echo '?')" || row absent "not installed yet. Run Scripts/install"
+[ $bad -eq 0 ] && say "Ready to build." || fail "fix the rows above first."

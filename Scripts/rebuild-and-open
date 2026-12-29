@@ -1,0 +1,3 @@
+#!/bin/bash
+# One command: build, install and open the app.
+source "$(dirname "$0")/common.sh"; "$ROOT/Scripts/install"; open "$APP"

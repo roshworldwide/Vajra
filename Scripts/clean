@@ -1,0 +1,7 @@
+#!/bin/bash
+# Removes only what these scripts generate inside .build. Your work, the installed app and earlier builds stay.
+source "$(dirname "$0")/common.sh"; cd "$ROOT"
+[ -d .build ] || { say "Nothing to remove."; exit 0; }
+[ -L .build ] && fail ".build is a link. It was left alone."
+say "Removing $(du -sh .build | cut -f1 | tr -d ' ') of build products in $ROOT/.build"; rm -rf "$ROOT/.build"
+[ -d "$PLACE/Previous Builds" ] && say "Earlier builds are kept in $PLACE/Previous Builds. Remove them in Finder when you no longer need them." || true

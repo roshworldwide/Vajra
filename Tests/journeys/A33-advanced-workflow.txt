@@ -1,0 +1,35 @@
+# From a statement without a topic to a retrospective. The clock is moved for the delayed part, and the record says so.
+size 1280x800
+welcomed
+round checkpoint B02 B02
+open B02-E05
+wait 700
+tap Plan it first
+expect Smallest case, solved by hand
+solve 0
+wait 400
+expect Find a smaller failing case
+check passes == 0
+tap Find a smaller failing case
+wait 3000
+expect Input
+tap Save this mistake
+fill What did I believe that was not true? => The first answer was the best one
+fill Rule for next time => Try the smallest case by hand
+tap Save
+solve reference
+wait 400
+check passes == 1
+tap Try to break it
+wait 3000
+go mistakes
+expect Try the smallest case by hand
+go arena
+sub arena Proof studio
+expect Prove it
+days 8
+go review
+wait 500
+expect What rule would have prevented this?
+check simulated == 2
+quit

@@ -1,0 +1,5 @@
+#!/bin/bash
+# Scripts/build [debug|release]
+source "$(dirname "$0")/common.sh"; swift_tools; cd "$ROOT"
+mode="${1:-debug}"; case "$mode" in debug|release) ;; *) fail "use debug or release";; esac
+swift build -c "$mode"

@@ -1,0 +1,28 @@
+# Every main place opens from its name and shows what it is for.
+size 1280x800
+welcomed
+tap Learn
+expect Absolute zero
+tap Problems
+expect Greet the visitor
+tap Visual Lab
+expect Running sum
+tap Notebook
+expect Write about what surprised you
+tap Mistakes
+wait 300
+tap Review
+wait 300
+tap Progress
+expect ideas you can use on your own
+tap Arena
+expect Practise under a clock
+tap Design
+tap Reference
+tap Languages
+expect ran their sample on this Mac
+tap Today
+expect Make the computer say something
+tap Start, about
+expect Before we start
+quit

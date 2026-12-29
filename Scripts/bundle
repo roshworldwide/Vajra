@@ -1,0 +1,18 @@
+#!/bin/bash
+# Builds the release app into .build/bundle. Signed for this Mac only (ad hoc). No paid identity is used.
+source "$(dirname "$0")/common.sh"; swift_tools; cd "$ROOT"
+[ -f Resources/content/index.json ] || fail "the content pack is missing. Run Scripts/content first."
+swift build -c release --product CodeMastery; swift build -c release --product cmguard
+bin="$(swift build -c release --show-bin-path)"; new="$ROOT/.build/bundle/new/Code Mastery.app"
+rm -rf "$ROOT/.build/bundle/new"; mkdir -p "$new/Contents/MacOS" "$new/Contents/Helpers" "$new/Contents/Resources"
+cp "$bin/CodeMastery" "$new/Contents/MacOS/"; cp "$bin/cmguard" "$new/Contents/Helpers/"
+strip -Sx "$new/Contents/MacOS/CodeMastery" "$new/Contents/Helpers/cmguard" 2>/dev/null
+cp -R Resources/content Resources/python Resources/tracers "$new/Contents/Resources/"; find "$new" -name __pycache__ -prune -exec rm -rf {} +
+mkdir -p "$new/Contents/Resources/Docs"; for d in README.md Docs/*.md; do [ -f "$d" ] && cp "$d" "$new/Contents/Resources/Docs/"; done
+sed -e "s/@VERSION@/$VERSION/" -e "s/@BUILD@/$(date +%Y%m%d%H%M)/" Resources/Info.plist > "$new/Contents/Info.plist"; plutil -lint -s "$new/Contents/Info.plist"
+if [ ! -f .build/AppIcon.icns ] || [ Tools/icon.swift -nt .build/AppIcon.icns ]; then swift Tools/icon.swift .build/AppIcon.iconset; iconutil -c icns -o .build/AppIcon.icns .build/AppIcon.iconset; fi
+cp .build/AppIcon.icns "$new/Contents/Resources/"
+codesign --force --sign - --identifier local.codemastery.guard "$new/Contents/Helpers/cmguard" 2>/dev/null
+codesign --force --sign - "$new" 2>/dev/null; codesign --verify --deep --strict "$new" || fail "the signature did not verify."
+rm -rf "$BUNDLE"; mv "$new" "$BUNDLE"; rmdir "$ROOT/.build/bundle/new"
+say "Built $BUNDLE  ($(du -sh "$BUNDLE" | cut -f1 | tr -d ' '))"

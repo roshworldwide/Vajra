@@ -1,0 +1,17 @@
+#!/bin/bash
+# Scripts/smoke [app]   Opens the real app the way Finder does, with a disposable profile, and checks what it did.
+source "$(dirname "$0")/common.sh"; app="${1:-$APP}"; [ -d "$app" ] || fail "no app at $app"
+t="$(mktemp -d)"; trap 'rm -rf "$t"' EXIT
+cat > "$t/steps" <<STEPS
+size 1200 800
+wait 1
+go playground
+lang python
+type for i in range(1, 6): print(i * i)
+until idle
+print output
+metrics
+quit
+STEPS
+open -n -W -a "$app" --stdout "$t/out" --stderr "$t/err" --args --profile-root "$t/profile" --script "$t/steps"
+cat "$t/out"; grep -q '^25$\|25' "$t/out" && say "Smoke test passed." || { cat "$t/err" >&2; fail "the app did not print the expected output."; }
