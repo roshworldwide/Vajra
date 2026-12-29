@@ -86,7 +86,11 @@ enum VizLens: String, CaseIterable { case values = "Values", path = "Path", call
             if t.steps.isEmpty {
                 let d = t.result.diagnostics.first { $0.severity == .error } ?? t.result.diagnostics.first; clear()
                 editor.view.marks = Dictionary(t.result.diagnostics.map { ($0.line, $0.severity) }, uniquingKeysWith: { a, _ in a })
-                problem = (t.result.verdict == .compileError ? "It does not build yet" : "Nothing ran", d.map { "Line \($0.line): \($0.message)" } ?? t.result.note ?? String(t.result.stderr.prefix(300)), nil); return
+                let said = d.map { "Line \($0.line): \($0.message)" } ?? (t.result.note.isEmpty ? String(t.result.stderr.prefix(300)) : t.result.note)
+                // The program worked and only the recording is empty, so the way out is to record it again.
+                if t.result.verdict == .passed { problem = ("No steps were recorded", said, ("Try again", { [weak self] in self?.record(andPlay: true) })) }
+                else { problem = (t.result.verdict == .compileError ? "It does not build yet" : "Nothing ran", said, nil) }
+                return
             }
             use(t, andPlay || !had ? 0 : at, andPlay)
         }

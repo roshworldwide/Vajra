@@ -17,6 +17,7 @@ public enum TraceEngine {
         return support(language) == .structure ? "\(n) files do not run. The Visualizer walks through their structure." : "Steps cannot be recorded for \(n) yet. The Visualizer has a worked example for it."
     }
 
+    public static let emptyNote = "The program finished, but none of its steps were recorded. Watch it again. If this keeps happening, the program may have no line that runs."
     public static func record(_ q: RunRequest, maxEvents: Int = 4000) async -> Trace? {
         guard q.trusted else { return nil }
         if q.language == "python" { return await python(q, maxEvents) }
@@ -64,6 +65,8 @@ public enum TraceEngine {
             }
         }
         for i in all.indices { all[i].index = i }
+        // A run that worked and left no steps is a fault of the recording, not of the program. Say so instead of showing nothing.
+        if r.verdict == .passed, !all.contains(where: { $0.event != "end" }) { r.note = emptyNote }
         return Trace(q, steps: all, result: r)
     }
 

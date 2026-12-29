@@ -8,6 +8,8 @@ struct Lens: View {
     @Environment(AppModel.self) private var app
     @Bindable var s: Studio
     var exercise: Exercise?
+    /// True when the code is right beside this panel, so threads can reach it.
+    var beside = false
     @State private var problem = true
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -22,7 +24,7 @@ struct Lens: View {
                 if let e = exercise, problem { ProblemPane(s: s, e: e) }
                 else {
                     switch s.tab {
-                    case .output: OutputPane(s: s)
+                    case .output: OutputPane(s: s, beside: beside)
                     case .input: InputPane(s: s)
                     case .tests: if let e = exercise { JudgePane(s: s, e: e) } else { TestsPane(s: s) }
                     case .explain: ExplainPane(s: s)
@@ -38,8 +40,13 @@ struct Lens: View {
 struct OutputPane: View {
     @Environment(AppModel.self) private var app
     @Bindable var s: Studio
+    var beside = false
     @State private var line = ""
     @State private var guess = ""
+    /// Everything that was printed, instead of the notes.
+    @State private var whole = false
+    /// The notes of the last run, so an edit dims them instead of replacing them.
+    @State private var kept: (run: UUID, notes: [ThreadNote])?
     @State private var filter = ""
     @State private var wrap = true
     @FocusState private var typing: Bool
@@ -74,8 +81,11 @@ struct OutputPane: View {
     }
     private func finished(_ r: RunResult) -> some View {
         let ok = r.verdict == .passed, stale = !s.current, text = ok || r.verdict != .compileError ? r.stdout : ""
+        let fresh = notes(r), notes = !fresh.isEmpty ? fresh : stale && kept?.run == r.requestID ? kept?.notes ?? [] : []
         return VStack(alignment: .leading, spacing: 0) {
-            if let h = s.scrubValue { hero(h.value, label: h.name, stale: false) }
+            if whole, !notes.isEmpty { HStack { Text("Everything it printed").font(Type.body(13)).foregroundStyle(Ink.second); Spacer(); Button("Back to the notes") { withAnimation(.settle) { whole = false } }.buttonStyle(QuietButton()) }.padding(.horizontal, 26).padding(.top, 14); longOutput(text).opacity(stale ? 0.45 : 1) }
+            else if !notes.isEmpty { ThreadPane(s: s, notes: notes) { withAnimation(.settle) { whole = true } } }
+            else if let h = s.scrubValue { hero(h.value, label: h.name, stale: false) }
             else if ok, let t = short(text) { hero(t, label: stale ? "From your previous version" : "Output", stale: stale) }
             else {
                 if !ok { VerdictBlock(s: s, r: r).opacity(stale ? 0.45 : 1) }
@@ -84,8 +94,15 @@ struct OutputPane: View {
                 else if ok { EmptyNote(title: "It ran and printed nothing", detail: "Add a print to see a value.") }
             }
             if ok, let p = s.prediction, !p.isEmpty, !stale, s.scrubValue == nil { Text(p.trimmingCharacters(in: .whitespaces) == text.trimmingCharacters(in: .whitespacesAndNewlines) ? "You predicted this." : "You predicted \(p). What did the program do that you did not expect?").font(Type.body(13)).foregroundStyle(Ink.second).padding(.horizontal, 28).padding(.bottom, 10) }
-            if s.scrubValue == nil || !ok { footer(r, stale) }
+            if s.scrubValue == nil || !ok || !notes.isEmpty { footer(r, stale) }
         }.animation(.settle, value: s.scrubValue?.name)
+        .onChange(of: fresh, initial: true) { if !fresh.isEmpty { kept = (r.requestID, fresh) } }.onChange(of: r.requestID) { whole = false }
+    }
+    /// Notes need the code beside them and at least one line to point at. Everything else keeps the large result.
+    private func notes(_ r: RunResult) -> [ThreadNote] {
+        guard beside, app.settings.thread, s.doc.language != "sql" else { return [] }
+        let n = ThreadBuilder.notes(result: r, trace: s.trace, step: s.step, language: s.doc.language, explain: !app.restricted)
+        return n.contains { $0.line != nil } ? n : []
     }
     private func short(_ t: String) -> String? { let l = t.trimmingCharacters(in: .newlines); return !l.isEmpty && !l.contains("\n") && l.count <= 14 ? l : nil }
     private func hero(_ v: String, label: String, stale: Bool) -> some View {
@@ -112,6 +129,7 @@ struct OutputPane: View {
             if r.verdict == .passed, !r.stderr.isEmpty { Text(r.stderr.prefix(400)).font(Type.code(12)).foregroundStyle(Ink.warn).textSelection(.enabled) }
             HStack(spacing: 12) {
                 if stale { Label("Earlier version", systemImage: "clock.arrow.circlepath") } else if r.verdict == .passed { Label("Finished", systemImage: "checkmark").foregroundStyle(Ink.pass) }
+                if beside, app.settings.thread, !stale, let t = s.trace { Text(t.provenance.label).lineLimit(1) }
                 Text("\(r.buildSeconds > 0.005 ? "Build \(ms(r.buildSeconds)) · " : r.usedCachedBuild ? "Reused build · " : "")Run \(ms(r.runSeconds))\(r.peakMemory > 0 ? " · \(bytes(r.peakMemory)) peak" : "")")
                 Spacer()
                 if let p = s.previousResult, p.stdout != r.stdout, !p.stdout.isEmpty, p.stdout.count < 40 { Text("Before: \(p.stdout.trimmingCharacters(in: .whitespacesAndNewlines))").lineLimit(1) }

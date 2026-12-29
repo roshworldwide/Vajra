@@ -5,7 +5,7 @@ import SwiftUI
 extension NSAttributedString.Key { static let folded = NSAttributedString.Key("cm.folded") }
 
 struct EditorStyle: Equatable {
-    var size: CGFloat = 14, spacing: CGFloat = 5, font = "", wrap = true, whitespace = false, guides = true, tabWidth = 4, spaces = true, pairs = true
+    var size: CGFloat = 14, spacing: CGFloat = 5, font = "", wrap = true, whitespace = false, guides = true, tabWidth = 4, spaces = true, pairs = true, vivid = false
     var nsFont: NSFont { (font.isEmpty ? nil : NSFont(name: font, size: size)) ?? .monospacedSystemFont(ofSize: size, weight: .regular) }
 }
 
@@ -16,8 +16,8 @@ final class EditorController: NSObject, NSTextViewDelegate, @preconcurrency NSLa
     private var lexer: Highlighter
     private(set) var starts: [Int] = [0]
     private var states: [LineState] = [.normal]
-    var onChange: ((String) -> Void)?, onSelect: (() -> Void)?, onComposing: ((Bool) -> Void)?
-    var style = EditorStyle() { didSet { if style != oldValue { applyStyle() } } }
+    var onChange: ((String) -> Void)?, onSelect: (() -> Void)?, onComposing: ((Bool) -> Void)?, onScroll: (() -> Void)?
+    var style = EditorStyle() { didSet { if style != oldValue { applyStyle() }; if style.vivid != oldValue.vivid { rescan(from: 0) } } }
     let undo = UndoManager()
     private var muted = false
 
@@ -36,7 +36,7 @@ final class EditorController: NSObject, NSTextViewDelegate, @preconcurrency NSLa
         scroll.documentView = view; scroll.drawsBackground = false; scroll.hasVerticalScroller = true; scroll.autohidesScrollers = true; scroll.scrollerStyle = .overlay; scroll.contentView.postsBoundsChangedNotifications = true
         muted = true; view.string = text; muted = false
         applyStyle(); rescan(from: 0)
-        NotificationCenter.default.addObserver(forName: NSView.boundsDidChangeNotification, object: scroll.contentView, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.view.needsDisplay = true } }
+        NotificationCenter.default.addObserver(forName: NSView.boundsDidChangeNotification, object: scroll.contentView, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.view.needsDisplay = true; self?.onScroll?() } }
     }
     var text: String { view.string }
     var lineCount: Int { starts.count }
@@ -62,7 +62,7 @@ final class EditorController: NSObject, NSTextViewDelegate, @preconcurrency NSLa
         let a: [NSAttributedString.Key: Any] = [.font: f, .paragraphStyle: p, .foregroundColor: Ink.nsText]
         view.typingAttributes = a; view.defaultParagraphStyle = p; view.font = f
         view.textStorage?.addAttributes(a, range: NSRange(location: 0, length: view.textStorage?.length ?? 0))
-        view.insertionPointColor = Ink.nsIon; view.selectedTextAttributes = [.backgroundColor: Ink.dyn(0x0A7A6E, 0x86EBD6, 0.18, 0.20)]
+        view.insertionPointColor = Ink.nsIon; view.selectedTextAttributes = [.backgroundColor: Ink.dyn(0x9C540A, 0xFFB454, 0.16, 0.20)]
         let box = view.textContainer!
         box.exclusionPaths = []; view.gutter = max(44, CGFloat("\(starts.count)".count) * w + 34)
         if style.wrap { box.widthTracksTextView = true; view.isHorizontallyResizable = false; view.autoresizingMask = [.width]; scroll.hasHorizontalScroller = false }
@@ -89,7 +89,7 @@ final class EditorController: NSObject, NSTextViewDelegate, @preconcurrency NSLa
             let a = st[k], b = k + 1 < st.count ? st[k + 1] - 1 : n
             let (tokens, next) = lexer.tokenize(Array(buf[a..<max(a, b)]), state: state)
             lm.removeTemporaryAttribute(.foregroundColor, forCharacterRange: NSRange(location: a, length: max(0, min(n, b + 1) - a)))
-            for t in tokens { lm.addTemporaryAttribute(.foregroundColor, value: Self.color(t.kind), forCharacterRange: NSRange(location: a + t.start, length: min(t.length, b - a - t.start))) }
+            for t in tokens { lm.addTemporaryAttribute(.foregroundColor, value: Self.color(t.kind, vivid: style.vivid), forCharacterRange: NSRange(location: a + t.start, length: min(t.length, b - a - t.start))) }
             state = next; k += 1
             if new.count <= k { new.append(state) } else { new[k] = state }
             // Settled: this line starts after the edit and its state is what it was before.
@@ -99,8 +99,11 @@ final class EditorController: NSObject, NSTextViewDelegate, @preconcurrency NSLa
         view.needsDisplay = true
     }
     private var editLength = 0
-    static func color(_ k: TokenKind) -> NSColor {
-        switch k { case .keyword: Ink.nsIce; case .type: Ink.nsViolet; case .string: Ink.nsPeach; case .number, .constant: Ink.nsIon; case .comment: Ink.nsThird; case .function: Ink.nsText; case .symbol: Ink.nsSecond; case .directive, .attribute: Ink.nsViolet }
+    private static let word = Ink.dyn(0x3D4F6E, 0xB9C6DC), kind = Ink.dyn(0x5A4F72, 0xC9C2DA), quote = Ink.dyn(0x4A6143, 0xB7C9A9), number = Ink.dyn(0x7A5540, 0xD9BFA8)
+    /// Quiet by default: hues close to the text, so the one bright thing beside the code is what the program did.
+    static func color(_ k: TokenKind, vivid: Bool = false) -> NSColor {
+        if vivid { return switch k { case .keyword: Ink.nsIce; case .type, .directive, .attribute: Ink.nsViolet; case .string: Ink.nsPass; case .number, .constant: Ink.nsRose; case .comment: Ink.nsThird; case .function: Ink.nsText; case .symbol: Ink.nsSecond } }
+        return switch k { case .keyword: word; case .type, .directive, .attribute: kind; case .string: quote; case .number, .constant: number; case .comment: Ink.nsThird; case .function: Ink.nsText; case .symbol: Ink.nsSecond }
     }
     func textView(_ v: NSTextView, shouldChangeTextIn r: NSRange, replacementString s: String?) -> Bool { editStart = r.location; editLength = (s as NSString?)?.length ?? 0; return true }
     private var editStart = 0
@@ -165,6 +168,11 @@ final class CodeTextView: NSTextView {
         guard n > 0, let o = owner, n <= o.lineCount, let r = rect(line: n), let lm = layoutManager, let c = textContainer else { return nil }
         let b = lm.boundingRect(forGlyphRange: lm.glyphRange(forCharacterRange: o.range(ofLine: n), actualCharacterRange: nil), in: c); return NSRect(x: 0, y: r.minY, width: b.maxX + textContainerOrigin.x, height: r.height)
     }
+    /// Where a thread may start: past the text of a line, and past the value written beside it.
+    func tail(_ n: Int) -> CGFloat? {
+        guard let r = lineRect(n) else { return nil }; guard let v = values[n], let o = owner else { return r.width + 10 }
+        return r.width + 32 + (v as NSString).size(withAttributes: [.font: NSFont.monospacedSystemFont(ofSize: o.style.nsFont.pointSize - 1.5, weight: .regular)]).width
+    }
     private func rect(line n: Int) -> NSRect? {
         guard let o = owner, let lm = layoutManager, let c = textContainer else { return nil }
         let r = o.range(ofLine: n)
@@ -207,7 +215,7 @@ final class CodeTextView: NSTextView {
                 let end = lm.boundingRect(forGlyphRange: lm.glyphRange(forCharacterRange: NSRange(location: NSMaxRange(lr), length: 0), actualCharacterRange: nil), in: c)
                 let used = lm.boundingRect(forGlyphRange: lm.glyphRange(forCharacterRange: lr, actualCharacterRange: nil), in: c)
                 let x = max(used.maxX, end.minX) + textContainerOrigin.x + 22
-                (v as NSString).draw(with: NSRect(x: x, y: r.maxY - r.height + 2, width: max(10, vis.maxX - x - 12), height: r.height), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], attributes: [.font: NSFont.monospacedSystemFont(ofSize: f.pointSize - 1.5, weight: .regular), .foregroundColor: n == active ? Ink.nsIon : Ink.nsIon.withAlphaComponent(0.62)])
+                (v as NSString).draw(with: NSRect(x: x, y: r.maxY - r.height + 2, width: max(10, vis.maxX - x - 12), height: r.height), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], attributes: [.font: NSFont.monospacedSystemFont(ofSize: f.pointSize - 1.5, weight: .regular), .foregroundColor: n == active ? Ink.nsIon : Ink.nsThird])
             }
         }
         for x in carets.dropFirst() where x.length == 0 { let g = lm.glyphRange(forCharacterRange: NSRange(location: min(x.location, max(0, (string as NSString).length - 1)), length: 0), actualCharacterRange: nil); let b = lm.boundingRect(forGlyphRange: g, in: c); Ink.nsIon.setFill(); NSRect(x: b.minX + textContainerOrigin.x, y: b.minY + textContainerOrigin.y, width: 1.5, height: b.height).fill() }

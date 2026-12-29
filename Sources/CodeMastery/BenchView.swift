@@ -37,7 +37,7 @@ struct BenchView: View {
     }
     private var tree: some View {
         ScrollView { VStack(alignment: .leading, spacing: 0) {
-            ForEach(m.files, id: \.self) { f in Button { m.open(f) } label: { HStack(spacing: 6) { Text((f as NSString).lastPathComponent).font(Type.body(13)).foregroundStyle(m.editable(f) ? Ink.text : Ink.second).lineLimit(1); if f.contains("/") { Text((f as NSString).deletingLastPathComponent).font(Type.body(11)).foregroundStyle(Ink.third).lineLimit(1) }; Spacer(minLength: 0); if m.changed.contains(f) { Circle().fill(Ink.peach).frame(width: 6, height: 6).accessibilityLabel("Changed") } } }.buttonStyle(RowButton(selected: m.file == f)).help(f) }
+            ForEach(m.files, id: \.self) { f in Button { m.open(f) } label: { HStack(spacing: 6) { Text((f as NSString).lastPathComponent).font(Type.body(13)).foregroundStyle(m.editable(f) ? Ink.text : Ink.second).lineLimit(1); if f.contains("/") { Text((f as NSString).deletingLastPathComponent).font(Type.body(11)).foregroundStyle(Ink.third).lineLimit(1) }; Spacer(minLength: 0); if m.changed.contains(f) { Circle().fill(Ink.rose).frame(width: 6, height: 6).accessibilityLabel("Changed") } } }.buttonStyle(RowButton(selected: m.file == f)).help(f) }
             if adding { TextField("name.py", text: $naming).textFieldStyle(.plain).font(Type.body(13)).padding(10).onSubmit { m.create(naming); naming = ""; adding = false } } else if !m.readsOnly { Button { adding = true } label: { Label("New file", systemImage: "plus").font(Type.body(12)).foregroundStyle(Ink.third) }.buttonStyle(RowButton()) }
         }.padding(.horizontal, 8).padding(.top, 6) }
     }

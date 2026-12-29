@@ -15,6 +15,12 @@ Double-click **Code Mastery.app** in the folder above this one. If you moved or 
 3. Change `limit = 5` to `limit = 10`. You do not have to press anything: the answer changes to 55.
 4. Break it on purpose. Delete a letter from `print`. Open **Explain** to see what went wrong, then press ⌘Z.
 
+## Reading the screen
+- **A fine amber line** joins each result to the line of code that made it.
+- **The strip at the bottom** is your program's run. Drag it to go back to any step and see what each value was. ⌥⌘← and ⌥⌘→ do the same from the keyboard.
+- **Red** means a mistake, and its line leads to the place. Press **Why this happens** for an explanation.
+- To see plain output, turn off **Settings, Tie results to their lines**.
+
 ## Your first review
 Press **Review** in the sidebar. Finish one lesson first, so there is something to remember. One card appears, you answer from memory, then compare. The **1** beside Review means one card is due. Nothing piles up: at most a short list is shown each day.
 

@@ -31,7 +31,7 @@ struct NotebookView: View {
                 ScrollView { VStack(alignment: .leading, spacing: 0) {
                     ForEach(folders, id: \.self) { f in
                         if !f.isEmpty { Text(f).font(Type.body(12, .medium)).foregroundStyle(Ink.second).padding(.leading, 12).padding(.top, 14).padding(.bottom, 4) }
-                        ForEach(shown.filter { $0.folder == f }) { n in Button { select(n) } label: { VStack(alignment: .leading, spacing: 2) { HStack(spacing: 5) { if n.pinned { Image(systemName: "pin.fill").font(.system(size: 9)).foregroundStyle(Ink.peach) }; Text(n.title.isEmpty ? "Untitled" : n.title).font(Type.body(13.5, note?.id == n.id ? .semibold : .regular)).lineLimit(1) }; Text(n.updated.formatted(.relative(presentation: .named))).font(Type.body(11)).foregroundStyle(Ink.third) } }.buttonStyle(RowButton(selected: note?.id == n.id)) }
+                        ForEach(shown.filter { $0.folder == f }) { n in Button { select(n) } label: { VStack(alignment: .leading, spacing: 2) { HStack(spacing: 5) { if n.pinned { Image(systemName: "pin.fill").font(.system(size: 9)).foregroundStyle(Ink.rose) }; Text(n.title.isEmpty ? "Untitled" : n.title).font(Type.body(13.5, note?.id == n.id ? .semibold : .regular)).lineLimit(1) }; Text(n.updated.formatted(.relative(presentation: .named))).font(Type.body(11)).foregroundStyle(Ink.third) } }.buttonStyle(RowButton(selected: note?.id == n.id)) }
                     }
                 }.padding(.horizontal, 10) }
                 Toggle("Deleted notes", isOn: $bin).toggleStyle(.checkbox).font(Type.body(12)).foregroundStyle(Ink.second).padding(16)

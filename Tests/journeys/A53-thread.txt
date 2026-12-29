@@ -1,0 +1,43 @@
+# Each result is tied to the line that made it: after a run, while the run is played back, after a mistake, and with the setting off.
+size 1280x800
+welcomed
+go playground
+lang python
+type limit = 5\ntotal = 0\nfor n in range(1, limit + 1):\n    total += n\nprint(total)
+until
+check output == 15
+wait 900
+check threads == 5
+check threads meet == yes
+expect Line 5 printed 15
+step 4
+wait 700
+check threads meet == yes
+expect Line 3.
+type for n in range(3):\n    print(n)\nprint("done")
+until
+check output == 0 1 2 done
+wait 900
+check threads == 2 3
+check threads meet == yes
+expect Line 2 printed 0
+replace print("done") => prnt("done")
+until
+check verdict == runtimeError
+wait 900
+check threads == 2 3
+check threads meet == yes
+expect prnt
+tap Why this happens
+expect prnt
+undo
+until
+tab output
+threads off
+wait 600
+check threads == none
+threads on
+wait 600
+check threads == 2 3
+audit thread
+quit

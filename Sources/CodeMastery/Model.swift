@@ -12,6 +12,8 @@ struct Settings: Codable, Equatable {
     var appearance = "dark", fontSize = 14.0, spacing = 5.0, font = "", wrap = true, whitespace = false, guides = true, tabWidth = 4, spaces = true, pairs = true, completion = true
     var predict = true, inlineValues = true, autoTrace = true, liveDefault = true, pauseOnBattery = false, minutes = 30, emphasis = "balanced", inspectorRight = true, split = 0.58
     var mode = StudyMode.learn, scheduler = SchedulerSettings(), simple = false, lowPower = false
+    /// Results tied to their lines, a sidebar that folds away while you work, and louder code colors.
+    var thread = true, spine = true, vivid = false
     init() {}
     init(from d: Decoder) throws {   // tolerate older saved settings
         self.init(); let c = try d.container(keyedBy: CodingKeys.self)
@@ -19,8 +21,9 @@ struct Settings: Codable, Equatable {
         g(.appearance, &appearance); g(.fontSize, &fontSize); g(.spacing, &spacing); g(.font, &font); g(.wrap, &wrap); g(.whitespace, &whitespace); g(.guides, &guides); g(.tabWidth, &tabWidth); g(.spaces, &spaces); g(.pairs, &pairs); g(.completion, &completion)
         g(.predict, &predict); g(.inlineValues, &inlineValues); g(.autoTrace, &autoTrace); g(.liveDefault, &liveDefault); g(.pauseOnBattery, &pauseOnBattery); g(.minutes, &minutes); g(.emphasis, &emphasis); g(.inspectorRight, &inspectorRight); g(.split, &split)
         g(.mode, &mode); g(.scheduler, &scheduler); g(.simple, &simple); g(.lowPower, &lowPower)
+        g(.thread, &thread); g(.spine, &spine); g(.vivid, &vivid)
     }
-    var editor: EditorStyle { EditorStyle(size: fontSize, spacing: spacing, font: font, wrap: wrap, whitespace: whitespace, guides: guides, tabWidth: tabWidth, spaces: spaces, pairs: pairs) }
+    var editor: EditorStyle { EditorStyle(size: fontSize, spacing: spacing, font: font, wrap: wrap, whitespace: whitespace, guides: guides, tabWidth: tabWidth, spaces: spaces, pairs: pairs, vivid: vivid) }
 }
 
 @Observable final class AppModel {
@@ -34,7 +37,9 @@ struct Settings: Codable, Equatable {
     var narrow = false { didSet { if narrow != oldValue { if narrow { wide = sidebar; sidebar = false } else if wide { sidebar = true } } } }
     @ObservationIgnored private var wide = true
     /// Room for the window buttons and the sidebar button when no sidebar covers them.
-    func lead(_ x: CGFloat) -> CGFloat { sidebar && !focus ? x : 122 }
+    func lead(_ x: CGFloat) -> CGFloat { sidebar && !focus ? (slim ? max(x, 46) : x) : 122 }
+    /// Where the work needs the room, the sidebar folds to a thin spine and opens again under the pointer.
+    var slim: Bool { guard settings.spine, sidebar, !focus else { return false }; switch route { case .playground, .visualizer, .problem, .lab, .lesson: return true; default: return false } }
     var focus = false
     var toast: String?
     @ObservationIgnored var showSettings: () -> Void = {}

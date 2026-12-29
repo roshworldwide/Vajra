@@ -1,23 +1,25 @@
 import AppKit
 import SwiftUI
 
-/// One light source in a quiet room: neutral surfaces, one spectral accent, colour only when it means something.
+/// A dark room with one filament in it: neutral surfaces, one amber light, and any other colour only when it means something.
+/// Every text colour here has a contrast of at least 4.5 on both the page and a raised panel, in both appearances.
 enum Ink {
     static func dyn(_ light: UInt32, _ dark: UInt32, _ la: Double = 1, _ da: Double = 1) -> NSColor {
         NSColor(name: nil) { $0.bestMatch(from: [.aqua, .darkAqua, .accessibilityHighContrastAqua, .accessibilityHighContrastDarkAqua])!.rawValue.lowercased().contains("dark") ? hex(dark, da) : hex(light, la) }
     }
     static func hex(_ v: UInt32, _ a: Double = 1) -> NSColor { NSColor(srgbRed: Double(v >> 16 & 255) / 255, green: Double(v >> 8 & 255) / 255, blue: Double(v & 255) / 255, alpha: a) }
 
-    static let nsVoid = dyn(0xF4F4F1, 0x08090B), nsSurface = dyn(0xFFFFFF, 0x0E1013), nsRaised = dyn(0xFFFFFF, 0x15181C)
-    static let nsText = dyn(0x14171A, 0xECEEF1), nsSecond = dyn(0x565D66, 0xA0A7B1), nsThird = dyn(0x7A818A, 0x6C7480)
-    static let nsLine = dyn(0x101418, 0xFFFFFF, 0.10, 0.075), nsFill = dyn(0x101418, 0xFFFFFF, 0.05, 0.055)
-    static let nsIon = dyn(0x0A7A6E, 0x86EBD6), nsPass = dyn(0x17794B, 0x7BE0AE), nsFail = dyn(0xBE3A2B, 0xFF8474), nsWarn = dyn(0x8F5B00, 0xF5C26B), nsIce = dyn(0x2E5FAE, 0x93BEFF), nsPeach = dyn(0xA24D1F, 0xF3B792), nsViolet = dyn(0x6A4BA8, 0xC4B2F5)
+    static let nsVoid = dyn(0xF2F1ED, 0x0A0A0C), nsSurface = dyn(0xFBFAF7, 0x111114), nsRaised = dyn(0xFFFFFF, 0x18181C)
+    static let nsText = dyn(0x17171A, 0xEDECE9), nsSecond = dyn(0x54535A, 0xA5A4A8), nsThird = dyn(0x6B6A71, 0x86858C)
+    static let nsLine = dyn(0x17171A, 0xFFFFFF, 0.10, 0.075), nsFill = dyn(0x17171A, 0xFFFFFF, 0.05, 0.05)
+    static let nsIon = dyn(0x9C540A, 0xFFB454), nsPass = dyn(0x1B7044, 0x7FD6A6), nsFail = dyn(0xB5321F, 0xFF7F6E), nsWarn = dyn(0x6F6300, 0xE8DC8A), nsIce = dyn(0x38547F, 0x9DB6DC), nsRose = dyn(0x8C3F61, 0xE3A0BA), nsViolet = dyn(0x5C4B86, 0xBDB1E0)
 
     static let void = Color(nsColor: nsVoid), surface = Color(nsColor: nsSurface), raised = Color(nsColor: nsRaised)
     static let text = Color(nsColor: nsText), second = Color(nsColor: nsSecond), third = Color(nsColor: nsThird)
     static let line = Color(nsColor: nsLine), fill = Color(nsColor: nsFill)
-    static let ion = Color(nsColor: nsIon), pass = Color(nsColor: nsPass), fail = Color(nsColor: nsFail), warn = Color(nsColor: nsWarn), ice = Color(nsColor: nsIce), peach = Color(nsColor: nsPeach), violet = Color(nsColor: nsViolet)
-    static let film = LinearGradient(colors: [ion, ice, peach], startPoint: .leading, endPoint: .trailing)
+    static let ion = Color(nsColor: nsIon), pass = Color(nsColor: nsPass), fail = Color(nsColor: nsFail), warn = Color(nsColor: nsWarn), ice = Color(nsColor: nsIce), rose = Color(nsColor: nsRose), violet = Color(nsColor: nsViolet)
+    /// The filament: one light, thinner at the ends than in the middle.
+    static let film = LinearGradient(colors: [ion.opacity(0.45), ion, ion.opacity(0.45)], startPoint: .leading, endPoint: .trailing)
 }
 
 enum Type {
@@ -41,7 +43,7 @@ struct PrimaryButton: ButtonStyle {
         let c: Configuration, on: Bool
         @State private var hover = false
         var body: some View {
-            c.label.font(Type.body(13, .semibold)).foregroundStyle(Color(nsColor: Ink.dyn(0xFFFFFF, 0x08110F))).padding(.horizontal, 16).frame(minHeight: 32)
+            c.label.font(Type.body(13, .semibold)).foregroundStyle(Color(nsColor: Ink.dyn(0xFFFFFF, 0x0B0906))).padding(.horizontal, 16).frame(minHeight: 32)
                 .background(Capsule(style: .circular).fill(Ink.ion).brightness(hover ? 0.05 : 0)).opacity(on ? 1 : 0.35).scaleEffect(c.isPressed ? 0.97 : 1)
                 .animation(.quick, value: c.isPressed).onHover { hover = $0 }.contentShape(Capsule(style: .circular))
         }

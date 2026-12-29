@@ -6,18 +6,20 @@ import SwiftUI
 struct StudioView: View {
     @Environment(AppModel.self) private var app
     var exercise: Exercise?
+    @State private var wide = true
     var body: some View {
-        let s = app.studio!
+        let s = app.studio!, told = exercise == nil && wide && app.settings.thread && app.settings.inspectorRight && s.tab == .output && s.doc.language != "sql"
         VStack(spacing: 0) {
             StudioHeader(s: s, exercise: exercise)
             if s.finding { FindBar(s: s).transition(.move(edge: .top).combined(with: .opacity)) }
             if let _ = s.conflict { ConflictBar(s: s) }
             if !s.doc.trusted { TrustBar(s: s) }
             StudioSplit(s: s, exercise: exercise)
-            if let t = s.trace, !t.steps.isEmpty { Waveform(s: s, trace: t).transition(.move(edge: .bottom).combined(with: .opacity)) }
+            if let t = s.trace, !t.steps.isEmpty { Waveform(s: s, compact: told, trace: t).transition(.move(edge: .bottom).combined(with: .opacity)) }
             StudioFooter(s: s)
         }
         .animation(.settle, value: s.trace == nil).animation(.quick, value: s.finding)
+        .onGeometryChange(for: Bool.self) { $0.size.width > StudioSplit.side } action: { wide = $0 }
         .overlay(alignment: .bottom) { if app.route == .playground && app.greeting && !app.focus { Welcome(s: s).padding(.bottom, 60) } }
     }
 }
@@ -26,19 +28,21 @@ struct StudioSplit: View {
     @Environment(AppModel.self) private var app
     @Bindable var s: Studio
     var exercise: Exercise?
+    /// Narrower than this, the result goes below the code.
+    static let side: CGFloat = 720
     @State private var drag: Double?
     var body: some View {
         GeometryReader { g in
-            let side = app.settings.inspectorRight && g.size.width > 720
-            let f = drag ?? app.settings.split
+            let side = app.settings.inspectorRight && g.size.width > Self.side
+            let f = drag ?? app.settings.split, code = max(280, (g.size.width - 30) * f)
             if side {
                 HStack(spacing: 0) {
-                    EditorHost(controller: s.editor).frame(width: max(280, (g.size.width - 30) * f))
+                    EditorHost(controller: s.editor).frame(width: code)
                     WireView(state: s.wire).frame(width: 30).contentShape(Rectangle())
                         .overlay { Color.clear.contentShape(Rectangle()).pointerStyle(.columnResize).gesture(DragGesture(coordinateSpace: .named("split")).onChanged { drag = min(0.76, max(0.3, $0.location.x / g.size.width)) }.onEnded { _ in if let d = drag { app.settings.split = d }; drag = nil }).onTapGesture(count: 2) { withAnimation(.settle) { app.settings.split = 0.58 } } }
                         .accessibilityLabel("Resize editor and result").accessibilityAdjustableAction { app.settings.split = min(0.76, max(0.3, app.settings.split + ($0 == .increment ? 0.04 : -0.04))) }
-                    Lens(s: s, exercise: exercise).frame(maxWidth: .infinity, maxHeight: .infinity)
-                }
+                    Lens(s: s, exercise: exercise, beside: true).frame(maxWidth: .infinity, maxHeight: .infinity)
+                }.overlayPreferenceValue(ThreadEnds.self) { e in GeometryReader { q in if !e.isEmpty { ThreadLines(s: s, ends: e, q: q, edge: code) } } }
             } else {
                 VStack(spacing: 0) {
                     EditorHost(controller: s.editor).frame(height: g.size.height * 0.56)
@@ -317,7 +321,7 @@ struct Waveform<S: TracePlayer>: View {
             if last != b { p.addLine(to: CGPoint(x: x(b), y: y(b))) }; return p }
         let k = min(s.step, n - 1)
         c.stroke(path(k, n - 1), with: .color(Ink.third.opacity(0.45)), lineWidth: 1.5)
-        let done = path(0, k), film = GraphicsContext.Shading.linearGradient(Gradient(colors: [Ink.ion, Ink.ice, Ink.peach]), startPoint: .zero, endPoint: CGPoint(x: z.width, y: 0))
+        let done = path(0, k), film = GraphicsContext.Shading.linearGradient(Gradient(colors: [Ink.ion.opacity(0.35), Ink.ion]), startPoint: CGPoint(x: x(0), y: 0), endPoint: CGPoint(x: max(x(0) + 1, x(k)), y: 0))
         c.drawLayer { l in l.addFilter(.blur(radius: 5)); l.opacity = 0.55; l.stroke(done, with: film, lineWidth: 3) }
         c.stroke(done, with: film, style: StrokeStyle(lineWidth: 1.8, lineCap: .round, lineJoin: .round))
         for i in 0..<n where st[i].output?.isEmpty == false || st[i].event == "exception" { let bad = st[i].event == "exception"; c.fill(Path(ellipseIn: CGRect(x: x(i) - 2, y: bad ? y(i) - 2 : z.height - 4, width: 4, height: 4)), with: .color(bad ? Ink.fail : Ink.text.opacity(0.7))) }

@@ -9,12 +9,12 @@ func draw(_ px: Int) -> Data {
     let c = NSGraphicsContext.current!.cgContext, space = CGColorSpace(name: CGColorSpace.sRGB)!
     func rgb(_ v: UInt32, _ a: CGFloat = 1) -> CGColor { CGColor(srgbRed: CGFloat(v >> 16 & 255) / 255, green: CGFloat(v >> 8 & 255) / 255, blue: CGFloat(v & 255) / 255, alpha: a) }
     let box = CGRect(x: 100 * k, y: 100 * k, width: 824 * k, height: 824 * k), shape = CGPath(roundedRect: box, cornerWidth: 186 * k, cornerHeight: 186 * k, transform: nil)
-    c.saveGState(); c.setShadow(offset: CGSize(width: 0, height: -10 * k), blur: 24 * k, color: rgb(0, 0.35)); c.addPath(shape); c.setFillColor(rgb(0x08090B)); c.fillPath(); c.restoreGState()
+    c.saveGState(); c.setShadow(offset: CGSize(width: 0, height: -10 * k), blur: 24 * k, color: rgb(0, 0.35)); c.addPath(shape); c.setFillColor(rgb(0x0A0A0C)); c.fillPath(); c.restoreGState()
     c.saveGState(); c.addPath(shape); c.clip()
-    c.drawLinearGradient(CGGradient(colorsSpace: space, colors: [rgb(0x1A1F25), rgb(0x090A0D)] as CFArray, locations: [0, 1])!, start: CGPoint(x: 0, y: box.maxY), end: CGPoint(x: 0, y: box.minY), options: [])
+    c.drawLinearGradient(CGGradient(colorsSpace: space, colors: [rgb(0x1E1E23), rgb(0x0A0A0C)] as CFArray, locations: [0, 1])!, start: CGPoint(x: 0, y: box.maxY), end: CGPoint(x: 0, y: box.minY), options: [])
     // The light and the room it fills.
     let p = CGPoint(x: 640 * k, y: 622 * k)
-    c.drawRadialGradient(CGGradient(colorsSpace: space, colors: [rgb(0x86EBD6, 0.42), rgb(0x93BEFF, 0.12), rgb(0x93BEFF, 0)] as CFArray, locations: [0, 0.42, 1])!, startCenter: p, startRadius: 0, endCenter: p, endRadius: 430 * k, options: [])
+    c.drawRadialGradient(CGGradient(colorsSpace: space, colors: [rgb(0xFFB454, 0.40), rgb(0xE07A2A, 0.12), rgb(0xE07A2A, 0)] as CFArray, locations: [0, 0.42, 1])!, startCenter: p, startRadius: 0, endCenter: p, endRadius: 430 * k, options: [])
     // The wire: still, then one rise where the program runs, then still again.
     let w = CGMutablePath(); var first = true
     for i in 0...400 {
@@ -22,10 +22,10 @@ func draw(_ px: Int) -> Data {
         let q = CGPoint(x: (100 + 824 * x) * k, y: (100 + 824 * y) * k); if first { w.move(to: q); first = false } else { w.addLine(to: q) }
     }
     c.setLineCap(.round); c.setLineJoin(.round)
-    for (width, alpha) in [(64.0, 0.10), (34.0, 0.20)] { c.saveGState(); c.setAlpha(alpha); c.beginTransparencyLayer(auxiliaryInfo: nil); c.addPath(w); c.setLineWidth(width * k); c.setStrokeColor(rgb(0x86EBD6)); c.strokePath(); c.endTransparencyLayer(); c.restoreGState() }
+    for (width, alpha) in [(64.0, 0.10), (34.0, 0.20)] { c.saveGState(); c.setAlpha(alpha); c.beginTransparencyLayer(auxiliaryInfo: nil); c.addPath(w); c.setLineWidth(width * k); c.setStrokeColor(rgb(0xFFB454)); c.strokePath(); c.endTransparencyLayer(); c.restoreGState() }
     c.saveGState(); c.addPath(w); c.setLineWidth(max(17 * k, 1.1)); c.replacePathWithStrokedPath(); c.clip()
-    c.drawLinearGradient(CGGradient(colorsSpace: space, colors: [rgb(0x86EBD6, 0.28), rgb(0x86EBD6), rgb(0xFFFFFF), rgb(0xFFC9A8), rgb(0x93BEFF, 0.3)] as CFArray, locations: [0, 0.42, 0.655, 0.8, 1])!, start: CGPoint(x: box.minX, y: 0), end: CGPoint(x: box.maxX, y: 0), options: []); c.restoreGState()
-    c.setShadow(offset: .zero, blur: 46 * k, color: rgb(0xC9FFF3, 0.95)); c.setFillColor(rgb(0xFFFFFF)); let r = max(33 * k, 1.4); c.fillEllipse(in: CGRect(x: p.x - r, y: p.y + 8 * k - r, width: 2 * r, height: 2 * r)); c.restoreGState()
+    c.drawLinearGradient(CGGradient(colorsSpace: space, colors: [rgb(0xFFB454, 0.25), rgb(0xFFB454), rgb(0xFFFFFF), rgb(0xFFD49A), rgb(0xFFB454, 0.25)] as CFArray, locations: [0, 0.42, 0.655, 0.8, 1])!, start: CGPoint(x: box.minX, y: 0), end: CGPoint(x: box.maxX, y: 0), options: []); c.restoreGState()
+    c.setShadow(offset: .zero, blur: 46 * k, color: rgb(0xFFE0B0, 0.95)); c.setFillColor(rgb(0xFFFFFF)); let r = max(33 * k, 1.4); c.fillEllipse(in: CGRect(x: p.x - r, y: p.y + 8 * k - r, width: 2 * r, height: 2 * r)); c.restoreGState()
     c.addPath(CGPath(roundedRect: box.insetBy(dx: 1.5 * k, dy: 1.5 * k), cornerWidth: 184 * k, cornerHeight: 184 * k, transform: nil)); c.setStrokeColor(rgb(0xFFFFFF, 0.11)); c.setLineWidth(3 * k); c.strokePath()
     NSGraphicsContext.restoreGraphicsState(); return rep.representation(using: .png, properties: [:])!
 }

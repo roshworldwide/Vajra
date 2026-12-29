@@ -166,6 +166,8 @@ enum SelfCheck {
         case "contests": return "\(app.profile.contests().count) \(app.profile.contests().allSatisfy(\.practice) ? "practice" : "official")"
         case "drafts": return "\(app.profile.documents().count)"
         case "schema": return "\(app.profile.db.version) \(app.profile.db.integrity())"
+        case "threads": return s.strands.isEmpty ? "none" : s.strands.values.map(\.line).sorted().map(String.init).joined(separator: " ")   // the lines that have a thread on screen
+        case "threads meet": return s.strands.allSatisfy { _, k in s.leave(line: k.line).map { abs($0.y - k.from.y) < 1 && k.to.x > k.from.x } ?? false } ? "yes" : "no"
         case "bundle resources": return AppModel.resource("content/index.json")?.path.hasPrefix(Bundle.main.bundleURL.path) == true ? "inside" : "outside"
         case "guard": return SupervisedProcess.guardPath.hasPrefix(Bundle.main.bundleURL.path) ? "inside" : "outside"
         default: return "unknown"
@@ -230,6 +232,7 @@ enum SelfCheck {
         case "new": s.activate(s.new(arg))
         case "palette": app.palette.toggle()
         case "sidebar": app.sidebar.toggle()
+        case "threads": app.settings.thread = arg != "off"
         case "appearance": app.settings.appearance = arg
         case "welcomed": app.profile.set("welcomed", true)
         case "print": print("output=\(s.result?.stdout.trimmingCharacters(in: .newlines) ?? "nil") verdict=\(s.result?.verdict.rawValue ?? "nil") current=\(s.current) steps=\(s.trace?.steps.count ?? 0) step=\(s.step) route=\(app.route)"); fflush(stdout)

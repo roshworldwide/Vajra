@@ -2,7 +2,7 @@ import MasteryCore
 import SwiftUI
 
 extension VizFrame.Role {
-    var tint: Color { switch self { case .idle: Ink.text; case .active: Ink.ion; case .compare: Ink.ice; case .done: Ink.pass; case .window: Ink.ion; case .rejected: Ink.third; case .pivot: Ink.peach; case .frontier: Ink.violet } }
+    var tint: Color { switch self { case .idle: Ink.text; case .active: Ink.ion; case .compare: Ink.ice; case .done: Ink.pass; case .window: Ink.ion; case .rejected: Ink.third; case .pivot: Ink.rose; case .frontier: Ink.violet } }
     var wash: Double { switch self { case .idle, .rejected: 0; case .window: 0.10; case .done: 0.12; default: 0.20 } }
     var word: String { switch self { case .idle: ""; case .active: "current"; case .compare: "compared"; case .done: "finished"; case .window: "in range"; case .rejected: "ruled out"; case .pivot: "pivot"; case .frontier: "waiting" } }
 }

@@ -21,7 +21,8 @@ final class WireMTKView: MTKView, MTKViewDelegate, Snapshotting {
     using namespace metal;
     struct U { float2 size; float time; float since; float mode; float focus; float dark; float still; };
     vertex float4 v(uint i [[vertex_id]]) { float2 p = float2((i << 1) & 2, i & 2); return float4(p * 2 - 1, 0, 1); }
-    float3 film(float t) { return 0.62 + 0.38 * cos(6.2832 * (float3(1.0, 0.92, 0.80) * t + float3(0.62, 0.36, 0.30))); }
+    // One filament: amber that runs a little hotter and a little cooler along its length.
+    float3 film(float t) { float w = 0.5 + 0.5 * cos(6.2832 * t); return mix(float3(0.93, 0.52, 0.18), float3(1.0, 0.80, 0.50), w); }
     fragment float4 f(float4 p [[position]], constant U& u [[buffer(0)]]) {
         float y = p.y / u.size.y, x = (p.x / u.size.x - 0.5) * 2.0;
         float d = y - u.focus, s = u.since, amp = 0.0, glow = 0.0, core = 0.10;
@@ -29,9 +30,9 @@ final class WireMTKView: MTKView, MTKViewDelegate, Snapshotting {
         if (u.mode == 1.0) { float k = exp(-s * 3.2); amp = 0.34 * k * sin(d * 46.0 - s * 17.0) * exp(-abs(d) * 6.0); glow = k * exp(-d * d * 70.0); core = 0.12 + 0.5 * glow; }
         else if (u.mode == 2.0) { float b = fract(y * 1.4 - u.time * 0.9); glow = pow(b, 7.0); core = 0.16 + 0.84 * glow; amp = 0.07 * sin(y * 40.0 - u.time * 12.0) * glow; }
         else if (u.mode == 3.0) { float b = fract(y * 2.6 - u.time * 2.0); glow = 0.35 + 0.65 * pow(b, 4.0); core = 0.35 + 0.6 * glow; amp = 0.11 * sin(y * 30.0 + u.time * 9.0); }
-        else if (u.mode == 4.0) { float k = exp(-s * 1.5); float w = smoothstep(0.0, 0.10, s * 1.9 - abs(d)); glow = k * w; core = 0.12 + 0.9 * glow; c = mix(c, float3(0.50, 0.92, 0.72), 0.65 * w); }
-        else if (u.mode == 5.0) { float k = 0.42 + 0.58 * exp(-s * 1.4); glow = k * exp(-d * d * 260.0); core = 0.08 + glow; c = float3(1.0, 0.50, 0.43); amp = 0.5 * exp(-s * 5.0) * sin(d * 90.0 - s * 40.0) * exp(-abs(d) * 9.0); }
-        else if (u.mode == 6.0) { float b = 0.5 + 0.5 * sin(u.time * 2.2); glow = 0.45 * b; core = 0.2 + 0.4 * b; c = mix(c, float3(0.96, 0.78, 0.45), 0.6); }
+        else if (u.mode == 4.0) { float k = exp(-s * 1.5); float w = smoothstep(0.0, 0.10, s * 1.9 - abs(d)); glow = k * w; core = 0.12 + 0.9 * glow; c = mix(c, float3(1.0, 0.86, 0.62), 0.65 * w); }
+        else if (u.mode == 5.0) { float k = 0.42 + 0.58 * exp(-s * 1.4); glow = k * exp(-d * d * 260.0); core = 0.08 + glow; c = float3(1.0, 0.46, 0.39); amp = 0.5 * exp(-s * 5.0) * sin(d * 90.0 - s * 40.0) * exp(-abs(d) * 9.0); }
+        else if (u.mode == 6.0) { float b = 0.5 + 0.5 * sin(u.time * 2.2); glow = 0.45 * b; core = 0.2 + 0.4 * b; c = mix(c, float3(0.91, 0.86, 0.60), 0.6); }
         if (u.still > 0.5) { amp = 0.0; if (u.mode == 2.0 || u.mode == 3.0) { glow = 0.4; core = 0.7; } }
         float q = abs(x - amp), px = 2.0 / u.size.x;
         float line = smoothstep(px * 1.7, px * 0.35, q) * core;

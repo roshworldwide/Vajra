@@ -6,13 +6,21 @@ struct Shell: View {
     @Environment(\.openSettings) private var openSettings
     static let places: [(Route, String)] = [(.today, "Today"), (.playground, "Playground"), (.visualizer, "Visualizer"), (.learn, "Learn"), (.problems, "Problems"), (.visual, "Visual Lab"), (.projects, "Projects"), (.notebook, "Notebook"), (.mistakes, "Mistakes"), (.review, "Review"), (.progress, "Progress"), (.arena, "Arena"), (.design, "Design"), (.reference, "Reference"), (.languages, "Languages")]
     static func route(_ s: String) -> Route? { places.first { $0.1.lowercased().replacingOccurrences(of: " ", with: "") == s.lowercased() }?.0 ?? ["visual": .visual][s] }
+    static func symbol(_ r: Route) -> String {
+        switch r {
+        case .today: "sun.max"; case .playground: "chevron.left.forwardslash.chevron.right"; case .visualizer: "waveform.path"; case .learn, .lesson: "book"; case .problems, .problem: "puzzlepiece"
+        case .visual: "circle.hexagongrid"; case .projects, .lab, .project: "shippingbox"; case .notebook: "note.text"; case .mistakes: "exclamationmark.arrow.circlepath"; case .review: "arrow.triangle.2.circlepath"
+        case .progress: "chart.line.uptrend.xyaxis"; case .arena: "flag.checkered"; case .design: "square.on.square.dashed"; case .reference: "books.vertical"; case .languages: "globe"
+        }
+    }
     var body: some View {
         @Bindable var app = app
         HStack(spacing: 0) {
-            if app.sidebar && !app.focus { Sidebar().frame(width: 204).transition(.move(edge: .leading).combined(with: .opacity)) }
+            if app.sidebar && !app.focus { Color.clear.frame(width: app.slim ? SideRail.thin : SideRail.full) }
             screen.frame(maxWidth: .infinity, maxHeight: .infinity).id(app.route.root == .playground || isStudio ? "studio-\(isStudio)" : "\(app.route)").transition(.opacity)
         }
         .animation(.quick, value: app.route)
+        .overlay(alignment: .leading) { if app.sidebar && !app.focus { SideRail().transition(.move(edge: .leading).combined(with: .opacity)) } }
         .overlay(alignment: .topLeading) { if !app.sidebar && !app.focus { Button { withAnimation(.settle) { app.sidebar = true } } label: { Image(systemName: "sidebar.left").font(.system(size: 13)).frame(width: 28, height: 28) }.buttonStyle(BareButton()).accessibilityLabel("Show sidebar").help("Show sidebar  \(app.label("sidebar"))").padding(.leading, 84).padding(.top, 12) } }
         .onGeometryChange(for: Bool.self) { $0.size.width < 1010 } action: { n in withAnimation(.settle) { app.narrow = n } }
         .ignoresSafeArea(.container, edges: .top)
@@ -55,7 +63,27 @@ struct Shell: View {
     }
 }
 
+/// The sidebar, or its spine. Under the pointer the spine opens over the work and never pushes it aside.
+struct SideRail: View {
+    static let full: CGFloat = 204, thin: CGFloat = 56
+    @Environment(AppModel.self) private var app
+    @State private var near = false
+    @State private var wait: Task<Void, Never>?
+    var body: some View {
+        let slim = app.slim && !near
+        Sidebar(slim: slim, rule: !app.slim || near).frame(width: slim ? Self.thin : Self.full)
+            .background { if app.slim && near { Ink.surface.shadow(color: .black.opacity(0.28), radius: 28, x: 6) } }
+            .contentShape(Rectangle())
+            .onHover { h in
+                wait?.cancel()
+                // A pointer that only passes by should not open anything.
+                wait = Task { try? await Task.sleep(for: .milliseconds(h ? 160 : 240)); if !Task.isCancelled { withAnimation(.settle) { near = h } } }
+            }
+            .onChange(of: app.route) { wait?.cancel(); withAnimation(.settle) { near = false } }
+    }
+}
 struct Sidebar: View {
+    var slim = false, rule = true
     @Environment(AppModel.self) private var app
     @Namespace private var ns
     var body: some View {
@@ -68,28 +96,35 @@ struct Sidebar: View {
                 Button { withAnimation(.settle) { app.route = p.0 } } label: {
                     HStack(spacing: 11) {
                         ZStack { if on { Capsule(style: .circular).fill(Ink.film).frame(width: 3, height: 15).matchedGeometryEffect(id: "here", in: ns) } }.frame(width: 3)
-                        Text(p.1).font(Type.body(14, on ? .semibold : .regular)); Spacer()
-                        if p.0 == .review, due > 0 { Text("\(due)").font(Type.body(12)).monospacedDigit().foregroundStyle(Ink.ion).accessibilityLabel("\(due) due") }
-                    }.frame(height: 32).padding(.trailing, 14)
-                }.buttonStyle(BareButton(active: on)).accessibilityAddTraits(on ? .isSelected : [])
+                        if slim { Image(systemName: Shell.symbol(p.0)).font(.system(size: 14, weight: on ? .medium : .regular)).frame(width: 22).overlay(alignment: .topTrailing) { if p.0 == .review, due > 0 { Circle().fill(Ink.ion).frame(width: 5, height: 5) } } }
+                        else {
+                            Text(p.1).font(Type.body(14, on ? .semibold : .regular)).lineLimit(1).fixedSize(); Spacer(minLength: 0)
+                            if p.0 == .review, due > 0 { Text("\(due)").font(Type.body(12)).monospacedDigit().foregroundStyle(Ink.ion) }
+                        }
+                    }.frame(height: 32).padding(.trailing, slim ? 0 : 14)
+                }.buttonStyle(BareButton(active: on)).help(slim ? p.1 : "").accessibilityLabel(p.0 == .review && due > 0 ? "\(p.1), \(due) due" : p.1).accessibilityAddTraits(on ? .isSelected : [])
             } } }.scrollIndicators(.never).scrollBounceBehavior(.basedOnSize)
-            HStack(spacing: 4) {
-                ModeMenu(); Spacer()
+            let foot = slim ? AnyLayout(VStackLayout(spacing: 4)) : AnyLayout(HStackLayout(spacing: 4))
+            foot {
+                ModeMenu(slim: slim); if !slim { Spacer(minLength: 0) }
                 SettingsLink { Image(systemName: "gearshape").font(.system(size: 13)).frame(width: 28, height: 28) }.buttonStyle(BareButton()).accessibilityLabel("Settings").help("Settings")
-            }.padding(.leading, 14).padding(.trailing, 10).padding(.bottom, 10)
-        }.padding(.leading, 8).hairline(.trailing)
+            }.padding(.leading, slim ? 11 : 14).padding(.trailing, slim ? 0 : 10).padding(.bottom, 10)
+        }.padding(.leading, 8).overlay(alignment: .trailing) { if rule { Ink.line.frame(width: 1).allowsHitTesting(false) } }
     }
 }
 struct ModeMenu: View {
+    var slim = false
     @Environment(AppModel.self) private var app
     var body: some View {
         Menu {
             ForEach([StudyMode.learn, .practice, .exam, .project], id: \.self) { m in Button { app.setMode(m) } label: { if app.settings.mode == m { Label(m.title, systemImage: "checkmark") } else { Text(m.title) } } }
             Divider()
             Text(app.settings.mode == .learn ? "Predictions and explanations are on." : app.settings.mode == .practice ? "Answers stay hidden until you ask." : app.settings.mode == .exam ? "Hints, answers and suggestions are closed." : "Files, tests and tools are open.")
-        } label: { Text("\(app.settings.mode.title) mode").font(Type.body(12, .medium)).frame(height: 28) }.menuStyle(.button).buttonStyle(BareButton()).menuIndicator(.hidden).fixedSize().help("How much help the app gives")
+        } label: { if slim { Image(systemName: symbol).font(.system(size: 13)).frame(width: 28, height: 28) } else { Text("\(app.settings.mode.title) mode").font(Type.body(12, .medium)).frame(height: 28) } }.menuStyle(.button).buttonStyle(BareButton()).menuIndicator(.hidden).fixedSize().accessibilityLabel("\(app.settings.mode.title) mode").help(slim ? "\(app.settings.mode.title) mode" : "How much help the app gives")
     }
 }
+
+extension ModeMenu { private var symbol: String { switch app.settings.mode { case .learn: "lightbulb"; case .practice: "dumbbell"; case .exam: "timer"; case .project: "hammer"; default: "dial.medium" } } }
 
 enum PaletteScope: String, CaseIterable { case all, files, line }
 struct Palette: View {

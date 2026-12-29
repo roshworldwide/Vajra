@@ -41,6 +41,11 @@ func stepping() async {
             }
         }
     }
+    // A virtual machine that starts running before the recorder is ready leaves an empty recording. Once is luck, so ask eight times.
+    if let e = VisualExample.all.first(where: { $0.language == "java" && $0.key == "recursion" }), await ToolLocator.shared.locate(ToolSpec("java", ["-version"])) != nil {
+        var counts: [Int] = []; for _ in 0..<8 { counts.append(await TraceEngine.record(RunRequest(language: "java", source: e.source))?.steps.count ?? 0) }
+        await g.check("java records the same steps every time", Set(counts).count == 1 && counts[0] > 3, "\(counts)")
+    } else { await g.skip("java records the same steps every time", "no Java on this computer") }
     let covered = Set(VisualExample.all.map(\.language)); let missing = LanguageRegistry.builtin.map(\.id).filter { !covered.contains($0) }
     await g.check("every language in the app has something to watch", missing.isEmpty, missing.joined(separator: ", "))
 }

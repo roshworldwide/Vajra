@@ -48,7 +48,7 @@ public actor LanguageServer {
     private var peer: FramedPeer?
     private var next = 1
     private var waiting: [Int: CheckedContinuation<String?, Never>] = [:]
-    private var crashes = 0
+    private var crashes = 0, turn = 0
     private var version = 0
     private var uri = "", folder: URL?
     private var text = ""
@@ -72,11 +72,11 @@ public actor LanguageServer {
             try? "-std=\(language == "cpp" ? "c++20" : "c17")\n-Wall\n-Wextra\n-isysroot\n\(sdk)\n".write(to: dir.appending(path: "compile_flags.txt"), atomically: true, encoding: .utf8)
         }
         try? text.write(to: file, atomically: true, encoding: .utf8)
-        uri = file.absoluteString; self.text = text
+        uri = file.absoluteString; self.text = text; turn += 1; let mine = turn
         peer = FramedPeer(executable: tool.path, arguments: Array(cmd.dropFirst()), environment: ToolLocator.baseEnvironment, directory: dir,
-                          onMessage: { m in let d = try? JSONSerialization.data(withJSONObject: m); Task { await self.receive(d ?? Data()) } }, onExit: { _ in Task { await self.exited() } })
+                          onMessage: { m in let d = try? JSONSerialization.data(withJSONObject: m); Task { await self.receive(d ?? Data()) } }, onExit: { _ in Task { await self.exited(mine) } })
         let r = await request("initialize", ["processId": Int(getpid()), "rootUri": dir.absoluteString, "capabilities": ["textDocument": ["completion": ["completionItem": ["snippetSupport": false]], "hover": ["contentFormat": ["plaintext"]], "publishDiagnostics": [:] as [String: Any], "rename": [:] as [String: Any]], "general": ["positionEncodings": ["utf-16"]]] as [String: Any]], timeout: 25)
-        guard let r, let o = json(r) as? [String: Any], let c = o["capabilities"] as? [String: Any] else { state = .unavailable("The language server did not answer."); await stop(); return }
+        guard let r, let o = json(r) as? [String: Any], let c = o["capabilities"] as? [String: Any] else { await stop(); crashes += 1; state = .unavailable("The language server did not answer."); return }
         capabilities = Set(c.keys.filter { !((c[$0] as? Bool) == false) })
         notify("initialized", [:])
         version = 1
@@ -84,8 +84,8 @@ public actor LanguageServer {
         state = .ready
     }
     private func json(_ s: String) -> Any? { try? JSONSerialization.jsonObject(with: Data(s.utf8), options: .fragmentsAllowed) }
-    private func exited() { let was = state; peer = nil; for (_, c) in waiting { c.resume(returning: nil) }; waiting = [:]; if was == .ready || was == .starting { crashes += 1; state = .off } }
-    public func stop() async { if let p = peer { state = .off; p.send(["jsonrpc": "2.0", "method": "exit"]); p.stop() }; peer = nil; if let f = folder { try? FileManager.default.removeItem(at: f) }; folder = nil }
+    private func exited(_ t: Int) { guard t == turn else { return }; let was = state; peer = nil; for (_, c) in waiting { c.resume(returning: nil) }; waiting = [:]; if was == .ready || was == .starting { crashes += 1; state = .off } }
+    public func stop() async { if let p = peer { state = .off; p.send(["jsonrpc": "2.0", "method": "exit"]); p.stop() }; peer = nil; for (_, c) in waiting { c.resume(returning: nil) }; waiting = [:]; if let f = folder { try? FileManager.default.removeItem(at: f) }; folder = nil }
     public func stopIfIdle(after s: Double = 300) async { if Date().timeIntervalSince(lastUse) > s { await stop() } }
 
     private func receive(_ d: Data) {
@@ -175,20 +175,21 @@ public actor Debugger {
     public func launch(language: String, source: String, breakpoints: [Int], stdin: String) async {
         state = .launching
         guard let a = LanguageRegistry.shared.adapter(language), a.debugAdapter, let b = a.build, let tool = await ToolLocator.shared.locate(a.tools[0]) else { state = .failed("Debugging is available for C, C++, Rust and Swift."); return }
-        guard await handshake(), let dir = folder else { if case .failed = state {} else { state = .failed("The debugger did not start.") }; return }
+        guard await handshake(), let dir = folder else { if case .failed = state {} else { state = .failed("The debugger did not start.") }; peer?.stop(); return }
         let src = dir.appending(path: a.fileName), exe = dir.appending(path: "program").path, inp = dir.appending(path: "stdin.txt")
         try? source.write(to: src, atomically: true, encoding: .utf8); try? stdin.write(to: inp, atomically: true, encoding: .utf8)
         let cmd = b.filter { $0 != "-O1" && $0 != "opt-level=1" }.map { $0.replacingOccurrences(of: "{tool}", with: tool.path).replacingOccurrences(of: "{src}", with: src.path).replacingOccurrences(of: "{exe}", with: exe) }
         let fixed = language == "rust" ? cmd.enumerated().filter { i, s in !(s == "-C" && i + 1 < cmd.count && cmd[i + 1] == "--color=never") && !(s == "-C" && i + 1 < cmd.count && cmd[i + 1] == "-C") }.map(\.element) : cmd
         let o = await SupervisedProcess(ProcessSpec(fixed[0], Array(fixed.dropFirst()), environment: ToolLocator.baseEnvironment, directory: dir, wall: 60)).run()
         guard o.succeeded else { state = .failed("Build error: \(o.err.prefix(300))"); stop(); return }
-        Task { _ = await self.request("launch", ["program": exe, "cwd": dir.path, "stopOnEntry": false, "stdio": [inp.path, NSNull(), NSNull()], "disableASLR": false], timeout: 60) }
+        Task { if await self.request("launch", ["program": exe, "cwd": dir.path, "stopOnEntry": false, "stdio": [inp.path, NSNull(), NSNull()], "disableASLR": false], timeout: 60) == nil { self.refused("The debugger did not start the program.") } }
         if !initialized { await withCheckedContinuation { initWaiter = $0 } }
-        guard peer != nil else { return }
+        guard peer != nil, state == .launching else { return }
         _ = await request("setBreakpoints", ["source": ["path": src.path], "breakpoints": breakpoints.map { ["line": $0] }])
         _ = await request("configurationDone", [:])
         if state == .launching { state = .running }
     }
+    private func refused(_ why: String) { guard state == .launching || state == .running else { return }; state = .failed(why); initWaiter?.resume(); initWaiter = nil; peer?.stop() }
     public func step(_ command: String) async { guard case .stopped = state else { return }; state = .running; _ = await request(command, ["threadId": thread]) }   // continue, next, stepIn, stepOut
     public func pause() async { _ = await request("pause", ["threadId": thread]) }
     public func select(frame: Int) async { await loadVariables(frame) }
@@ -197,7 +198,7 @@ public actor Debugger {
     private func receive(_ d: Data) async {
         guard let m = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else { return }
         if m["type"] as? String == "response", let id = m["request_seq"] as? Int {
-            if m["success"] as? Bool == false, let msg = m["message"] as? String, m["command"] as? String == "launch" { state = .failed(msg) }
+            if m["success"] as? Bool == false, let msg = m["message"] as? String, m["command"] as? String == "launch" { refused(msg) }
             let b = m["body"].flatMap { try? JSONSerialization.data(withJSONObject: $0) }.map { String(decoding: $0, as: UTF8.self) }
             waiting.removeValue(forKey: id)?.resume(returning: b ?? "{}")
         } else if m["type"] as? String == "event" {
@@ -206,7 +207,8 @@ public actor Debugger {
             case "initialized": initialized = true; initWaiter?.resume(); initWaiter = nil
             case "output": if (b["category"] as? String ?? "stdout") == "stdout" { output = String((output + (b["output"] as? String ?? "")).suffix(100_000)) }
             case "stopped": thread = b["threadId"] as? Int ?? thread; await loadStack(); state = .stopped(b["reason"] as? String ?? "")
-            case "terminated", "exited": state = .ended
+            case "exited": state = .ended
+            case "terminated": state = .ended; peer?.stop()   // otherwise each session would leave a debugger running
             default: break
             }
         }

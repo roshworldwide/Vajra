@@ -83,7 +83,7 @@ struct CodeText: View {
         return s.components(separatedBy: "\n").map { l in
             let u = Array(l.utf16); let (t, n) = h.tokenize(u, state: st); st = n
             let a = NSMutableAttributedString(string: l.isEmpty ? " " : l)
-            for x in t where x.start + x.length <= a.length { a.addAttribute(.foregroundColor, value: EditorController.color(x.kind), range: NSRange(location: x.start, length: x.length)) }
+            for x in t where x.start + x.length <= a.length { a.addAttribute(.foregroundColor, value: EditorController.color(x.kind, vivid: AppModel.shared.settings.vivid), range: NSRange(location: x.start, length: x.length)) }
             var r = AttributedString(a.string)
             a.enumerateAttribute(.foregroundColor, in: NSRange(location: 0, length: a.length)) { v, g, _ in if let c = v as? NSColor, let q = Range(g, in: r) { r[q].foregroundColor = Color(nsColor: c) } }
             return r

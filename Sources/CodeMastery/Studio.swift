@@ -28,6 +28,10 @@ enum LensTab: String, CaseIterable { case output, input, tests, explain, trace
     var awaitingPrediction = false
     var finding = false
     let wire = WireState()
+    /// How far the open program is scrolled. Threads follow it.
+    private(set) var codeTop: CGFloat = 0
+    /// The threads on screen right now: the line each starts from, and both of its ends.
+    @ObservationIgnored var strands: [String: (line: Int, from: CGPoint, to: CGPoint)] = [:]
     @ObservationIgnored private var editors: [String: EditorController] = [:]
     @ObservationIgnored private var live: Task<Void, Never>?
     @ObservationIgnored private var saver: Task<Void, Never>?
@@ -67,6 +71,7 @@ enum LensTab: String, CaseIterable { case output, input, tests, explain, trace
         e.view.setSelectedRange(NSRange(location: min(d.selection, (d.body as NSString).length), length: 0)); e.view.completionEnabled = app.settings.completion && !app.restricted
         e.onChange = { [weak self] in self?.edited(id, $0) }
         e.onSelect = { [weak self, weak e] in guard let self, let e, self.activeID == id else { return }; self.cursor = e.cursor }
+        e.onScroll = { [weak self, weak e] in guard let self, let e, self.activeID == id else { return }; let y = e.scroll.contentView.bounds.minY; if self.codeTop != y { self.codeTop = y } }
         editors[id] = e; return e
     }
     var editor: EditorController { editor(activeID) }

@@ -58,7 +58,7 @@ extension String { var lowercasedFirst: String { prefix(1).lowercased() + dropFi
 struct StatusDot: View { let s: SkillStatus
     var body: some View { ZStack { Circle().strokeBorder(tint.opacity(s == .new ? 0.6 : 1), lineWidth: 1.4); if s != .new { Circle().trim(from: 0, to: fill).stroke(tint, lineWidth: 4.5).rotationEffect(.degrees(-90)).padding(3.6) } }.frame(width: 14, height: 14).accessibilityLabel(s.title).help(s.title) }
     private var fill: Double { switch s { case .new: 0; case .learning: 0.25; case .assisted: 0.5; case .independent: 0.75; case .retained: 1; case .needsReview: 0.4 } }
-    private var tint: Color { switch s { case .new: Ink.third; case .learning: Ink.ice; case .assisted: Ink.peach; case .independent: Ink.ion; case .retained: Ink.pass; case .needsReview: Ink.warn } } }
+    private var tint: Color { switch s { case .new: Ink.third; case .learning: Ink.ice; case .assisted: Ink.rose; case .independent: Ink.ion; case .retained: Ink.pass; case .needsReview: Ink.warn } } }
 
 extension AppModel {
     func solved(_ id: String) -> Bool { attempts.contains { $0.item == id && $0.outcome == .passed } }

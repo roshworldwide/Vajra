@@ -173,7 +173,7 @@ private struct Recording: View {
     @State private var turn = false
     var body: some View {
         VStack(spacing: 16) {
-            Circle().trim(from: 0, to: 0.72).stroke(AngularGradient(colors: [Ink.ion.opacity(0), Ink.ion, Ink.ice, Ink.peach], center: .center), style: StrokeStyle(lineWidth: 2.5, lineCap: .round)).frame(width: 44, height: 44).rotationEffect(.degrees(turn ? 360 : 0)).animation(Still.on ? nil : .linear(duration: 1.1).repeatForever(autoreverses: false), value: turn)
+            Circle().trim(from: 0, to: 0.72).stroke(AngularGradient(colors: [Ink.ion.opacity(0), Ink.ion, Ink.ice, Ink.rose], center: .center), style: StrokeStyle(lineWidth: 2.5, lineCap: .round)).frame(width: 44, height: 44).rotationEffect(.degrees(turn ? 360 : 0)).animation(Still.on ? nil : .linear(duration: 1.1).repeatForever(autoreverses: false), value: turn)
             Text("Running your \(name) and writing down every step").font(Type.body(13)).foregroundStyle(Ink.second)
         }.onAppear { turn = true }.transition(.opacity)
     }
@@ -209,7 +209,7 @@ private struct TileView: View {
     let v: Visualizer, t: TraceStory.Tile, width: CGFloat; var big = false
     @State private var hover = false
     var body: some View {
-        let lit = t.changed, c = t.value.isState ? Ink.warn : t.handed ? Ink.peach : Ink.ion
+        let lit = t.changed, c = t.value.isState ? Ink.warn : t.handed ? Ink.rose : Ink.ion
         VStack(alignment: .leading, spacing: 9) {
             HStack(spacing: 6) {
                 ForEach(t.names, id: \.self) { n in Text(n).font(Type.code(big ? 13 : 12, .medium)).foregroundStyle(lit ? Ink.text : Ink.second).padding(.horizontal, t.names.count > 1 ? 8 : 0).padding(.vertical, t.names.count > 1 ? 3 : 0).background { if t.names.count > 1 { Capsule(style: .circular).fill(Ink.violet.opacity(0.2)) } } }
@@ -282,7 +282,7 @@ private struct Row: View {
                     ForEach(Array(zip(t.cells.dropFirst(top), shown).enumerated()), id: \.element.0) { i, c in
                         let old = was[c.0], moved = fresh && old != nil && old != i, new = fresh && old == nil && !t.was.isEmpty || fresh && t.before == nil
                         Text(c.1.isEmpty ? "“ ”" : c.1).font(Type.code(big ? 21 : 15, moved || new ? .semibold : .regular)).lineLimit(1).truncationMode(.tail).padding(.horizontal, 6).frame(width: w, height: h)
-                            .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(moved ? Ink.peach.opacity(0.3) : new ? Ink.ion.opacity(0.26) : Ink.text.opacity(0.055))).overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(moved ? Ink.peach : new ? Ink.ion : .clear, lineWidth: 1.2))
+                            .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(moved ? Ink.rose.opacity(0.3) : new ? Ink.ion.opacity(0.26) : Ink.text.opacity(0.055))).overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(moved ? Ink.rose : new ? Ink.ion : .clear, lineWidth: 1.2))
                             .modifier(Arc(x: x(i), y: y(i), from: x(moved ? max(0, min(old!, shown.count - 1)) : i), to: x(i))).zIndex(moved ? 2 : 1)
                             .transition(Still.on ? .opacity : .asymmetric(insertion: .scale(scale: 0.4).combined(with: .opacity), removal: .opacity))
                     }
@@ -373,9 +373,9 @@ private struct PathLens: View {
             return q
         }
         let top = Double(jumps.values.max() ?? 1)
-        for (j, k) in jumps where at[j.from] != nil && at[j.to] != nil { let back = j.to <= j.from, s = 0.25 + 0.5 * Double(k) / top; g.stroke(road(j.from, j.to), with: .color((back ? Ink.peach : Ink.ice).opacity(s)), style: StrokeStyle(lineWidth: 1.2 + 2.2 * Double(k) / top, lineCap: .round)) }
+        for (j, k) in jumps where at[j.from] != nil && at[j.to] != nil { let back = j.to <= j.from, s = 0.25 + 0.5 * Double(k) / top; g.stroke(road(j.from, j.to), with: .color((back ? Ink.rose : Ink.ice).opacity(s)), style: StrokeStyle(lineWidth: 1.2 + 2.2 * Double(k) / top, lineCap: .round)) }
         guard let n = v.scene.next, v.scene.event == "line", at[v.scene.line] != nil, at[n] != nil else { return }
-        let r = road(v.scene.line, n), c = n <= v.scene.line ? Ink.peach : Ink.ion
+        let r = road(v.scene.line, n), c = n <= v.scene.line ? Ink.rose : Ink.ion
         g.drawLayer { l in l.addFilter(.blur(radius: 6)); l.opacity = 0.8; l.stroke(r.trimmedPath(from: max(0, p - 0.5), to: p), with: .color(c), style: StrokeStyle(lineWidth: 5, lineCap: .round)) }
         g.stroke(r.trimmedPath(from: 0, to: p), with: .color(c), style: StrokeStyle(lineWidth: 2.4, lineCap: .round))
         if let e = r.trimmedPath(from: 0, to: max(0.02, p)).currentPoint { g.fill(Path(ellipseIn: CGRect(x: e.x - 4, y: e.y - 4, width: 8, height: 8)), with: .color(Ink.text)); g.fill(Path(ellipseIn: CGRect(x: e.x - 2, y: e.y - 2, width: 4, height: 4)), with: .color(c)) }
@@ -397,7 +397,7 @@ private struct CallsLens: View {
                 let goal = CGPoint(x: max(0, (live?.x ?? 0) * z - g.size.width / 2), y: max(0, (live?.y ?? 0) * z - g.size.height * 0.62))
                 ScrollView([.horizontal, .vertical]) {
                     ZStack(alignment: .topLeading) {
-                        ForEach(all) { n in if let p = n.c.parent, let q = all.first(where: { $0.id == p }) { Link(a: CGPoint(x: q.x, y: q.y + 24), b: CGPoint(x: n.x, y: n.y - 24)).stroke(n.open ? AnyShapeStyle(LinearGradient(colors: [Ink.ion, Ink.ice], startPoint: .top, endPoint: .bottom)) : AnyShapeStyle(n.c.failed ? Ink.fail.opacity(0.6) : Ink.peach.opacity(0.4)), style: StrokeStyle(lineWidth: n.open ? 2 : 1.4, lineCap: .round, dash: n.open ? [] : [3, 5])).transition(.opacity) } }
+                        ForEach(all) { n in if let p = n.c.parent, let q = all.first(where: { $0.id == p }) { Link(a: CGPoint(x: q.x, y: q.y + 24), b: CGPoint(x: n.x, y: n.y - 24)).stroke(n.open ? AnyShapeStyle(LinearGradient(colors: [Ink.ion, Ink.ice], startPoint: .top, endPoint: .bottom)) : AnyShapeStyle(n.c.failed ? Ink.fail.opacity(0.6) : Ink.rose.opacity(0.4)), style: StrokeStyle(lineWidth: n.open ? 2 : 1.4, lineCap: .round, dash: n.open ? [] : [3, 5])).transition(.opacity) } }
                         ForEach(all) { n in node(n).position(x: n.x, y: n.y).transition(Still.on ? .opacity : .scale(scale: 0.5).combined(with: .opacity)) }
                     }.frame(width: max(size.width, g.size.width / z - 2), height: max(size.height, g.size.height / z - 2), alignment: .topLeading).scaleEffect(z, anchor: .topLeading).frame(width: max(size.width * z, g.size.width - 2), height: max(size.height * z, g.size.height - 2), alignment: .topLeading)
                 }.scrollIndicators(.never).scrollPosition($spot).onChange(of: goal, initial: true) { withAnimation(.settle) { spot.scrollTo(point: goal) } }
@@ -410,7 +410,7 @@ private struct CallsLens: View {
         return Button { v.jump(to: c.start) } label: {
             VStack(spacing: 2) {
                 Text(c.id == 0 || shape ? c.name : "\(c.name)(\(c.given))").font(Type.code(12, n.now ? .semibold : .medium)).lineLimit(1).foregroundStyle(n.open ? Ink.text : Ink.second)
-                if let back, !back.isEmpty { Text("gives \(back.count > 16 ? String(back.prefix(15)) + "…" : back)").font(Type.body(12, .medium)).foregroundStyle(Ink.peach).lineLimit(1) } else if c.id > 0 { Text(c.failed && !n.open ? "stopped by an error" : shape ? (n.open ? "open" : "closed") : n.open ? (n.now ? "running" : "waiting") : "done").font(Type.body(11)).foregroundStyle(c.failed && !n.open ? Ink.fail : n.now ? Ink.ion : Ink.third) }
+                if let back, !back.isEmpty { Text("gives \(back.count > 16 ? String(back.prefix(15)) + "…" : back)").font(Type.body(12, .medium)).foregroundStyle(Ink.rose).lineLimit(1) } else if c.id > 0 { Text(c.failed && !n.open ? "stopped by an error" : shape ? (n.open ? "open" : "closed") : n.open ? (n.now ? "running" : "waiting") : "done").font(Type.body(11)).foregroundStyle(c.failed && !n.open ? Ink.fail : n.now ? Ink.ion : Ink.third) }
             }.padding(.horizontal, 13).frame(minWidth: 84, minHeight: 46).background(RoundedRectangle(cornerRadius: 15, style: .continuous).fill(Ink.raised).shadow(color: Ink.ion.opacity(n.now ? 0.42 : 0), radius: 18)).overlay(RoundedRectangle(cornerRadius: 15, style: .continuous).strokeBorder(n.now ? Ink.ion : n.open ? Ink.ion.opacity(0.35) : Ink.line, lineWidth: n.now ? 1.5 : 1)).opacity(n.open ? 1 : 0.85)
         }.buttonStyle(.plain).fixedSize().accessibilityLabel("\(c.name) \(c.given), \(n.open ? (n.now ? "running" : "waiting") : "finished, gives \(c.back ?? "nothing")")").help("Go to the start of this call")
     }

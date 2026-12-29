@@ -13,7 +13,8 @@ struct TodayView: View {
             let plan = app.plan(app.settings.minutes).filter { !skipped.contains($0.id) }, main = plan.first { $0.candidate.slot == .new || $0.candidate.slot == .transfer } ?? plan.first
             let weak = app.weakest, build = app.nextBuild()
             ZStack(alignment: .topLeading) {
-                SkyView(stars: SkyMap.stars(c.index, app: app), state: sky, center: CGPoint(x: 0.68, y: 0.50), scale: 0.50) { app.open($0.id) }.ignoresSafeArea()
+                SkyView(stars: SkyMap.stars(c.index, app: app), state: sky, center: CGPoint(x: 0.68, y: 0.50), scale: 0.50) { app.open($0.id) }
+                    .mask(LinearGradient(stops: [.init(color: .clear, location: 0.32), .init(color: .black, location: 0.60)], startPoint: .leading, endPoint: .trailing)).ignoresSafeArea()   // the map never runs behind the words
                 if let h = sky.hover { Text(h.star.title).font(Type.body(12, .medium)).padding(.horizontal, 10).padding(.vertical, 6).glass(12).position(x: h.at.x, y: h.at.y - 28).allowsHitTesting(false) }
                 VStack(alignment: .leading, spacing: 0) {
                     Text(app.now.formatted(.dateTime.weekday(.wide).day().month(.wide))).font(Type.body(13)).foregroundStyle(Ink.second)

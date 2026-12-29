@@ -116,7 +116,7 @@ final class SkyMTKView: MTKView, MTKViewDelegate, Snapshotting {
         switch s.status {
         case .new: return (c(Ink.nsText, dark ? 0.62 : 0.55), s.kind == .lab ? 9 : 11)
         case .learning: return (c(Ink.nsIce, 0.75), 11)
-        case .assisted: return (c(Ink.nsPeach, 0.85), 12)
+        case .assisted: return (c(Ink.nsRose, 0.85), 12)
         case .independent: return (c(Ink.nsIon, 0.95), 15)
         case .retained: return (c(dark ? Ink.hex(0xFFFFFF) : Ink.nsIon, 1), 21)
         case .needsReview: return (c(Ink.nsWarn, 0.95), 14)
@@ -125,15 +125,15 @@ final class SkyMTKView: MTKView, MTKViewDelegate, Snapshotting {
     private func encode(_ e: MTLRenderCommandEncoder, _ size: SIMD2<Float>, _ px: Float, now: Double, final: Bool) {
         let dark = effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua, t = final ? 10 : Float(now - born)
         var u = U(size: size, dark: dark ? 1 : 0), out: [P] = []; out.reserveCapacity(dust.count + stars.count)
-        let grey: SIMD3<Float> = dark ? SIMD3(0.72, 0.80, 0.90) : SIMD3(0.35, 0.40, 0.46)
-        // The film colours run outward from the core, so distance along the path has a hue.
-        func tint(_ r: Float) -> SIMD3<Float> { guard dark else { return grey }; let a = SIMD3<Float>(0.55, 0.95, 0.86), b = SIMD3<Float>(0.58, 0.75, 1), c = SIMD3<Float>(0.97, 0.74, 0.58), x = min(1, r); return x < 0.5 ? a + (b - a) * (x * 2) : b + (c - b) * (x * 2 - 1) }
+        let grey: SIMD3<Float> = dark ? SIMD3(0.80, 0.79, 0.78) : SIMD3(0.42, 0.40, 0.38)
+        // Warm where the path begins, then plain dust: the one bright star is the next thing to do.
+        func tint(_ r: Float) -> SIMD3<Float> { guard dark else { return grey }; let a = SIMD3<Float>(1, 0.82, 0.56), b = SIMD3<Float>(0.82, 0.79, 0.76), c = SIMD3<Float>(0.56, 0.56, 0.60), x = min(1, r); return x < 0.5 ? a + (b - a) * (x * 2) : b + (c - b) * (x * 2 - 1) }
         for (p, a) in dust { let r = sqrt(p.x * p.x + p.z * p.z), k = min(1, max(0, t * 1.6 - r * 1.4)); let (q, s) = project(p, size); out.append(P(pos: q, size: 4.4 * s * px, ring: 0, color: SIMD4(tint(r), a * k * (dark ? 1.0 : 0.6)))) }
         var seg: [V] = [], last: Star?
         for s in stars {
             let r = sqrt(s.p.x * s.p.x + s.p.z * s.p.z), k = min(1, max(0, t * 1.5 - r * 1.3)), (q, z) = project(s.p, size)
             var (c, w) = color(s, dark: dark); let dim: Float = focus == nil || focus == s.group ? 1 : 0.3; c.w *= k * dim
-            if s.next { c = SIMD4(dark ? SIMD3(1, 1, 1) : SIMD3(0.05, 0.35, 0.32), k); w = 26 }
+            if s.next { c = SIMD4(dark ? SIMD3(1, 0.71, 0.33) : SIMD3(0.61, 0.33, 0.04), k); w = 26 }
             if state?.hover?.star.id == s.id { w *= 1.35; c.w = 1 }
             out.append(P(pos: q, size: w * z * px, ring: s.next ? 1 : 0, color: c))
             if let l = last, l.group == s.group, s.kind == l.kind { let (o, _) = project(l.p, size); let on = l.status != .new && s.status != .new; let la = (on ? 0.4 : dark ? 0.17 : 0.2) * k * dim; let lc = on ? SIMD3<Float>(c.x, c.y, c.z) : grey; seg.append(V(pos: o, color: SIMD4(lc, la))); seg.append(V(pos: q, color: SIMD4(lc, la))) }
