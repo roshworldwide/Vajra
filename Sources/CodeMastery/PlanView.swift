@@ -29,12 +29,12 @@ extension AppModel {
     }
     @discardableResult func newWeek() -> WeekPlan { let p = Planner.make(from: now, zone: zone, minutes: weekMinutes, offers: planOffers(), build: buildGoal, away: awayDays); profile.set("week", p); return p }
     func exportCalendar(_ p: WeekPlan) {
-        let r = profile.get("reminder", Reminder()), s = NSSavePanel(); s.nameFieldStringValue = "Code Mastery week.ics"; guard s.runModal() == .OK, let u = s.url else { return }
+        let r = profile.get("reminder", Reminder()), s = NSSavePanel(); s.nameFieldStringValue = "Vajra week.ics"; guard s.runModal() == .OK, let u = s.url else { return }
         do { try Planner.ics(p, hour: r.hour, minute: r.minute, now: now, zone: zone).write(to: u, atomically: true, encoding: .utf8); toast = "Saved. Open the file to add it to a calendar." } catch { toast = "Not saved. \(error.localizedDescription)" }
     }
     func printWeek(_ p: WeekPlan) {
-        let t = NSTextView(frame: NSRect(x: 0, y: 0, width: 468, height: 648)); t.string = "Code Mastery\n\n" + Planner.checklist(p, zone: zone); t.font = .monospacedSystemFont(ofSize: 11, weight: .regular); t.textColor = .black; t.backgroundColor = .white
-        let o = NSPrintOperation(view: t); o.jobTitle = "Code Mastery week"; if let w = NSApp.keyWindow { o.runModal(for: w, delegate: nil, didRun: nil, contextInfo: nil) } else { o.run() }
+        let t = NSTextView(frame: NSRect(x: 0, y: 0, width: 468, height: 648)); t.string = "Vajra\n\n" + Planner.checklist(p, zone: zone); t.font = .monospacedSystemFont(ofSize: 11, weight: .regular); t.textColor = .black; t.backgroundColor = .white
+        let o = NSPrintOperation(view: t); o.jobTitle = "Vajra week"; if let w = NSApp.keyWindow { o.runModal(for: w, delegate: nil, didRun: nil, contextInfo: nil) } else { o.run() }
     }
     /// Reminders stay off until they are asked for. macOS asks for its own permission.
     func setReminder(_ r: Reminder) {
@@ -44,7 +44,7 @@ extension AppModel {
         Task {
             guard (try? await c.requestAuthorization(options: [.alert, .sound])) == true else { var x = r; x.on = false; profile.set("reminder", x); toast = "macOS did not allow notifications. You can change that in System Settings, Notifications."; return }
             for d in 0..<7 where m[d] > 0 {
-                let n = UNMutableNotificationContent(); n.title = "Code Mastery"; n.body = "Today’s plan takes about \(m[d]) minutes."; var when = DateComponents(); when.weekday = (d + 1) % 7 + 1; when.hour = r.hour; when.minute = r.minute
+                let n = UNMutableNotificationContent(); n.title = "Vajra"; n.body = "Today’s plan takes about \(m[d]) minutes."; var when = DateComponents(); when.weekday = (d + 1) % 7 + 1; when.hour = r.hour; when.minute = r.minute
                 try? await c.add(UNNotificationRequest(identifier: ids[d], content: n, trigger: UNCalendarNotificationTrigger(dateMatching: when, repeats: true)))
             }
         }

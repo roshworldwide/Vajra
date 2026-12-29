@@ -21,5 +21,5 @@ JavaScript|node|brew install node
 Go|go|brew install go
 Ruby|ruby|brew install ruby
 LIST
-say "App"; [ -d "$APP" ] && row found "Code Mastery.app $(/usr/bin/defaults read "$APP/Contents/Info" CFBundleShortVersionString 2>/dev/null || echo '?')" || row absent "not installed yet. Run Scripts/install"
+say "App"; [ -d "$APP" ] && row found "$APP_NAME.app $(/usr/bin/defaults read "$APP/Contents/Info" CFBundleShortVersionString 2>/dev/null || echo '?')" || row absent "not installed yet. Run Scripts/install"
 [ $bad -eq 0 ] && say "Ready to build." || fail "fix the rows above first."

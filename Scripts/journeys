@@ -2,7 +2,7 @@
 # Scripts/journeys [app] [name …]   Drives the real app through whole tasks, as a learner would, with throwaway profiles.
 # The windows stay behind yours. Text on screen and the stored record are both checked. Exits nonzero on any failure.
 source "$(dirname "$0")/common.sh"; app="$BUNDLE"; if [ $# -gt 0 ] && [ -d "$1" ]; then app="$1"; shift; fi
-bin="$app/Contents/MacOS/CodeMastery"; [ -x "$bin" ] || fail "no app at $app. Run Scripts/bundle first."
+bin="$app/Contents/MacOS/$EXEC_NAME"; [ -x "$bin" ] || fail "no app at $app. Run Scripts/bundle first."
 t="$(mktemp -d)"; trap 'rm -rf "$t"' EXIT; cd "$t"; names=("$@"); [ ${#names[@]} -gt 0 ] || { for f in "$ROOT"/Tests/journeys/*.txt; do names+=("$(basename "$f" .txt)"); done; }
 one() {   # name
   local extra=""; grep -q '^days ' "$ROOT/Tests/journeys/$1.txt" && extra="--simulated-clock"

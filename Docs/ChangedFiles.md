@@ -2,6 +2,16 @@
 
 Differences on the local `thread-mac` branch from the imported Thread package (`0748dbd`) through 29 December 2026, plus the original Thread package notes below. `LiveCompiler`, `Database.swift`, `Profile.swift`, `Info.plist`, and `VERSION` were not changed.
 
+## Added for Vajra packaging
+
+| File | What changed |
+|---|---|
+| `Scripts/dmg` | New script that packages `Vajra.app`, an `Applications` symlink, and `Read Me.txt` into a compressed, verified `Vajra-3.0.0.dmg` plus `.sha256` |
+| `Resources/Info.plist` | Set `CFBundleName`, `CFBundleDisplayName`, and `CFBundleExecutable` to `Vajra`; updated copyright text (`CFBundleIdentifier` stays `local.codemastery.app` for compatibility until Developer ID signing) |
+| `Scripts/common.sh`, `Scripts/bundle`, `Scripts/install`, `Scripts/journeys`, `Scripts/doctor` | Built and referenced `Vajra.app` and `Contents/MacOS/Vajra` |
+| `Sources/CodeMastery/App.swift`, `BenchView.swift`, `PlanView.swift`, `SettingsView.swift`, `Sources/MasteryCore/Planner.swift`, `TestLab.swift` | Renamed user-visible strings from `Code Mastery` to `Vajra` (`~/Library/Application Support/CodeMastery` unchanged) |
+| `Docs/Evidence/` | Added `dmg-1.txt`, `smoke-4.txt`, `acceptance-5.txt`, `journeys-4.txt`, `journeys-4-a52.txt` |
+
 ## Added on this Mac (Phases 2–7)
 
 | File | What changed |

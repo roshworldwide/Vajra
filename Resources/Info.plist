@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleIdentifier</key><string>local.codemastery.app</string>
-	<key>CFBundleName</key><string>Code Mastery</string>
-	<key>CFBundleDisplayName</key><string>Code Mastery</string>
-	<key>CFBundleExecutable</key><string>CodeMastery</string>
+	<key>CFBundleName</key><string>Vajra</string>
+	<key>CFBundleDisplayName</key><string>Vajra</string>
+	<key>CFBundleExecutable</key><string>Vajra</string>
 	<key>CFBundleIconFile</key><string>AppIcon</string>
 	<key>CFBundlePackageType</key><string>APPL</string>
 	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
@@ -18,7 +18,7 @@
 	<key>NSPrincipalClass</key><string>NSApplication</string>
 	<key>NSSupportsAutomaticTermination</key><false/>
 	<key>NSSupportsSuddenTermination</key><false/>
-	<key>NSHumanReadableCopyright</key><string>Made for one learner, on this Mac.</string>
+	<key>NSHumanReadableCopyright</key><string>Vajra 3.0 — local-first coding mastery for macOS.</string>
 	<key>CFBundleDocumentTypes</key>
 	<array><dict>
 		<key>CFBundleTypeName</key><string>Source code</string>

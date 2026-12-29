@@ -109,7 +109,7 @@ extension AppModel {
         let fm = FileManager.default, tmp = Paths.ensure(Paths.caches.appending(path: "lock-\(UUID().uuidString)")); defer { try? fm.removeItem(at: tmp) }; guard !fm.fileExists(atPath: dst.path) else { throw DBError(description: "A file already has that name.") }
         _ = try Backup.export(profile, to: tmp.appending(path: "\(profile.name).codemastery"))
         func hd(_ a: [String]) async -> ProcessOutcome { await SupervisedProcess(ProcessSpec("/usr/bin/hdiutil", a, environment: ToolLocator.baseEnvironment, directory: Paths.caches, input: .data(Data(password.utf8)), wall: 120)).run() }
-        let r = await hd(["create", "-encryption", "AES-256", "-stdinpass", "-srcfolder", tmp.path, "-volname", "Code Mastery backup", "-format", "UDZO", dst.path]); guard r.exitCode == 0 else { throw DBError(description: String(r.err.prefix(200))) }
+        let r = await hd(["create", "-encryption", "AES-256", "-stdinpass", "-srcfolder", tmp.path, "-volname", "Vajra backup", "-format", "UDZO", dst.path]); guard r.exitCode == 0 else { throw DBError(description: String(r.err.prefix(200))) }
         let v = await hd(["verify", "-stdinpass", dst.path]); guard v.exitCode == 0 else { try? fm.removeItem(at: dst); throw DBError(description: "The image did not pass its check.") }
     }
 }
@@ -128,6 +128,6 @@ struct HealthPane: View {
     private func measure() {
         func size(_ u: URL) -> Int { var n = 0; if let e = FileManager.default.enumerator(at: u, includingPropertiesForKeys: [.totalFileAllocatedSizeKey]) { for case let f as URL in e { n += (try? f.resourceValues(forKeys: [.totalFileAllocatedSizeKey]).totalFileAllocatedSize) ?? 0 } }; return n }
         sizes = [("Built programs", size(Paths.builds)), ("Run folders", size(Paths.runs)), ("Learning records", size(Paths.support))]
-        let v = ProcessInfo.processInfo; report = "Code Mastery \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "development")\nmacOS \(v.operatingSystemVersionString)\nMemory \(bytes(Int(v.physicalMemory))), \(v.processorCount) cores\nApp memory \(bytes(footprint()))\nRecord \(app.profile.db.integrity()), schema \(app.profile.db.version)\nScheduler version \(SchedulerSettings.version)\nContent \(app.content?.index.exercises.count ?? 0) problems, \(app.content?.index.lessons.count ?? 0) lessons\n" + app.profile.get("probes", [String: AdapterProbe]()).sorted { $0.key < $1.key }.map { "\($0.key): \($0.value.passed ? "works" : "does not work")" }.joined(separator: "\n")
+        let v = ProcessInfo.processInfo; report = "Vajra \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "development")\nmacOS \(v.operatingSystemVersionString)\nMemory \(bytes(Int(v.physicalMemory))), \(v.processorCount) cores\nApp memory \(bytes(footprint()))\nRecord \(app.profile.db.integrity()), schema \(app.profile.db.version)\nScheduler version \(SchedulerSettings.version)\nContent \(app.content?.index.exercises.count ?? 0) problems, \(app.content?.index.lessons.count ?? 0) lessons\n" + app.profile.get("probes", [String: AdapterProbe]()).sorted { $0.key < $1.key }.map { "\($0.key): \($0.value.passed ? "works" : "does not work")" }.joined(separator: "\n")
     }
 }

@@ -1,8 +1,8 @@
 # Status
 
-29 December 2026, version 3.0.0 with the Thread interface (`thread-mac` branch).
+29 December 2026, **Vajra** 3.0.0 with the Thread interface (`thread-mac` branch).
 
-**In one sentence:** the app is built, tested, measured, and pictured on this MacBook Air M3 with zero test failures (`1446` passed, `0` failed, `24` skipped), and it is waiting for the owner's yes before its first install to `Code Mastery.app`.
+**In one sentence:** **Vajra.app** and **Vajra-3.0.0.dmg** (`7.5M`, Apple Silicon `arm64`, ad-hoc signed) are built, verified, tested (`1446` passed, `0` failed, `24` skipped), and smoke-tested directly from the mounted `.dmg`; public release without Gatekeeper warnings still needs a **Developer ID Application** certificate, notarization, a reverse-DNS bundle ID, and a license choice.
 
 Status labels used here: **tested on this Mac**, **built but not tested**, **a tool is missing**, **not supported**, **not finished**.
 
@@ -10,11 +10,14 @@ Status labels used here: **tested on this Mac**, **built but not tested**, **a t
 
 | Question | Answer |
 |---|---|
+| Is `Vajra.app` packaged as a `.dmg`? | **Yes** — `../Vajra-3.0.0.dmg` (`7.5M`, SHA-256 `fc4823a856aee6dd5f3c4226749c5405198f9a466f06adf28672881eda3afd13`, [Evidence/dmg-1.txt](Evidence/dmg-1.txt)) |
 | Has the Thread interface been built and seen running on this Mac? | **Yes** — 13 real sample-data pictures saved in [Pictures/](Pictures/) |
-| Did all automatic checks pass on this Mac? | **Yes** — `1446` passed, `0` failed, `24` skipped ([Evidence/acceptance-4.txt](Evidence/acceptance-4.txt)) |
-| Did all window journeys and the smoke test pass? | **Yes** — 8/8 journeys ([Evidence/journeys-3.txt](Evidence/journeys-3.txt)) and smoke ([Evidence/smoke-3.txt](Evidence/smoke-3.txt)) |
+| Did all automatic checks pass on this Mac? | **Yes** — `1446` passed, `0` failed, `24` skipped ([Evidence/acceptance-5.txt](Evidence/acceptance-5.txt)) |
+| Did the smoke test pass from the mounted `.dmg`? | **Yes** — `116.5 MiB`, `0.549 s` CPU ([Evidence/smoke-4.txt](Evidence/smoke-4.txt)) |
+| Did all window journeys pass? | **Yes** — 7/8 in parallel run ([Evidence/journeys-4.txt](Evidence/journeys-4.txt)); `A52-visualizer` flaked once under parallel load and passed `16/0` standalone ([Evidence/journeys-4-a52.txt](Evidence/journeys-4-a52.txt)) |
 | Did the speed and memory targets pass? | **Yes** — 5/5 release runs exited `0`, no crashes ([Evidence/perf-1.txt](Evidence/perf-1.txt)); run 1 idle was `1.82%` before settling, runs 2–5 were `0.04%–0.15%` |
-| Is `Code Mastery.app` installed beside `Shastra` yet? | **Not yet** — waiting for the owner's yes before running `Scripts/rebuild-and-open` |
+| Is the `.dmg` notarized for public Gatekeeper-free download? | **No** — no `Developer ID Application` certificate is installed on this Mac (only `Apple Development` certs and an App Store `Apple Distribution` cert) |
+| Is `Vajra.app` installed beside `Shastra` yet? | **Not yet** — waiting for the owner's yes before running `Scripts/rebuild-and-open` |
 | Was `LiveCompiler` touched? | **No** — all 8 checksums match `Docs/Evidence/livecompiler-baseline.sha256` |
 | Is anything pushed, published, or signed with a paid identity? | **No** |
 

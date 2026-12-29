@@ -1,0 +1,42 @@
+#!/bin/bash
+# Builds a compressed drag-to-Applications disk image (.dmg) for Vajra.
+# Pass --no-build to package the existing bundle in .build/bundle.
+# Note: signed ad hoc unless notarization/Developer ID is configured externally.
+source "$(dirname "$0")/common.sh"; cd "$ROOT"
+[ "${1:-}" = "--no-build" ] || "$ROOT/Scripts/bundle"
+[ -d "$BUNDLE" ] || fail "nothing is built yet. Run Scripts/bundle."
+codesign --verify --deep --strict "$BUNDLE" || fail "the bundle signature did not verify."
+
+dmg_name="$APP_NAME-$VERSION.dmg"
+out_bundle="$ROOT/.build/bundle/$dmg_name"
+out_place="$PLACE/$dmg_name"
+stage="$(mktemp -d)"
+trap 'rm -rf "$stage"' EXIT
+
+ditto "$BUNDLE" "$stage/$APP_NAME.app"
+ln -s /Applications "$stage/Applications"
+cat > "$stage/Read Me.txt" <<EOF
+$APP_NAME $VERSION for macOS
+
+Requirements
+- Mac with Apple silicon (arm64)
+- macOS 15.0 or later
+
+Install
+- Drag $APP_NAME.app into Applications.
+
+Languages
+- $APP_NAME uses the compilers and runtimes installed on your Mac (for example Python, Clang, Rust, Swift, Node, Go, Ruby, or Java). Open Languages inside the app to see what is installed.
+
+Signing note
+- This build is ad-hoc signed locally and is not notarized by Apple. For public distribution without Gatekeeper warnings, sign with a Developer ID Application certificate, notarize with notarytool, and staple the ticket to both the app and the .dmg.
+- On first open of an unnotarized copy on another Mac, macOS may ask you to allow it in System Settings > Privacy & Security.
+EOF
+
+rm -f "$out_bundle" "$out_place" "$out_place.sha256"
+hdiutil create -volname "$APP_NAME" -srcfolder "$stage" -ov -format UDZO -imagekey zlib-level=9 "$out_bundle"
+hdiutil verify "$out_bundle"
+cp "$out_bundle" "$out_place"
+(cd "$PLACE" && shasum -a 256 "$dmg_name" > "$dmg_name.sha256")
+say "Built $out_place  ($(du -sh "$out_place" | cut -f1 | tr -d ' '))"
+cat "$out_place.sha256"

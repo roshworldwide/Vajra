@@ -6,7 +6,7 @@ import SwiftUI
     @NSApplicationDelegateAdaptor(Delegate.self) private var delegate
     @State private var app = AppModel.shared
     var body: some Scene {
-        Window("Code Mastery", id: "main") { Shell().environment(app).frame(minWidth: 760, minHeight: 500).background(Ink.void).background(WindowStyle()).preferredColorScheme(app.settings.scheme) }
+        Window("Vajra", id: "main") { Shell().environment(app).frame(minWidth: 760, minHeight: 500).background(Ink.void).background(WindowStyle()).preferredColorScheme(app.settings.scheme) }
             .windowStyle(.hiddenTitleBar).defaultSize(width: 1360, height: 860)
             .commands { Menus(app: app) }
         SwiftUI.Settings { SettingsView().environment(app).frame(width: 760, height: 640).background(Ink.void).foregroundStyle(Ink.text).tint(Ink.ion).preferredColorScheme(app.settings.scheme) }

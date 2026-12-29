@@ -2,14 +2,15 @@
 
 Recorded on 29 December 2026 on a MacBook Air M3 (`Mac15,13`, 16 GiB RAM), macOS `27.3` (`26C62`), Apple Swift `6.4.4`. Stage Manager was active and Developer Mode was off.
 
-- **Current Mac result:** [Evidence/acceptance-4.txt](Evidence/acceptance-4.txt) — **1446 passed, 0 failed, 24 skipped** (exit `0`).
-- **Earlier Mac runs on this branch:** [Evidence/acceptance-2.txt](Evidence/acceptance-2.txt) (1427 passed, 0 failed, 19 skipped, before Phase 6) and [Evidence/acceptance-3.txt](Evidence/acceptance-3.txt) (1446 passed, 0 failed, 24 skipped, before the editor crash fix and speedups).
+- **Latest Mac result (Vajra 3.0.0):** [Evidence/acceptance-5.txt](Evidence/acceptance-5.txt) — **1446 passed, 0 failed, 24 skipped** (exit `0`).
+- **DMG packaging and mounted check:** [Evidence/dmg-1.txt](Evidence/dmg-1.txt) — `Vajra-3.0.0.dmg` (`7.5M`, SHA-256 `fc4823a856aee6dd5f3c4226749c5405198f9a466f06adf28672881eda3afd13`), `hdiutil verify` VALID, `Vajra` and `cmguard` both `arm64`, `codesign --verify --deep --strict` valid.
+- **Mounted DMG smoke test:** [Evidence/smoke-4.txt](Evidence/smoke-4.txt) — passed directly from mounted `Vajra.app` (`footprint=116.5MiB cpu=0.549s`).
+- **Window journeys (Vajra 3.0.0):** [Evidence/journeys-4.txt](Evidence/journeys-4.txt) — 7/8 passed in parallel; `A52-visualizer` flaked once under parallel load (`8 late, 8 stale`) and passed `16/0` standalone ([Evidence/journeys-4-a52.txt](Evidence/journeys-4-a52.txt)). Previous clean 8/8 run: [Evidence/journeys-3.txt](Evidence/journeys-3.txt).
+- **Earlier Mac runs on this branch:** [Evidence/acceptance-2.txt](Evidence/acceptance-2.txt) (1427/0/19), [Evidence/acceptance-3.txt](Evidence/acceptance-3.txt) (1446/0/24), [Evidence/acceptance-4.txt](Evidence/acceptance-4.txt) (1446/0/24, before Vajra rebrand).
 - **Pre-Thread Mac baseline:** [Evidence/acceptance-1.txt](Evidence/acceptance-1.txt) — 1326 passed, 4 failed, 17 skipped.
 - **PC reference (Windows 11, before Mac fixes):** [Evidence/acceptance-pc.txt](Evidence/acceptance-pc.txt) — 960 passed, 229 failed, 30 skipped.
 - **Content rebuild:** [Evidence/content-1.txt](Evidence/content-1.txt) — 582 items verified (`162` lessons, `338` exercises, `72` labs, `10` projects), `0` errors, `0` warnings; extras verified with `0` errors.
-- **Smoke test:** [Evidence/smoke-3.txt](Evidence/smoke-3.txt) — passed on `.build/bundle/Code Mastery.app` (`footprint=117.7MiB cpu=0.532s`).
-- **Window journeys:** [Evidence/journeys-3.txt](Evidence/journeys-3.txt) — all 8 passed (`78` checks ok, `0` failed). Earlier during Phase 4, `A52-visualizer` flaked once under 3-way parallel load (`8 late, 8 stale`), then passed standalone and in both `journeys-2.txt` and `journeys-3.txt`.
-- **Speed and memory:** [Evidence/perf-1.txt](Evidence/perf-1.txt) — 5 release runs, all exited `0`, no crashes.
+- **Speed and memory:** [Evidence/perf-1.txt](Evidence/perf-1.txt) — 5 release runs, all exited `0`, no crashes (run prior to Vajra display-string rebrand; identical runtime code paths).
 
 ## Automatic groups
 

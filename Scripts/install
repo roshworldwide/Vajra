@@ -5,9 +5,9 @@ source "$(dirname "$0")/common.sh"
 [ -d "$BUNDLE" ] || fail "nothing is built yet. Run Scripts/bundle."
 if [ -e "$APP" ]; then
   [ "$(bundle_id "$APP")" = "$ID" ] || fail "a different app is already at $APP. It was left alone."
-  if pgrep -f "$APP/Contents/MacOS/CodeMastery" >/dev/null; then fail "Code Mastery is open. Quit it (⌘Q), then run this again."; fi
+  if pgrep -f "$APP/Contents/MacOS/$EXEC_NAME" >/dev/null; then fail "$APP_NAME is open. Quit it (⌘Q), then run this again."; fi
   old="$PLACE/Previous Builds"; mkdir -p "$old"
-  mv "$APP" "$old/Code Mastery $(/usr/bin/defaults read "$APP/Contents/Info" CFBundleShortVersionString) $(date +%Y-%m-%d\ %H.%M.%S).app"
+  mv "$APP" "$old/$APP_NAME $(/usr/bin/defaults read "$APP/Contents/Info" CFBundleShortVersionString) $(date +%Y-%m-%d\ %H.%M.%S).app"
 fi
 ditto "$BUNDLE" "$APP"; codesign --verify --deep --strict "$APP" || fail "the installed copy did not verify."
 say "Installed $APP"

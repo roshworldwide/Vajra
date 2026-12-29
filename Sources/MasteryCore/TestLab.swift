@@ -131,7 +131,7 @@ public struct TestCaseIO {
         guard !data.isEmpty else { throw Failure("This file is empty. No test cases were changed.") }
         let file: File
         do { file = try JSONDecoder().decode(File.self, from: data) }
-        catch { throw Failure("This file is not a valid Code Mastery test file. No test cases were changed.") }
+        catch { throw Failure("This file is not a valid Vajra test file. No test cases were changed.") }
         guard file.version == 1 else { throw Failure("This test file uses version \(file.version), which this app cannot read. No test cases were changed.") }
         guard !file.cases.isEmpty else { throw Failure("This file has no test cases. Nothing was changed.") }
         var seen: Set<String> = []

@@ -186,7 +186,7 @@ struct ReviewPane: View {
         guard !fm.fileExists(atPath: d.path) else { app.toast = "A folder with that name is already there. Nothing was changed."; return }
         do { Paths.ensure(d); for f in b.files() { let t = d.appending(path: "work/\(f)"); Paths.ensure(t.deletingLastPathComponent()); try fm.copyItem(at: b.folder.appending(path: f), to: t) }
             let checks = m.pipeline.map { $0.stages.map { "- \($0.title): \($0.state.rawValue)\n" }.joined() } ?? "Not submitted in this session.\n"
-            try "# \(m.title)\n\nStarting files were supplied by Code Mastery. The changes in `changes.patch` are mine.\n\n## Hand-off\n\n\(m.st.handoff)\n\n## Checks\n\n\(checks)\n## My ratings\n\n\(m.st.ratings.sorted { $0.key < $1.key }.map { "- \($0.key): \($0.value) of 4\n" }.joined())".write(to: d.appending(path: "README.md"), atomically: true, encoding: .utf8)
+            try "# \(m.title)\n\nStarting files were supplied by Vajra. The changes in `changes.patch` are mine.\n\n## Hand-off\n\n\(m.st.handoff)\n\n## Checks\n\n\(checks)\n## My ratings\n\n\(m.st.ratings.sorted { $0.key < $1.key }.map { "- \($0.key): \($0.value) of 4\n" }.joined())".write(to: d.appending(path: "README.md"), atomically: true, encoding: .utf8)
             Task { let root = await b.git(["rev-list", "--max-parents=0", "HEAD"]).out.trimmingCharacters(in: .whitespacesAndNewlines); try? await b.git(["diff", "--no-color", root]).out.write(to: d.appending(path: "changes.patch"), atomically: true, encoding: .utf8); NSWorkspace.shared.activateFileViewerSelecting([d]) }
         } catch { app.toast = "Export stopped. \(error.localizedDescription)" }
     }

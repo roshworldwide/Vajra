@@ -81,11 +81,11 @@ public enum Planner {
         let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.timeZone = TimeZone(identifier: "UTC"); f.dateFormat = "yyyyMMdd'T'HHmmss'Z'"
         func esc(_ s: String) -> String { s.replacing("\\", with: "\\\\").replacing(";", with: "\\;").replacing(",", with: "\\,").replacing("\n", with: "\\n") }
         func fold(_ s: String) -> String { var out = "", n = 0; for ch in s { let b = String(ch).utf8.count; if n + b > 74 { out += "\r\n "; n = 1 }; out.append(ch); n += b }; return out }
-        var l = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Code Mastery//Weekly plan//EN", "CALSCALE:GREGORIAN"]
+        var l = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Vajra//Weekly plan//EN", "CALSCALE:GREGORIAN"]
         for d in p.days where d.minutes > 0 && !d.items.isEmpty {
             guard let day = date(d.date, zone: zone), let s = calendar(zone).date(bySettingHour: hour, minute: minute, second: 0, of: day) else { continue }
             let open = d.items.filter { $0.state == .open || $0.state == .done }
-            l += ["BEGIN:VEVENT", "UID:\(d.date)@codemastery.local", "DTSTAMP:\(f.string(from: now))", "DTSTART:\(f.string(from: s))", "DTEND:\(f.string(from: s.addingTimeInterval(Double(d.minutes) * 60)))", "SUMMARY:Code Mastery\\, \(d.minutes) min", "DESCRIPTION:" + esc(open.map { "\($0.kind): \($0.title) (\($0.minutes) min)" }.joined(separator: "\n")), "END:VEVENT"]
+            l += ["BEGIN:VEVENT", "UID:\(d.date)@codemastery.local", "DTSTAMP:\(f.string(from: now))", "DTSTART:\(f.string(from: s))", "DTEND:\(f.string(from: s.addingTimeInterval(Double(d.minutes) * 60)))", "SUMMARY:Vajra\\, \(d.minutes) min", "DESCRIPTION:" + esc(open.map { "\($0.kind): \($0.title) (\($0.minutes) min)" }.joined(separator: "\n")), "END:VEVENT"]
         }
         return (l + ["END:VCALENDAR"]).map(fold).joined(separator: "\r\n") + "\r\n"
     }

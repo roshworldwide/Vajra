@@ -1,10 +1,11 @@
 # Changes
 
-## 3.0.0, Thread interface — Mac verification and Phase 6/7 updates, 29 December 2026
+## 3.0.0, Vajra (Thread interface) — Mac verification, packaging, and Phase 6/7 updates, 29 December 2026
 
-Built, tested, pictured, and measured on a MacBook Air M3 (`Mac15,13`, 16 GiB RAM, macOS `27.3`, Swift `6.4.4`). `1446` passed, `0` failed, `24` skipped ([Docs/Evidence/acceptance-4.txt](Docs/Evidence/acceptance-4.txt)); all 8 window journeys and the smoke test passed. See [Docs/Status.md](Docs/Status.md) and [Docs/TestMatrix.md](Docs/TestMatrix.md).
+Named **Vajra**, built, tested, pictured, measured, and packaged as `Vajra-3.0.0.dmg` (`7.5M`, Apple Silicon `arm64`, ad-hoc signed) on a MacBook Air M3 (`Mac15,13`, 16 GiB RAM, macOS `27.3`, Swift `6.4.4`). `1446` passed, `0` failed, `24` skipped ([Docs/Evidence/acceptance-5.txt](Docs/Evidence/acceptance-5.txt)); smoke test passed directly from the mounted `.dmg` ([Docs/Evidence/smoke-4.txt](Docs/Evidence/smoke-4.txt)). See [Docs/Status.md](Docs/Status.md) and [Docs/TestMatrix.md](Docs/TestMatrix.md).
 
 ### New
+- **Vajra branding and `.dmg` packaging:** renamed the app bundle, executable, window title, notifications, calendar export, print sheet, backup volume, diagnostic report, and test-file error message to **Vajra**. Added `Scripts/dmg` to build and verify `Vajra-3.0.0.dmg` (with an `Applications` symlink, `Read Me.txt`, and SHA-256 file). Public Gatekeeper-free distribution still requires a Developer ID Application certificate, notarization, and a reverse-DNS bundle identifier.
 - **Threads.** After a run, each result sits beside the code, level with the line that made it and joined to it by a fine line. While you play a run back, the value that just changed is shown large, with one sentence about it. A mistake is tied to its line in the same way.
 - **Time strip.** The run is drawn as one amber line. Drag it, or use ⌥⌘← and ⌥⌘→, to go back and forward.
 - **Slim side panel.** It shows icons while you code, and names when the pointer is over it.

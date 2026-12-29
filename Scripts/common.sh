@@ -2,8 +2,10 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PLACE="$(dirname "$ROOT")"
-APP="$PLACE/Code Mastery.app"
-BUNDLE="$ROOT/.build/bundle/Code Mastery.app"
+APP_NAME="Vajra"
+EXEC_NAME="Vajra"
+APP="$PLACE/$APP_NAME.app"
+BUNDLE="$ROOT/.build/bundle/$APP_NAME.app"
 VERSION="$(cat "$ROOT/VERSION")"
 ID="local.codemastery.app"
 say()  { printf '%s\n' "$*"; }
