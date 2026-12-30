@@ -7,6 +7,8 @@ A native macOS app (SwiftUI, AppKit, Metal, SQLite). The specification is `CODE-
 This folder, `Shastra`, is the source folder on local branch `thread-mac`. `../LiveCompiler` is older work and is never changed (`Docs/Evidence/livecompiler-baseline.sha256`: 8/8 `OK`).
 
 ## Where it stopped
+The 45-second Vajra launch film and its 15-second cut are in the local `Vajra Launch Film` folder beside `Shastra`. Open `Vajra-hero-1080p.mp4` for playback. Both cuts also have a 4K Dolby Vision master, and the short cut has an HD ProRes TV copy. The [film checks](Evidence/launch-film-1.txt) identify the files by checksum.
+
 **Vajra** 3.0.0 is built, rebranded in user-facing UI/metadata, packaged as `../Vajra-3.0.0.dmg` (`7.5M`, SHA-256 `fc4823a856aee6dd5f3c4226749c5405198f9a466f06adf28672881eda3afd13`), and verified on this MacBook Air M3 (`Mac15,13`, 16 GiB RAM, macOS `27.3`, Swift `6.4.4`).
 - `Scripts/dmg`: built `Vajra.app` and `Vajra-3.0.0.dmg`, `hdiutil verify` VALID, `arm64`, `codesign --verify --deep --strict` valid ([Evidence/dmg-1.txt](Evidence/dmg-1.txt)).
 - `Scripts/smoke` from mounted `.dmg`: passed ([Evidence/smoke-4.txt](Evidence/smoke-4.txt), `116.5 MiB`, `0.549 s` CPU).

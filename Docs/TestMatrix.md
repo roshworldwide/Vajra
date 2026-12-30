@@ -1,5 +1,7 @@
 # Test results
 
+The [launch film checks](Evidence/launch-film-1.txt) cover the two 4K HDR masters, two HD streaming files, and HD ProRes bumper. Checks include complete decode, frame timing, stereo loudness, true peak, and reading the tagline and repository address from the exported picture.
+
 Recorded on 29 December 2026 on a MacBook Air M3 (`Mac15,13`, 16 GiB RAM), macOS `27.3` (`26C62`), Apple Swift `6.4.4`. Stage Manager was active and Developer Mode was off.
 
 - **Latest Mac result (Vajra 3.0.0):** [Evidence/acceptance-5.txt](Evidence/acceptance-5.txt) — **1446 passed, 0 failed, 24 skipped** (exit `0`).

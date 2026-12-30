@@ -1,0 +1,194 @@
+Vajra launch films | 30 December 2026
+Source: /Applications/Vajra.app, isolated --profile-root and the installed AppIcon.icns.
+Capture script actions: run the loop, change the limit, open the Python explanation, step through a recorded sort.
+ok   output is 15
+shot captures/loop5.png 1876x2146
+ok   output is 55
+shot captures/loop10.png 1876x2146
+ok   verdict is runtimeError
+shot captures/error.png 1876x2146
+tapped Why this happens
+shot captures/explain.png 1876x2146
+viz python Sort a list: step 1 of 29, Observed in your run. `numbers` starts as [5, 2, 4, 1].
+viz python Sort a list: step 1 of 29, Observed in your run. `numbers` starts as [5, 2, 4, 1].
+viz python Sort a list: step 2 of 29, Observed in your run. `i` starts as 0.
+shot captures/sort1.png 1876x2146
+viz python Sort a list: step 5 of 29, Observed in your run. `numbers` swaps places 0 and 1: 5 and 2 trade.
+shot captures/sort4.png 1876x2146
+viz python Sort a list: step 8 of 29, Observed in your run. `numbers` swaps places 1 and 2: 5 and 4 trade.
+shot captures/sort7.png 1876x2146
+viz python Sort a list: step 11 of 29, Observed in your run. `numbers` swaps places 2 and 3: 5 and 1 trade.
+shot captures/sort10.png 1876x2146
+viz python Sort a list: step 14 of 29, Observed in your run. Before this step, `j` was 2. Take away 2, and it becomes 0.
+shot captures/sort13.png 1876x2146
+viz python Sort a list: step 17 of 29, Observed in your run. The test says yes. Next is line 6.
+shot captures/sort16.png 1876x2146
+viz python Sort a list: step 21 of 29, Observed in your run. Before this step, `j` was 1. Take away 1, and it becomes 0.
+shot captures/sort20.png 1876x2146
+viz python Sort a list: step 25 of 29, Observed in your run. Before this step, `i` was 2. Add 1, and it becomes 3.
+shot captures/sort24.png 1876x2146
+viz python Sort a list: step 29 of 29, Observed in your run. The program ends.
+shot captures/sort28.png 1876x2146
+ok   expect Printed so far: [1, 2, 4, 5]
+
+Copy sources: README at 36034fa (Every line. Illuminated.) and Docs/Evidence/content-1.txt (338 exercises).
+SF Pro Display and SF Pro Text rendered through Core Text. Picture rendered directly at delivery size in Metal.
+Mastering: HEVC Main 10, Rec. 2020 HLG with Dolby Vision 8.4 metadata, 48 kHz stereo PCM. The web prints have a separate Rec. 709 grade and streaming mix.
+QC tools: ffprobe stream metadata, every display timestamp, complete ffmpeg video/audio decode, EBU R128 integrated loudness and true peak, reveal black and silence, text recognition on the decoded reveal and end card, and SHA-256.
+Scope: file-level QC and decoded frame inspection on this Mac. Calibrated theatrical/broadcast review and station acceptance are separate.
+Final hold: 300 frames; maximum average luma difference from first hold frame 0.0002/255, worst pixel 2/255 (320×180 check).
+
+Vajra-hero-4K120-Dolby-Vision.mov
+{"codec_name":"hevc","profile":"Main 10","width":3840,"height":2160,"pix_fmt":"yuv420p10le","r_frame_rate":"120/1","nb_frames":"5400","duration":"45.000000","color_space":"bt2020nc","color_transfer":"arib-std-b67","color_primaries":"bt2020","side_data_list":[{"side_data_type":"DOVI configuration record","dv_version_major":1,"dv_version_minor":0,"dv_profile":8,"dv_level":10,"rpu_present_flag":1,"el_present_flag":0,"bl_present_flag":1,"dv_bl_signal_compatibility_id":4,"dv_md_compression":"none"}]}
+{"codec_name":"pcm_s24le","r_frame_rate":"0/0","nb_frames":"2160000","duration":"45.000000","sample_rate":"48000","channels":2,"bits_per_raw_sample":"24"}
+5400 display timestamps; 0 off cadence
+Full video and audio decode passed.
+EBU R128 summary
+
+  Integrated loudness:
+    I:         -24.0 LUFS
+    Threshold: -34.9 LUFS
+
+  Loudness range:
+    LRA:        22.2 LU
+    Threshold: -45.3 LUFS
+    LRA low:   -41.4 LUFS
+    LRA high:  -19.2 LUFS
+
+  True peak:
+    Peak:       -2.3 dBFS
+side_data_type=Dolby Vision RPU Data
+Verified 33,600 stereo samples of digital silence at the reveal.
+84 vacuum frames; highest 10-bit luma 64
+-m 4
+
+Vajra.
+
+Available now.
+
+GitHub.com/roshworldwide/vajra
+e10413560e779b674437d606f328454b8b46991f5e2e1c33f206b03db7389176  Vajra-hero-4K120-Dolby-Vision.mov
+Loudness and true peak passed.
+Every line. Illuminated.
+
+Vajra-bumper-4K120-Dolby-Vision.mov
+{"codec_name":"hevc","profile":"Main 10","width":3840,"height":2160,"pix_fmt":"yuv420p10le","r_frame_rate":"120/1","nb_frames":"1800","duration":"15.000000","color_space":"bt2020nc","color_transfer":"arib-std-b67","color_primaries":"bt2020","side_data_list":[{"side_data_type":"DOVI configuration record","dv_version_major":1,"dv_version_minor":0,"dv_profile":8,"dv_level":10,"rpu_present_flag":1,"el_present_flag":0,"bl_present_flag":1,"dv_bl_signal_compatibility_id":4,"dv_md_compression":"none"}]}
+{"codec_name":"pcm_s24le","r_frame_rate":"0/0","nb_frames":"720000","duration":"15.000000","sample_rate":"48000","channels":2,"bits_per_raw_sample":"24"}
+1800 display timestamps; 0 off cadence
+Full video and audio decode passed.
+EBU R128 summary
+
+  Integrated loudness:
+    I:         -23.9 LUFS
+    Threshold: -35.0 LUFS
+
+  Loudness range:
+    LRA:         6.4 LU
+    Threshold: -46.4 LUFS
+    LRA low:   -29.5 LUFS
+    LRA high:  -23.1 LUFS
+
+  True peak:
+    Peak:       -3.9 dBFS
+side_data_type=Dolby Vision RPU Data
+Verified 33,600 stereo samples of digital silence at the reveal.
+84 vacuum frames; highest 10-bit luma 64
+-m 4
+
+Vajra.
+
+Available now.
+
+GitHub.com/roshworldwide/vajra
+e3bb373b0e5e6a7427dcdeb3a77a69c067b9e213d65ca983348f9fed09f78694  Vajra-bumper-4K120-Dolby-Vision.mov
+Loudness and true peak passed.
+Every line. Illuminated.
+
+Vajra-hero-1080p.mp4
+{"codec_name":"h264","profile":"High","width":1920,"height":1080,"pix_fmt":"yuv420p","r_frame_rate":"60/1","nb_frames":"2700","duration":"45.000000","color_space":"bt709","color_transfer":"bt709","color_primaries":"bt709","bits_per_raw_sample":"8"}
+{"codec_name":"aac","profile":"LC","r_frame_rate":"0/0","nb_frames":"2111","duration":"45.000000","sample_rate":"48000","channels":2}
+2700 display timestamps; 0 off cadence
+Full video and audio decode passed.
+EBU R128 summary
+
+  Integrated loudness:
+    I:         -14.1 LUFS
+    Threshold: -25.1 LUFS
+
+  Loudness range:
+    LRA:        18.7 LU
+    Threshold: -35.4 LUFS
+    LRA low:   -30.3 LUFS
+    LRA high:  -11.6 LUFS
+
+  True peak:
+    Peak:       -1.1 dBFS
+-_ 4
+
+Vajra.
+
+Available now.
+
+GitHub.com/roshworldwide/vajra
+608480e708ac920a08d3eb80ec47e7777c54a916b45697e08e93f864d7b52e9c  Vajra-hero-1080p.mp4
+Loudness and true peak passed.
+Every line. Illuminated.
+
+Vajra-bumper-1080p.mp4
+{"codec_name":"h264","profile":"High","width":1920,"height":1080,"pix_fmt":"yuv420p","r_frame_rate":"30/1","nb_frames":"450","duration":"15.000000","color_space":"bt709","color_transfer":"bt709","color_primaries":"bt709","bits_per_raw_sample":"8"}
+{"codec_name":"aac","profile":"LC","r_frame_rate":"0/0","nb_frames":"705","duration":"15.000000","sample_rate":"48000","channels":2}
+450 display timestamps; 0 off cadence
+Full video and audio decode passed.
+EBU R128 summary
+
+  Integrated loudness:
+    I:         -14.0 LUFS
+    Threshold: -24.9 LUFS
+
+  Loudness range:
+    LRA:         2.9 LU
+    Threshold: -35.1 LUFS
+    LRA low:   -16.5 LUFS
+    LRA high:  -13.6 LUFS
+
+  True peak:
+    Peak:       -0.7 dBFS
+-_ 4
+
+Vajra.
+
+Available now.
+
+GitHub.com/roshworldwide/vajra
+189fa95cc3cab5b875ccda96bf6b0bbdd4a15a3d249b4cd56c102447ba7c7070  Vajra-bumper-1080p.mp4
+Loudness and true peak passed.
+Every line. Illuminated.
+
+Vajra-bumper-TV-ProRes.mov
+{"codec_name":"prores","profile":"HQ","width":1920,"height":1080,"pix_fmt":"yuv422p10le","r_frame_rate":"30/1","nb_frames":"450","duration":"15.000000","color_space":"bt709","color_transfer":"bt709","color_primaries":"bt709","bits_per_raw_sample":"10"}
+{"codec_name":"pcm_s24le","r_frame_rate":"0/0","nb_frames":"720000","duration":"15.000000","sample_rate":"48000","channels":2,"bits_per_raw_sample":"24"}
+450 display timestamps; 0 off cadence
+Full video and audio decode passed.
+EBU R128 summary
+
+  Integrated loudness:
+    I:         -23.9 LUFS
+    Threshold: -35.0 LUFS
+
+  Loudness range:
+    LRA:         6.4 LU
+    Threshold: -46.4 LUFS
+    LRA low:   -29.5 LUFS
+    LRA high:  -23.1 LUFS
+
+  True peak:
+    Peak:       -3.9 dBFS
+
+Vajra.
+
+Available now.
+
+GitHub.com/roshworldwide/vajra
+51f13ba615fb7d966fab45021a17db48fc41c0519f0cb34598169d9156ddb358  Vajra-bumper-TV-ProRes.mov
+Loudness and true peak passed.
+Every line. Illuminated.

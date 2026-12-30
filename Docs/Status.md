@@ -8,6 +8,8 @@ Status labels used here: **tested on this Mac**, **built but not tested**, **a t
 
 ## What is true today
 
+On 30 December, the installed Vajra 3.0.0 app supplied the editor, explanation, sort recording, and icon for the 45-second launch film and 15-second bumper. Both films close with the GitHub address. The local exports are in `Vajra Launch Film` beside the source folder. See the [film checks](Evidence/launch-film-1.txt).
+
 | Question | Answer |
 |---|---|
 | Is `Vajra.app` packaged as a `.dmg`? | **Yes** — `../Vajra-3.0.0.dmg` (`7.5M`, SHA-256 `fc4823a856aee6dd5f3c4226749c5405198f9a466f06adf28672881eda3afd13`, [Evidence/dmg-1.txt](Evidence/dmg-1.txt)) |
