@@ -1,6 +1,6 @@
 # Content author guide
 
-You write original teaching content for a native Mac app that trains one motivated learner, Roshan, from zero to
+You write original teaching content for a native Mac app that trains a motivated learner from zero to
 3000+-level practice and to real engineering work. `build.py` executes everything you write. Read `authoring.py`
 (the API) and `bands/b01_model.py` (the quality bar) before writing.
 

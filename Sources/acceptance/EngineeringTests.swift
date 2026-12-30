@@ -4,7 +4,7 @@ import MasteryCore
 /// A prepared history with one bad revision, a regression test, a minimal fix and a conflict, all in a disposable folder.
 @Sendable func a38() async {
     let g = Group(id: "A38"), fm = FileManager.default
-    let real = Paths.ensure(disposable.appending(path: "Roshan’s real $repo \"01\"")); let marker = real.appending(path: "work.py"); try? "keep = True\n".write(to: marker, atomically: true, encoding: .utf8)
+    let real = Paths.ensure(disposable.appending(path: "Learner’s real $repo \"01\"")); let marker = real.appending(path: "work.py"); try? "keep = True\n".write(to: marker, atomically: true, encoding: .utf8)
     let good = "def total(xs):\n    t = 0\n    for x in xs:\n        t += x\n    return t\n", bad = "def total(xs):\n    t = 0\n    for x in xs[1:]:\n        t += x\n    return t\n"
     let h = (1...6).map { i in Lab.Commit(message: "r\(i)", files: ["sum.py": i < 4 ? good : bad, "log.txt": "r\(i)\n"]) }
     guard let b = try? await LabBench(id: "A38", files: ["sum.py": bad, "log.txt": "r6\n"], history: h, root: disposable.appending(path: "labs")) else { await g.check("a disposable working copy is created", false); return }

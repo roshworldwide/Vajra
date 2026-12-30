@@ -21,4 +21,4 @@ The author rules in [Content/AUTHORING.md](Content/AUTHORING.md) allow original 
 
 ## This project
 
-No licence has been chosen for this source code yet. Until its owner adds one, people can read it where it is public, and they have no permission to reuse it. That choice belongs to the owner.
+This source code and its original teaching content are released under the **MIT License**. See [LICENSE](LICENSE) for the full text. You are free to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of Vajra, provided the copyright and permission notice stay included.

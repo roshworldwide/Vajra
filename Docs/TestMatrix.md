@@ -2,12 +2,12 @@
 
 The [launch film checks](Evidence/launch-film-1.txt) cover the two 4K HDR masters, two HD streaming files, and HD ProRes bumper. Checks include complete decode, frame timing, stereo loudness, true peak, and reading the tagline and repository address from the exported picture.
 
-Recorded on 29 December 2026 on a MacBook Air M3 (`Mac15,13`, 16 GiB RAM), macOS `27.3` (`26C62`), Apple Swift `6.4.4`. Stage Manager was active and Developer Mode was off.
+Recorded on 30 December 2026 on a MacBook Air M3 (`Mac15,13`, 16 GiB RAM), macOS `27.3` (`26C62`), Apple Swift `6.4.4`. Stage Manager was active and Developer Mode was off.
 
-- **Latest Mac result (Vajra 3.0.0):** [Evidence/acceptance-5.txt](Evidence/acceptance-5.txt) — **1446 passed, 0 failed, 24 skipped** (exit `0`).
-- **DMG packaging and mounted check:** [Evidence/dmg-1.txt](Evidence/dmg-1.txt) — `Vajra-3.0.0.dmg` (`7.5M`, SHA-256 `fc4823a856aee6dd5f3c4226749c5405198f9a466f06adf28672881eda3afd13`), `hdiutil verify` VALID, `Vajra` and `cmguard` both `arm64`, `codesign --verify --deep --strict` valid.
-- **Mounted DMG smoke test:** [Evidence/smoke-4.txt](Evidence/smoke-4.txt) — passed directly from mounted `Vajra.app` (`footprint=116.5MiB cpu=0.549s`).
-- **Window journeys (Vajra 3.0.0):** [Evidence/journeys-4.txt](Evidence/journeys-4.txt) — 7/8 passed in parallel; `A52-visualizer` flaked once under parallel load (`8 late, 8 stale`) and passed `16/0` standalone ([Evidence/journeys-4-a52.txt](Evidence/journeys-4-a52.txt)). Previous clean 8/8 run: [Evidence/journeys-3.txt](Evidence/journeys-3.txt).
+- **Latest Mac result (Vajra 3.0.0 launch build):** [Evidence/acceptance-6.txt](Evidence/acceptance-6.txt) — **1446 passed, 0 failed, 24 skipped** (exit `0`).
+- **DMG packaging and mounted check:** [Evidence/dmg-3.txt](Evidence/dmg-3.txt) — `Vajra-3.0.0.dmg` (`7.5M`, SHA-256 `ce75b514b3d48f8f3cc0afae3d1d9d72c3076724def1ad6fc591bdfb6ca31791`), `hdiutil verify` VALID, `Vajra` and `cmguard` both `arm64`, `codesign --verify --deep --strict` valid.
+- **Mounted DMG smoke test:** [Evidence/smoke-6.txt](Evidence/smoke-6.txt) — `Vajra-3.0.0.dmg: OK`, passed directly from mounted `Vajra.app` (`footprint=117.1MiB cpu=0.562s`).
+- **Window journeys (Vajra 3.0.0 launch build):** [Evidence/journeys-6.txt](Evidence/journeys-6.txt) — **9/9 passed in parallel** (`0` failures), including `A54-walkthrough` (`ok 9 fail 0`). Previous runs: [Evidence/journeys-5.txt](Evidence/journeys-5.txt) (`9/9`), [Evidence/journeys-4.txt](Evidence/journeys-4.txt), [Evidence/journeys-3.txt](Evidence/journeys-3.txt).
 - **Earlier Mac runs on this branch:** [Evidence/acceptance-2.txt](Evidence/acceptance-2.txt) (1427/0/19), [Evidence/acceptance-3.txt](Evidence/acceptance-3.txt) (1446/0/24), [Evidence/acceptance-4.txt](Evidence/acceptance-4.txt) (1446/0/24, before Vajra rebrand).
 - **Pre-Thread Mac baseline:** [Evidence/acceptance-1.txt](Evidence/acceptance-1.txt) — 1326 passed, 4 failed, 17 skipped.
 - **PC reference (Windows 11, before Mac fixes):** [Evidence/acceptance-pc.txt](Evidence/acceptance-pc.txt) — 960 passed, 229 failed, 30 skipped.
@@ -97,7 +97,8 @@ Additional manual/scripted checks:
 - Increase Contrast palette WCAG ratios: checked programmatically across 13 colors, `0` failures (normal ≥ 4.5:1; high contrast ≥ 8.43:1 light and ≥ 9.54:1 dark).
 - Stray `clangd`, `sourcekit-lsp`, `lldb-dap` or `rust-analyzer` processes after tests: `none`.
 - `LiveCompiler` baseline checksums: all 8 files `OK`.
-- README and `Docs/Assets/*.svg` (30 Dec 2026): all 45 local links, anchors, and image paths verified existing; all 8 SVGs passed XML parsing and visual Quick Look thumbnail inspection.
+- README and `Docs/Assets/*.svg` (30 Dec 2026): all local links, anchors, and image paths verified existing; all 8 SVGs passed XML parsing and visual Quick Look thumbnail inspection.
+- Launch polish (30 Dec 2026): `ZERO_ROSH_HITS` across `Sources`, `Resources`, `Content`, `Scripts`, `Tools`, `Tests`, `LICENSE`, `LICENSES.md`; `0` source compiler warnings (`AVSpeechSynthesizer` migration + `SystemTests.swift:99`); `A54-walkthrough` passed `ok 9 fail 0` and visual screenshots confirmed opaque cards with clear Time Strip and Today list clearance.
 
 ## Speed and memory ([Evidence/perf-1.txt](Evidence/perf-1.txt))
 

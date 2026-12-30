@@ -1,0 +1,9 @@
+A10-exam                     ok  4  fail 0
+A15-find-your-way            ok  9  fail 0
+A16-first-launch             ok 10  fail 0
+A33-advanced-workflow        ok  9  fail 0
+A35-solve-and-build          ok  7  fail 0
+A48-team-rehearsal           ok  6  fail 0
+A52-visualizer               ok 16  fail 0
+A53-thread                   ok 17  fail 0
+A54-walkthrough              ok  9  fail 0

@@ -1,0 +1,26 @@
+# First-time walkthrough guides a new user through Threads, Visualizer, Today, and Languages, then closes cleanly.
+size 1280x800
+expect Change a number. Watch what happens.
+tap Take the tour
+expect Follow the amber thread
+until
+tap Next
+wait 800
+expect Watch memory move
+tap Next
+wait 500
+expect One calm next step, every day
+tap Next
+wait 500
+expect Your tools. Your Mac. Your pace.
+tap Back
+wait 400
+expect One calm next step, every day
+tap Next
+wait 400
+expect Your tools. Your Mac. Your pace.
+tap Start coding
+wait 400
+refuse Your tools. Your Mac. Your pace.
+expect Run
+quit

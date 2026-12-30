@@ -8,8 +8,25 @@
 
 <br />
 
-**[Live Threads](#threads)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Visualizer](#visualizer)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Mastery Engine](#mastery)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Apple Silicon](#apple-silicon)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Get Started](#get-started)**
+**[Install](#install)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Live Threads](#threads)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Visualizer](#visualizer)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Mastery Engine](#mastery)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Apple Silicon](#apple-silicon)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Docs](#docs)**
 
+</div>
+
+<br />
+
+<a id="install"></a>
+<div align="center">
+
+### One line. Ready in seconds.
+
+</div>
+
+```bash
+(t=$(mktemp -d); trap 'hdiutil detach "$t/m" -quiet 2>/dev/null; rm -rf "$t"' EXIT; curl -fSL "https://github.com/roshworldwide/Vajra/releases/download/v3.0.0/Vajra-3.0.0.dmg" -o "$t/Vajra.dmg" && echo "ce75b514b3d48f8f3cc0afae3d1d9d72c3076724def1ad6fc591bdfb6ca31791  $t/Vajra.dmg" | shasum -a 256 -c - && hdiutil attach "$t/Vajra.dmg" -readonly -nobrowse -mountpoint "$t/m" -quiet && ditto "$t/m/Vajra.app" /Applications/Vajra.app && open /Applications/Vajra.app)
+```
+
+<div align="center">
+  <sub>Downloads <code>Vajra-3.0.0.dmg</code> (<code>7.5 MB</code>), verifies its SHA-256 checksum, installs to <code>/Applications</code>, cleans up, and launches.<br />Requires Apple silicon (<code>arm64</code>) &amp; macOS <code>15.0+</code>. Free &amp; open source under the <a href="LICENSE">MIT License</a>.<br /><i>Unnotarized ad-hoc build:</i> on first open, allow Vajra once in <b>System Settings → Privacy &amp; Security</b> (or <a href="#get-started">build locally</a> with zero Gatekeeper prompt).</sub>
 </div>
 
 <br />
@@ -43,7 +60,7 @@
 
 <img src="Docs/Assets/bento-specs.svg" alt="Vajra 3.0 verified metrics: 0.366 s cold launch, 37.05 ms p95 typing on 2,000 lines, 0.04% settled idle CPU, 1,446 automated checks passed, 582 verified learning items, 0 third-party packages" width="100%" />
 
-<sub>Measured on Apple M3 (<code>Mac15,13</code>, 16 GiB RAM, macOS 27.3, Swift 6.4.4). See <a href="Docs/Evidence/perf-1.txt">perf-1.txt</a>, <a href="Docs/Evidence/acceptance-5.txt">acceptance-5.txt</a>, <a href="Docs/Evidence/content-1.txt">content-1.txt</a>, and <a href="Docs/Evidence/dmg-1.txt">dmg-1.txt</a>.<br />Cold launch range: <code>0.346–0.956 s</code> (runs 2–5: <code>0.346–0.474 s</code>). Run 1 idle CPU was <code>1.82%</code> before settling; runs 2–5: <code>0.04%–0.15%</code>. Settled memory: <code>110.0–117.8 MiB</code> (run 1: <code>182.2 MiB</code>).</sub>
+<sub>Measured on Apple M3 (<code>Mac15,13</code>, 16 GiB RAM, macOS 27.3, Swift 6.4.4). See <a href="Docs/Evidence/perf-1.txt">perf-1.txt</a>, <a href="Docs/Evidence/acceptance-6.txt">acceptance-6.txt</a>, <a href="Docs/Evidence/content-1.txt">content-1.txt</a>, and <a href="Docs/Evidence/dmg-3.txt">dmg-3.txt</a>.<br />Cold launch range: <code>0.346–0.956 s</code> (runs 2–5: <code>0.346–0.474 s</code>). Run 1 idle CPU was <code>1.82%</code> before settling; runs 2–5: <code>0.04%–0.15%</code>. Settled memory: <code>110.0–117.8 MiB</code> (run 1: <code>182.2 MiB</code>).</sub>
 
 </div>
 
@@ -250,22 +267,36 @@ Full matrix: [Docs/LanguageSupport.md](Docs/LanguageSupport.md).
 <a id="get-started"></a>
 ## Get Started
 
-**Requirements:** Mac with Apple silicon (`arm64`) · **macOS 15.0+** · Xcode Command Line Tools (`xcode-select --install`).
+**Requirements:** Mac with Apple silicon (`arm64`) · **macOS 15.0+**.
 
-### Build & package from source
+### Guided first-time walkthrough
+Open Vajra on a fresh profile and a calm **5-step interactive tour** guides you live through **Playground**, **Live Threads & Time Strip**, **Visualizer**, **Today & 14 Bands**, and **Languages & Shortcuts**. Replay it anytime from **Help → First-Time Walkthrough…**, `⇧⌘P` → *Take the walkthrough*, or **Settings → Look → Replay walkthrough**.
+
+<div align="center">
+  <img src="Docs/Pictures/walkthrough-dark.png" alt="Vajra interactive 5-step walkthrough highlighting live amber threads and the time strip" width="100%" />
+</div>
+
+<br />
+
+### Download manually
+Grab **`Vajra-3.0.0.dmg`** (`7.5 MB`) and `Vajra-3.0.0.dmg.sha256` from the [v3.0.0 Release](https://github.com/roshworldwide/Vajra/releases/tag/v3.0.0), drag **Vajra.app** to **Applications**, and allow it once in **System Settings → Privacy & Security** on first open.
+
+### Or build from source (no Gatekeeper prompt)
+
+Requires Xcode Command Line Tools (`xcode-select --install`). All 57 verified content files are already included in the repo:
+
+```bash
+(t=$(mktemp -d) && git clone --depth 1 https://github.com/roshworldwide/Vajra.git "$t/Vajra" && "$t/Vajra/Scripts/bundle" && ditto "$t/Vajra/.build/bundle/Vajra.app" /Applications/Vajra.app && rm -rf "$t" && open /Applications/Vajra.app)
+```
+
+Or clone permanently to run tests or build a `.dmg`:
 
 ```bash
 git clone https://github.com/roshworldwide/Vajra.git
 cd Vajra
-Scripts/content   # build & verify the 582-item content pack
-Scripts/bundle    # build release .build/bundle/Vajra.app (ad-hoc signed)
-Scripts/dmg       # optional: package Vajra-3.0.0.dmg + SHA-256
-```
-
-### Run the checks or try safely
-
-```bash
-Scripts/test      # run the automated acceptance suite (1,446 passed, 0 failed)
+Scripts/bundle                          # build release .build/bundle/Vajra.app (ad-hoc signed)
+Scripts/dmg                             # optional: package Vajra-3.0.0.dmg + SHA-256
+Scripts/test                            # run the automated acceptance suite (1,446 passed, 0 failed)
 Scripts/smoke .build/bundle/Vajra.app   # smoke-test the built app with a disposable profile
 
 # Always pass --profile-root when testing so you keep your real learning record untouched:
@@ -292,10 +323,11 @@ Great engineering names its boundaries clearly:
 - **Platform:** Apple silicon (`arm64`) only, macOS `15.0+`.
 - **Optional checks:** C++ LLDB debugging (`SERV`) requires Developer Mode (`DevToolsSecurity -enable`). Seventeen additional languages and `cmake` / `dotnet` / `pyright-langserver` / `rust-analyzer` stay cleanly skipped until installed.
 - **Notebook math:** Notes support templates, tags, backlinks, attachments, runnable blocks, revisions, and exports — LaTeX rendering is not yet supported.
-- **License:** No open-source license has been selected yet; see [LICENSES.md](LICENSES.md).
+- **License:** Free and open source under the **MIT License** — see [LICENSE](LICENSE) and [LICENSES.md](LICENSES.md).
 
 <br />
 
+<a id="docs"></a>
 ## Explore the documentation
 
 | | |
@@ -311,7 +343,7 @@ Great engineering names its boundaries clearly:
 | [Docs/Guides/Adding%20a%20language.md](Docs/Guides/Adding%20a%20language.md) | Add another compiler or runtime |
 | [Docs/Guides/Troubleshooting.md](Docs/Guides/Troubleshooting.md) | Fixes when something goes wrong |
 | [CHANGELOG.md](CHANGELOG.md) | What shipped in 3.0.0 |
-| [LICENSES.md](LICENSES.md) | Dependencies (none), system frameworks & license status |
+| [LICENSES.md](LICENSES.md) | MIT License, dependencies (none) & system frameworks |
 
 <br />
 

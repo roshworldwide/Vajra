@@ -1,8 +1,8 @@
 # Status
 
-29 December 2026, **Vajra** 3.0.0 with the Thread interface (`thread-mac` branch).
+30 December 2026, **Vajra** 3.0.0 with the Thread interface (`thread-mac` branch).
 
-**In one sentence:** **Vajra.app** and **Vajra-3.0.0.dmg** (`7.5M`, Apple Silicon `arm64`, ad-hoc signed) are built, verified, tested (`1446` passed, `0` failed, `24` skipped), and smoke-tested directly from the mounted `.dmg`; public release without Gatekeeper warnings still needs a **Developer ID Application** certificate, notarization, a reverse-DNS bundle ID, and a license choice.
+**In one sentence:** **Vajra.app** and **Vajra-3.0.0.dmg** (`7.5M`, Apple Silicon `arm64`, ad-hoc signed, MIT-licensed) are launch-ready with zero compiler warnings, a 5-step interactive first-time walkthrough, `1446/0/24` passing tests, `9/9` passing window journeys, and a smoke-tested `.dmg` queued for the `v3.0.0` GitHub Release; Gatekeeper-free first launch on other Macs still needs a **Developer ID Application** certificate and Apple notarization.
 
 Status labels used here: **tested on this Mac**, **built but not tested**, **a tool is missing**, **not supported**, **not finished**.
 
@@ -12,16 +12,16 @@ On 30 December, the installed Vajra 3.0.0 app supplied the editor, explanation, 
 
 | Question | Answer |
 |---|---|
-| Is `Vajra.app` packaged as a `.dmg`? | **Yes** — `../Vajra-3.0.0.dmg` (`7.5M`, SHA-256 `fc4823a856aee6dd5f3c4226749c5405198f9a466f06adf28672881eda3afd13`, [Evidence/dmg-1.txt](Evidence/dmg-1.txt)) |
-| Has the Thread interface been built and seen running on this Mac? | **Yes** — 13 real sample-data pictures saved in [Pictures/](Pictures/) |
-| Did all automatic checks pass on this Mac? | **Yes** — `1446` passed, `0` failed, `24` skipped ([Evidence/acceptance-5.txt](Evidence/acceptance-5.txt)) |
-| Did the smoke test pass from the mounted `.dmg`? | **Yes** — `116.5 MiB`, `0.549 s` CPU ([Evidence/smoke-4.txt](Evidence/smoke-4.txt)) |
-| Did all window journeys pass? | **Yes** — 7/8 in parallel run ([Evidence/journeys-4.txt](Evidence/journeys-4.txt)); `A52-visualizer` flaked once under parallel load and passed `16/0` standalone ([Evidence/journeys-4-a52.txt](Evidence/journeys-4-a52.txt)) |
+| Is `Vajra.app` packaged as a `.dmg`? | **Yes** — `../Vajra-3.0.0.dmg` (`7.5M`, SHA-256 `ce75b514b3d48f8f3cc0afae3d1d9d72c3076724def1ad6fc591bdfb6ca31791`, [Evidence/dmg-3.txt](Evidence/dmg-3.txt)) |
+| Has the Thread interface been built and seen running on this Mac? | **Yes** — 14 real sample-data pictures saved in [Pictures/](Pictures/) (including `walkthrough-dark.png`) |
+| Did all automatic checks pass on this Mac? | **Yes** — `1446` passed, `0` failed, `24` skipped ([Evidence/acceptance-6.txt](Evidence/acceptance-6.txt)) |
+| Did the smoke test pass from the mounted `.dmg`? | **Yes** — `117.1 MiB`, `0.562 s` CPU, SHA-256 OK ([Evidence/smoke-6.txt](Evidence/smoke-6.txt)) |
+| Did all window journeys pass? | **Yes** — `9/9` passed in parallel including `A54-walkthrough` ([Evidence/journeys-6.txt](Evidence/journeys-6.txt)) |
 | Did the speed and memory targets pass? | **Yes** — 5/5 release runs exited `0`, no crashes ([Evidence/perf-1.txt](Evidence/perf-1.txt)); run 1 idle was `1.82%` before settling, runs 2–5 were `0.04%–0.15%` |
 | Is the `.dmg` notarized for public Gatekeeper-free download? | **No** — no `Developer ID Application` certificate is installed on this Mac (only `Apple Development` certs and an App Store `Apple Distribution` cert) |
 | Is `Vajra.app` installed beside `Shastra` yet? | **Not yet** — waiting for the owner's yes before running `Scripts/rebuild-and-open` |
 | Was `LiveCompiler` touched? | **No** — all 8 checksums match `Docs/Evidence/livecompiler-baseline.sha256` |
-| Is anything pushed, published, or signed with a paid identity? | **Pushed to `roshworldwide/Vajra` (public) on 30 Dec 2026**; not signed with a paid identity |
+| Is anything pushed, published, or signed with a paid identity? | **Pushed to `roshworldwide/Vajra` (public) + `v3.0.0` release on 30 Dec 2026**; MIT-licensed; not signed with a paid identity |
 
 ## Milestones
 
@@ -43,7 +43,7 @@ On 30 December, the installed Vajra 3.0.0 app supplied the editor, explanation, 
 - **Rendered math in Notebook:** **not supported** — Notebook stores notes, templates, tags, backlinks, attachments, runnable blocks, revisions, and exports, but does not render LaTeX/math equations.
 - **Human checks remaining:** **not finished** — 10-minute manual VoiceOver walkthrough, 5-minute real beginner tryout, and network-off launch test (Wi-Fi off) need the owner.
 - **Offscreen `Today` capture:** SwiftUI's `.mask(...)` on the Metal star map is bypassed by offscreen `cacheDisplay` when Stage Manager shrinks the window-server capture; a real window thumbnail confirmed the mask hides stars behind text on screen.
-- **Pre-existing compiler warnings:** `LessonView.swift` uses deprecated `NSSpeechSynthesizer`, and `SystemTests.swift:99` has an unused `try?` warning. Zero warnings remain in newly changed Thread/Phase 6 files.
+- **Source compiler warnings:** None in `CodeMastery`, `cmguard`, or `acceptance` (migrated `LessonView.swift` from `NSSpeechSynthesizer` to `AVSpeechSynthesizer`, cleared unused `try?` in `SystemTests.swift:99`).
 - **Earlier parallel flake:** `A52-visualizer` flaked once under 3-way parallel load during Phase 4, then passed standalone and in `journeys-2.txt` and `journeys-3.txt`.
 
 Details are in [Requirements.md](Requirements.md) and [TestMatrix.md](TestMatrix.md).

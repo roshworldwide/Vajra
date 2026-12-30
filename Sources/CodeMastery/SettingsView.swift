@@ -23,6 +23,7 @@ struct SettingsView: View {
         Switch("Wrap long lines", $app.settings.wrap); Switch("Show spaces and tabs", $app.settings.whitespace); Switch("Show indent guides", $app.settings.guides); Switch("Close brackets and quotes for me", $app.settings.pairs); Switch("Suggest words while typing", $app.settings.completion); Switch("Vivid code colors", $app.settings.vivid, "Off keeps the code quiet, so what the program did stands out.")
         Line("Indent with") { Picker("Indent with", selection: $app.settings.tabWidth) { Text("2 spaces").tag(2); Text("4 spaces").tag(4); Text("8 spaces").tag(8) }.labelsHidden().fixedSize() }
         Switch("Tie results to their lines", $app.settings.thread, "A thin thread leads from each line to what it did. Off shows one large result instead."); Switch("Side panel on the right", $app.settings.inspectorRight); Switch("Fold the sidebar while I work", $app.settings.spine, "It opens again under the pointer."); Switch("Fewer places in the sidebar", $app.settings.simple, "Hides Arena, Design and other advanced places. Everything stays reachable with \(app.label("palette")).")
+        Line("First-time walkthrough", "A short guided tour through Live Threads, Visualizer, Today, and Languages.") { Button("Replay walkthrough") { app.startTour(from: 0) }.buttonStyle(QuietButton(tint: Ink.ion)) }
     }
     @ViewBuilder private var run: some View {
         @Bindable var app = app

@@ -1,4 +1,5 @@
 import AppKit
+import AVFoundation
 import MasteryCore
 import SwiftUI
 
@@ -66,7 +67,7 @@ struct LessonView: View {
                 }.padding(.horizontal, 24).padding(.vertical, 14).hairline(.top)
             }
             .onAppear { st = app.profile.get("lesson.\(id)", LessonState()); if let e = app.content?.lessonByID[id] { try? app.profile.record("lesson", subject: id, ["skill": e.skill, "event": "opened"]) }; set(l, Part.allCases[min(st.at, Part.allCases.count - 1)]) }
-            .onChange(of: st) { app.profile.set("lesson.\(id)", st) }.onChange(of: lang) { set(l, p) }.onDisappear { voice.stopSpeaking() }
+            .onChange(of: st) { app.profile.set("lesson.\(id)", st) }.onChange(of: lang) { set(l, p) }.onDisappear { voice.stopSpeaking(at: .immediate); speaking = false }
         } else { EmptyNote(title: "Lesson not found", detail: "\(id) is not in this content pack.", action: ("Back to Learn", { app.route = .learn })) }
     }
     private func go(_ i: Int) { stage?.stopPlaying(); withAnimation(.settle) { st.at = i }; if let l = app.content?.lesson(id) { set(l, Part.allCases[i]) } }
@@ -125,8 +126,8 @@ struct LessonView: View {
         default: if let s = stage { StageView(s: s, hideRun: p == .predict && st.predicted == nil).id(ObjectIdentifier(s)) }
         }
     }
-    @State private var voice = NSSpeechSynthesizer()
-    private func speak(_ l: Lesson, _ p: Part) { if speaking { voice.stopSpeaking(); speaking = false; return }; speaking = true; voice.startSpeaking([.meet: l.first, .build: l.build, .reason: l.reason, .recall: l.retrieve.q, .predict: l.predict.q][p]?.replacing(/[*`_|]/, with: "") ?? l.objective) }
+    @State private var voice = AVSpeechSynthesizer()
+    private func speak(_ l: Lesson, _ p: Part) { if speaking { voice.stopSpeaking(at: .immediate); speaking = false; return }; speaking = true; let text = [.meet: l.first, .build: l.build, .reason: l.reason, .recall: l.retrieve.q, .predict: l.predict.q][p]?.replacing(/[*`_|]/, with: "") ?? l.objective; voice.speak(AVSpeechUtterance(string: text)) }
 }
 func same(_ a: String?, _ b: String) -> Bool { a.map { Comparison.lines.matches($0, b) } ?? false }
 

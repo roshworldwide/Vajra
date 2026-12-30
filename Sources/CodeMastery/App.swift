@@ -144,6 +144,7 @@ struct Menus: Commands {
             Divider()
         }
         CommandGroup(replacing: .help) {
+            Button("First-Time Walkthrough…") { app.startTour(from: 0) }
             Button("Keyboard Shortcuts") { app.shortcuts = true }.keyboardShortcut("/", modifiers: [.command, .shift])
             Button("Languages on This Mac") { app.route = .languages }
             Button("Reference") { app.route = .reference }

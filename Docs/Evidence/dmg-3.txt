@@ -1,0 +1,29 @@
+Building for production...
+[2 / 5] CodeMastery-product
+[3 / 6] CodeMastery-product
+[5 / 6] CodeMastery-product
+[6 / 6] CodeMastery-product
+Build complete! (49.56 sec)
+Building for production...
+Build complete! (0.17 sec)
+Built /Users/rosh/Engineering/Code Mastery/Shastra/.build/bundle/Vajra.app  (20M)
+created: /Users/rosh/Engineering/Code Mastery/Shastra/.build/bundle/Vajra-3.0.0.dmghdiutil: WARNING: 'hdiutil create -volname -format ...' is deprecated. Please use 'diskutil image create from/blank --volumeName --format ...' instead.
+
+Checksumming Protective Master Boot Record (MBR : 0)…
+Protective Master Boot Record (MBR :: verified   CRC32 $B13499F3
+Checksumming GPT Header (Primary GPT Header : 1)…
+ GPT Header (Primary GPT Header : 1): verified   CRC32 $56543BE1
+Checksumming GPT Partition Data (Primary GPT Table : 2)…
+GPT Partition Data (Primary GPT Tabl: verified   CRC32 $548F4DAF
+Checksumming  (Apple_Free : 3)…
+                    (Apple_Free : 3): verified   CRC32 $00000000
+Checksumming disk image (Apple_APFS : 4)…
+         disk image (Apple_APFS : 4): verified   CRC32 $2C1B8074
+Checksumming GPT Partition Data (Backup GPT Table : 5)…
+GPT Partition Data (Backup GPT Table: verified   CRC32 $548F4DAF
+Checksumming GPT Header (Backup GPT Header : 6)…
+  GPT Header (Backup GPT Header : 6): verified   CRC32 $327506C2
+verified   CRC32 $B1D13C6F
+hdiutil: verify: checksum of "/Users/rosh/Engineering/Code Mastery/Shastra/.build/bundle/Vajra-3.0.0.dmg" is VALID
+Built /Users/rosh/Engineering/Code Mastery/Vajra-3.0.0.dmg  (7.5M)
+ce75b514b3d48f8f3cc0afae3d1d9d72c3076724def1ad6fc591bdfb6ca31791  Vajra-3.0.0.dmg

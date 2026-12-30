@@ -20,7 +20,7 @@ struct StudioView: View {
         }
         .animation(.settle, value: s.trace == nil).animation(.quick, value: s.finding)
         .onGeometryChange(for: Bool.self) { $0.size.width > StudioSplit.side } action: { wide = $0 }
-        .overlay(alignment: .bottom) { if app.route == .playground && app.greeting && !app.focus { Welcome(s: s).padding(.bottom, 60) } }
+        .overlay(alignment: .bottom) { if app.route == .playground && app.greeting && app.tourStep == nil && !app.focus { Welcome(s: s).padding(.horizontal, 20).padding(.bottom, 52) } }
     }
 }
 
@@ -254,12 +254,26 @@ struct Welcome: View {
     @Environment(AppModel.self) private var app
     @Bindable var s: Studio
     var body: some View {
-        HStack(spacing: 18) {
-            VStack(alignment: .leading, spacing: 3) { Text("Change a number. Watch what happens.").font(Type.body(14, .semibold)); Text("Everything runs on this Mac. Nothing leaves it.").font(Type.body(12)).foregroundStyle(Ink.second) }
-            Button("Try a loop") { app.welcomed(); s.run() }.buttonStyle(PrimaryButton())
-            Button("Open my code") { app.welcomed(); s.openPanel() }.buttonStyle(QuietButton())
-            Button("Skip") { app.welcomed() }.buttonStyle(BareButton()).font(Type.body(13))
-        }.padding(.horizontal, 22).padding(.vertical, 16).glass(24).transition(.move(edge: .bottom).combined(with: .opacity))
+        VStack(alignment: .leading, spacing: 11) {
+            TourProgressBar(current: 0, total: Walkthrough.steps.count)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Change a number. Watch what happens.").font(Type.body(14, .semibold))
+                Text("Everything runs on this Mac. Nothing leaves it.").font(Type.body(12)).foregroundStyle(Ink.second)
+            }
+            HStack(spacing: 10) {
+                Button("Try a loop") { app.welcomed(); s.run() }.buttonStyle(PrimaryButton())
+                Button("Take the tour") { app.startTour(from: 1) }.buttonStyle(QuietButton(tint: Ink.ion))
+                Button("Open my code") { app.welcomed(); s.openPanel() }.buttonStyle(QuietButton())
+                Spacer(minLength: 4)
+                Button("Skip") { app.welcomed() }.buttonStyle(BareButton()).font(Type.body(13))
+            }
+        }
+        .padding(.horizontal, 22).padding(.vertical, 16)
+        .frame(maxWidth: 580)
+        .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Ink.raised.opacity(0.97)))
+        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Ink.line))
+        .shadow(color: .black.opacity(0.34), radius: 26, y: 10)
+        .transition(.move(edge: .bottom).combined(with: .opacity))
     }
 }
 struct VersionsSheet: View {

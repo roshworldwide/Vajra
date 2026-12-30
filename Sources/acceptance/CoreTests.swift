@@ -9,11 +9,11 @@ let loops: [String: @Sendable (String) -> String] = [
 
 func a02() async {
     let g = Group(id: "A02")
-    let root = Paths.caches.appending(path: "Roshan’s Code 01 $HOME `x` \"q\" & ünï")
+    let root = Paths.caches.appending(path: "Learner’s Code 01 $HOME `x` \"q\" & ünï")
     try? FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
     try? "secret = 42\n".write(to: root.appending(path: "helper.py"), atomically: true, encoding: .utf8)
     let r = await run("python", "import sys, os, helper\nprint(helper.secret, sys.argv[1:], os.path.basename(os.getcwd()))\n", file: "my prog $1 'q'.py", dir: root, args: ["a b", "$HOME", "`id`", "; rm x"])
-    await g.equal("arguments and folder reach the program literally", r.stdout, "42 ['a b', '$HOME', '`id`', '; rm x'] Roshan’s Code 01 $HOME `x` \"q\" & ünï\n")
+    await g.equal("arguments and folder reach the program literally", r.stdout, "42 ['a b', '$HOME', '`id`', '; rm x'] Learner’s Code 01 $HOME `x` \"q\" & ünï\n")
     let c = await run("cpp", loops["cpp"]!("5"), file: "né w; file.cpp", dir: root)
     await g.equal("C++ builds from a hostile file name", c.stdout, "15\n")
 }

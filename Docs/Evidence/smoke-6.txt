@@ -1,0 +1,8 @@
+Vajra-3.0.0.dmg: OK
+output=1
+4
+9
+16
+25 verdict=passed current=true steps=7 step=6 route=playground
+footprint=117.1MiB cpu=0.562s uptime=499203.98
+Smoke test passed.

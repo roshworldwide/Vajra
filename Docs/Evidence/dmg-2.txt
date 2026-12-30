@@ -1,0 +1,78 @@
+Building for production...
+[3 / 12] MasteryCore
+[11 / 51]
+[13 / 51]
+[16 / 51]
+[22 / 51]
+[23 / 51]
+[24 / 51]
+[27 / 51]
+[29 / 51]
+[31 / 51]
+[33 / 51]
+[37 / 51]
+[38 / 51]
+[39 / 51]
+[40 / 51]
+[42 / 51] MasteryCore
+[47 / 50] CodeMastery-product
+[58 / 95]
+[63 / 95]
+[69 / 95]
+[72 / 95]
+[74 / 95]
+[76 / 95]
+[82 / 95]
+[85 / 95]
+[87 / 95]
+[88 / 95]
+[91 / 95]
+[92 / 95] CodeMastery-product
+[95 / 96] CodeMastery-product
+[96 / 96] CodeMastery-product
+Build complete! (125.71 sec)
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Release/cmguard-p.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Release/cmguard-p.build/Objects-normal/arm64/cmguard.LinkFileList' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Release/cmguard-p.build/Objects-normal/arm64/cmguard_dependency_info.dat' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Release/cmguard-p.build/Objects-normal/arm64/cmguard_lto.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Release/cmguard-p.build/Objects-normal/arm64/main.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Release/cmguard-p.build/Objects-normal/arm64/main.o.scan' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Products/Release/cmguard' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Products/Release/cmguard.dSYM' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Products/Release/cmguard.dSYM/Contents/Resources/DWARF/cmguard' is located outside of the allowed root paths.
+
+Building for production...
+[4 / 8] cmguard-product
+[15 / 21]
+[17 / 21]
+[21 / 21] cmguard-product
+Build complete! (0.78 sec)
+Built /Users/rosh/Engineering/Code Mastery/Shastra/.build/bundle/Vajra.app  (20M)
+created: /Users/rosh/Engineering/Code Mastery/Shastra/.build/bundle/Vajra-3.0.0.dmghdiutil: WARNING: 'hdiutil create -volname -format ...' is deprecated. Please use 'diskutil image create from/blank --volumeName --format ...' instead.
+
+Checksumming Protective Master Boot Record (MBR : 0)…
+Protective Master Boot Record (MBR :: verified   CRC32 $B13499F3
+Checksumming GPT Header (Primary GPT Header : 1)…
+ GPT Header (Primary GPT Header : 1): verified   CRC32 $FF849AA8
+Checksumming GPT Partition Data (Primary GPT Table : 2)…
+GPT Partition Data (Primary GPT Tabl: verified   CRC32 $9DCDF2A8
+Checksumming  (Apple_Free : 3)…
+                    (Apple_Free : 3): verified   CRC32 $00000000
+Checksumming disk image (Apple_APFS : 4)…
+         disk image (Apple_APFS : 4): verified   CRC32 $9223FE59
+Checksumming GPT Partition Data (Backup GPT Table : 5)…
+GPT Partition Data (Backup GPT Table: verified   CRC32 $9DCDF2A8
+Checksumming GPT Header (Backup GPT Header : 6)…
+  GPT Header (Backup GPT Header : 6): verified   CRC32 $9BA5A78B
+verified   CRC32 $2A3C2C11
+hdiutil: verify: checksum of "/Users/rosh/Engineering/Code Mastery/Shastra/.build/bundle/Vajra-3.0.0.dmg" is VALID
+Built /Users/rosh/Engineering/Code Mastery/Vajra-3.0.0.dmg  (7.5M)
+51f50269db4a0a5d5a164e99d2b06c49df8fe300f3d5b00fa5c55257442823ae  Vajra-3.0.0.dmg

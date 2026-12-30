@@ -26,9 +26,17 @@ struct Shell: View {
         .onGeometryChange(for: Bool.self) { $0.size.width < 1010 } action: { n in withAnimation(.settle) { app.narrow = n } }
         .ignoresSafeArea(.container, edges: .top)
         .overlay { if app.palette { Palette().transition(.opacity.combined(with: .scale(scale: 0.98, anchor: .top))) } }
+        .overlay(alignment: app.route == .today ? .bottomTrailing : .bottom) {
+            if let step = app.tourStep, !app.shut {
+                let clearStrip = (app.route == .playground && app.studio.trace != nil) || (app.route == .visualizer && app.visualizer.trace != nil)
+                TourCard(step: step)
+                    .padding(.horizontal, 28)
+                    .padding(.bottom, clearStrip ? 124 : 32)
+            }
+        }
         .overlay(alignment: .bottom) { if let t = app.toast { Text(t).font(Type.body(13, .medium)).padding(.horizontal, 18).padding(.vertical, 11).glass(20).padding(.bottom, 40).transition(.move(edge: .bottom).combined(with: .opacity)).task(id: t) { try? await Task.sleep(for: .seconds(3.2)); if !Task.isCancelled { app.toast = nil } }.accessibilityAddTraits(.updatesFrequently) } }
         .overlay(alignment: .top) { RoundPill().padding(.top, 8) }
-        .animation(.settle, value: app.toast).animation(.quick, value: app.palette)
+        .animation(.settle, value: app.toast).animation(.quick, value: app.palette).animation(.settle, value: app.tourStep)
         .foregroundStyle(Ink.text).tint(Ink.ion)
         .onAppear {
             app.showSettings = { openSettings() }
@@ -165,7 +173,7 @@ struct Palette: View {
         var c: [Item] = Shell.places.map { p in C("Go to \(p.1)") { app.route = p.0 } }
         c += [C("Run", "run") { if app.route == .visualizer { app.visualizer.record(andPlay: true); return }; app.route = app.route.root == .problems ? app.route : .playground; s.run() }, C("Run tests", "test") { app.runTests() }, C("Visualize this program", "visualize") { app.visualize() }, C("Stop", "stop") { s.stop() }, C("New Python program", "new") { app.route = .playground; s.activate(s.new("python")) }, C("New C++ program") { app.route = .playground; s.activate(s.new("cpp")) }, C("New Rust program") { app.route = .playground; s.activate(s.new("rust")) }, C("New web page") { app.route = .playground; s.activate(s.new("html")) }, C("New SQL query") { app.route = .playground; s.activate(s.new("sql")) }, C("Open a file", "open") { s.openPanel() }, C("Save", "save") { s.save() },
               C("Find in this file", "find") { s.finding = true }, C("Find in workspace", "findAll") { app.paletteScope = .files; app.palette = true }, C("Format code", "format") { s.format() }, C("Focus on code", "focus") { app.focus.toggle() }, C("Hide or show sidebar", "sidebar") { app.sidebar.toggle() }, C("Live on or off", "live") { s.toggleLive() }, C("Play the recording", "play") { s.play() },
-              C("Compare languages") { app.route = .languages }, C("Languages on this Mac") { app.route = .languages }, C("Reference shelf") { app.route = .reference }, C("Keyboard shortcuts") { app.shortcuts = true }, C("Dark appearance") { app.settings.appearance = "dark" }, C("Light appearance") { app.settings.appearance = "light" }, C("Match system appearance") { app.settings.appearance = "system" },
+              C("Compare languages") { app.route = .languages }, C("Languages on this Mac") { app.route = .languages }, C("Reference shelf") { app.route = .reference }, C("Take the walkthrough") { app.startTour(from: 0) }, C("Keyboard shortcuts") { app.shortcuts = true }, C("Dark appearance") { app.settings.appearance = "dark" }, C("Light appearance") { app.settings.appearance = "light" }, C("Match system appearance") { app.settings.appearance = "system" },
               C("Learn mode") { app.setMode(.learn) }, C("Practice mode") { app.setMode(.practice) }, C("Exam mode") { app.setMode(.exam) }, C("Clean build cache") { Task { await Runner.shared.clearCaches(); app.toast = "Build cache cleared." } }, C("Reveal workspace in Finder") { NSWorkspace.shared.open(app.workspace) }]
         guard !t.isEmpty else { items = Array(c.prefix(14)); return }
         let w = t.lowercased().split(separator: " ")

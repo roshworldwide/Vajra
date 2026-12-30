@@ -56,7 +56,44 @@ struct Settings: Codable, Equatable {
     }
     var paletteScope = PaletteScope.all
     var greeting = false
+    var tourStep: Int?
     func welcomed() { if greeting { withAnimation(.settle) { greeting = false }; profile.set("welcomed", true) } }
+    func startTour(from step: Int = 1) {
+        palette = false; shortcuts = false; greeting = false; focus = false
+        if !narrow { sidebar = true }
+        withAnimation(.settle) { tourStep = max(0, min(Walkthrough.steps.count - 1, step)) }
+        applyTourStep()
+        NSApp.windows.first { $0.isVisible && $0.level == .normal && $0.title == "Vajra" }?.makeKeyAndOrderFront(nil)
+    }
+    func moveTour(_ delta: Int) {
+        guard let s = tourStep else { return }
+        let next = s + delta
+        if next >= Walkthrough.steps.count { finishTour(); return }
+        withAnimation(.settle) { tourStep = max(0, next) }
+        applyTourStep()
+    }
+    func finishTour() {
+        withAnimation(.settle) { tourStep = nil; greeting = false; route = .playground }
+        profile.set("welcomed", true)
+    }
+    private func applyTourStep() {
+        guard let s = tourStep else { return }
+        switch s {
+        case 0: route = .playground
+        case 1:
+            route = .playground
+            if studio.result == nil && !studio.busy && studio.doc.language == "python" {
+                studio.awaitingPrediction = false
+                Task { await studio.execute(.manual) }
+            }
+        case 2:
+            route = .visualizer
+            if visualizer.trace == nil && !visualizer.busy { visualizer.open("python", "sort") }
+        case 3: route = .today
+        case 4: route = .languages
+        default: break
+        }
+    }
     var keysChanged = 0
     var noteID: String?
     @ObservationIgnored private var solvers: [String: Solver] = [:]

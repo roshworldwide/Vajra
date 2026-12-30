@@ -1,0 +1,335 @@
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/DerivedSources/Entitlements.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/ContentTests.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/ContentTests.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/CoreTests.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/CoreTests.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/EditorTests.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/EditorTests.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/EngineeringTests.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/EngineeringTests.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/Harness.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/Harness.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/LearningTests.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/LearningTests.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/PlanTests.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/PlanTests.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/ProjectTests.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/ProjectTests.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/ServiceTests.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/ServiceTests.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/StepTests.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/StepTests.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/SystemTests.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/SystemTests.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/ThreadTests.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/ThreadTests.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/acceptance Swift Compilation Finished' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/acceptance Swift Compilation Requirements Finished' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/acceptance-OutputFileMap.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/acceptance-dependency-scan.dia' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/acceptance.LinkFileList' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/acceptance.SwiftFileList' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/acceptance.abi.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/acceptance.swiftdoc' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/acceptance.swiftmodule' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/acceptance.swiftsourceinfo' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/acceptance_const_extract_protocols.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/acceptance_dependency_info.dat' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/acceptance_lto.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/main.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/Objects-normal/arm64/main.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/acceptance.xcent' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/acceptance-p.build/acceptance.xcent.der' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Products/Debug/acceptance' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/MasteryCore.modulemap' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Content.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Content.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Contest.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Contest.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Database.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Database.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Diagnostics.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Diagnostics.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Engineering.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Engineering.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Extras.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Extras.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Highlighter.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Highlighter.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Instrumenter.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Instrumenter.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/LabBench.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/LabBench.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/LanguageHealth.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/LanguageHealth.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Languages.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Languages.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Learning.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Learning.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/MasteryCore Swift Compilation Finished' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/MasteryCore Swift Compilation Requirements Finished' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/MasteryCore-OutputFileMap.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/MasteryCore-Swift.h' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/MasteryCore-dependency-scan.dia' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/MasteryCore.LinkFileList' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/MasteryCore.SwiftFileList' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/MasteryCore.abi.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/MasteryCore.swiftdoc' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/MasteryCore.swiftmodule' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/MasteryCore.swiftsourceinfo' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/MasteryCore_const_extract_protocols.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/MasteryCore_dependency_info.dat' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/MasteryCore_lto.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Models.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Models.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Planner.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Planner.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/ProcessSupervisor.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/ProcessSupervisor.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Profile.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Profile.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Recorder.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Recorder.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Runner.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Runner.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Services.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Services.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Snippets.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Snippets.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/TestLab.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/TestLab.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Thread.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Thread.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Trace.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Trace.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/TraceStory.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/TraceStory.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Visual.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Visual.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/VisualExamples.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/VisualExamples.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Walks.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/MasteryCore-t.build/Objects-normal/arm64/Walks.swiftconstvalues' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/GeneratedModuleMaps/MasteryCore-Swift.h' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/GeneratedModuleMaps/MasteryCore.modulemap' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Products/Debug/MasteryCore.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Products/Debug/MasteryCore.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Products/Debug/MasteryCore.swiftmodule/arm64-apple-macos.abi.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Products/Debug/MasteryCore.swiftmodule/arm64-apple-macos.swiftdoc' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Products/Debug/MasteryCore.swiftmodule/arm64-apple-macos.swiftmodule' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/cmguard-p.build/DerivedSources/Entitlements.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/cmguard-p.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/cmguard-p.build/Objects-normal/arm64/cmguard.LinkFileList' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/cmguard-p.build/Objects-normal/arm64/cmguard_dependency_info.dat' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/cmguard-p.build/Objects-normal/arm64/cmguard_lto.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/cmguard-p.build/Objects-normal/arm64/main.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/cmguard-p.build/Objects-normal/arm64/main.o.scan' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/cmguard-p.build/cmguard.xcent' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Intermediates.noindex/CodeMastery.build/Debug/cmguard-p.build/cmguard.xcent.der' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/rosh/Software Development/Code Mastery/Shastra/.build/out/Products/Debug/cmguard' is located outside of the allowed root paths.
+
+  skip PROJ a CMake project builds: cmake was not found. Install with Homebrew: `brew install cmake`.
+  skip PROJ a Maven project runs offline: no offline Maven cache (~/.m2/repository) on this Mac; downloads stay off.
+  skip PROJ a Gradle project runs offline: Gradle cache (~/.gradle/caches) is empty; downloads stay off.
+  skip PROJ a .NET project builds offline: dotnet was not found.
+  skip SERV editor help for Rust: rust-analyzer component is not installed in rustup. Add it with: rustup component add rust-analyzer
+  skip SERV editor help for Python: pyright-langserver was not found.
+  skip SERV stepping through C++: Developer Mode is off, so macOS would ask for a password. Turn it on with: DevToolsSecurity -enable
+  skip A13 Kotlin sample: `kotlinc` was not found. Install with Homebrew: `brew install kotlin`.
+  skip A13 Scala sample: `scala` was not found. Install with Homebrew: `brew install scala`.
+  skip A13 C# sample: `dotnet` was not found. Needs the .NET 10 SDK or later for single files.
+  skip A13 F# sample: `dotnet` was not found. Needs the .NET SDK.
+  skip A13 PHP sample: `php` was not found. Install with Homebrew: `brew install php`.
+  skip A13 Lua sample: `lua` was not found. Install with Homebrew: `brew install lua`.
+  skip A13 R sample: `Rscript` was not found. Install with Homebrew: `brew install r`.
+  skip A13 Julia sample: `julia` was not found. Install with Homebrew: `brew install julia`.
+  skip A13 Dart sample: `dart` was not found. Install with Homebrew: `brew install dart`.
+  skip A13 Zig sample: `zig` was not found. Install with Homebrew: `brew install zig`.
+  skip A13 Haskell sample: `runghc` was not found. Install with Homebrew: `brew install ghc`.
+  skip A13 OCaml sample: `ocaml` was not found. Install with Homebrew: `brew install ocaml`.
+  skip A13 Elixir sample: `elixir` was not found. Install with Homebrew: `brew install elixir`.
+  skip A13 Erlang sample: `escript` was not found. Install with Homebrew: `brew install erlang`.
+  skip A13 Clojure sample: `clojure` was not found. Install with Homebrew: `brew install clojure/tools/clojure`.
+  skip A13 Fortran sample: `gfortran` was not found. Install with Homebrew: `brew install gcc`.
+  skip A13 Nim sample: `nim` was not found. Install with Homebrew: `brew install nim`.
+A01  0.2s
+A02  2.6s
+A03  6.3s
+A04  8.9s
+A05  1.3s
+A06  5.4s
+A07  0.2s
+A08  5.3s
+A09  0.4s
+A10  0.0s
+A11  18.4s
+A13  21.2s
+A17  0.1s
+A18  0.0s
+A19  0.0s
+A20  0.0s
+A21  0.0s
+A22  0.8s
+A23  3.9s
+A24  2.4s
+A25  0.0s
+A26  0.0s
+A27  2.4s
+A28  0.0s
+A29  0.0s
+A30  0.0s
+A31  0.0s
+A32  0.0s
+A34  0.7s
+A36  0.0s
+A37  0.0s
+A38  2.3s
+A39  1.3s
+A40  0.1s
+A41  0.5s
+A42  0.0s
+A43  0.1s
+A44  0.2s
+A45  1.3s
+A46  0.0s
+A47  2.0s
+A49  0.0s
+A50  0.0s
+A51  0.0s
+PLAN  0.0s
+PROJ  7.7s
+SERV  4.1s
+SNIP  9.2s
+STEP  57.1s
+STEP2  76.0s
+THREAD  10.6s
+VIS  2.5s
+TOTAL  pass 1446  fail 0  skipped 24

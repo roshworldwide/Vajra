@@ -119,11 +119,11 @@ func a49() async {
 }
 
 func a51() async {
-    let g = Group(id: "A51"), root = scratch("upgrade"), dir = root.appending(path: "Roshan"); try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    let g = Group(id: "A51"), root = scratch("upgrade"), dir = root.appending(path: "Learner"); try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
     guard let v = try? Database(url: dir.appending(path: "learner.sqlite"), migrateTo: 2) else { return await g.check("old profile", false) }; let e = JSONEncoder(); e.dateEncodingStrategy = .secondsSince1970
     for i in 0..<3 { var a = att("OLD-\(i)", Double(i * 8), slot: i == 2 ? "transfer" : "guided"); a.id = "old\(i)"; if let d = try? e.encode(a) { _ = try? v.run("INSERT INTO events VALUES(?,?,?,?,?)", [.text(a.id), .real(a.at.timeIntervalSince1970), .text("attempt"), .text(a.item), .text(String(decoding: d, as: UTF8.self))]) } }
     _ = try? v.run("INSERT INTO notes(id,title,body,created,updated) VALUES('a','Loops','See [[Maps]]',1,1)"); _ = try? v.run("INSERT INTO notes(id,title,body,created,updated) VALUES('b','Maps','x',1,1)"); _ = try? v.run("INSERT INTO documents(id,title,language,body,updated) VALUES('d','half.py','python','print(',1)")
-    guard let p = try? Profile(name: "Roshan", root: root) else { return await g.check("the old profile opens", false) }
+    guard let p = try? Profile(name: "Learner", root: root) else { return await g.check("the old profile opens", false) }
     await g.equal("schema brought forward", p.db.version, Database.schemaVersion); await g.equal("attempts on old content are kept", p.attempts().map(\.item), ["OLD-0", "OLD-1", "OLD-2"]); await g.check("earlier mastery is still there", p.skillStates().values.first.map { $0.firstIndependent != nil } ?? false); await g.equal("links still work", p.backlinks(to: p.notes().first { $0.title == "Maps" }!).map(\.title), ["Loops"]); await g.equal("the open draft is there", p.documents().first?.body, "print(")
     if let u = try? { let u = root.appending(path: "x.codemastery"); _ = try Backup.export(p, to: u); return u }(), let q = try? Backup.restore(u, as: "Second Mac", root: root) { await g.equal("export and restore keep the history", q.attempts().map(\.id), p.attempts().map(\.id)) } else { await g.check("export and restore", false) }
 }
