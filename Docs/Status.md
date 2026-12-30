@@ -19,7 +19,7 @@ Status labels used here: **tested on this Mac**, **built but not tested**, **a t
 | Is the `.dmg` notarized for public Gatekeeper-free download? | **No** — no `Developer ID Application` certificate is installed on this Mac (only `Apple Development` certs and an App Store `Apple Distribution` cert) |
 | Is `Vajra.app` installed beside `Shastra` yet? | **Not yet** — waiting for the owner's yes before running `Scripts/rebuild-and-open` |
 | Was `LiveCompiler` touched? | **No** — all 8 checksums match `Docs/Evidence/livecompiler-baseline.sha256` |
-| Is anything pushed, published, or signed with a paid identity? | **No** |
+| Is anything pushed, published, or signed with a paid identity? | **Pushed to `roshworldwide/Vajra` (public) on 30 Dec 2026**; not signed with a paid identity |
 
 ## Milestones
 

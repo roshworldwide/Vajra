@@ -1,6 +1,6 @@
 # Resume here
 
-Read this first after an interruption. Updated 29 December 2026.
+Read this first after an interruption. Updated 30 December 2026.
 
 ## What this is
 A native macOS app (SwiftUI, AppKit, Metal, SQLite). The specification is `CODE-MASTERY-Master-Prompt.md`, final, 3.0 (kept private outside this repository).
@@ -15,6 +15,8 @@ This folder, `Shastra`, is the source folder on local branch `thread-mac`. `../L
 - `Scripts/content`: `582` items verified, `0` errors, `0` warnings ([Evidence/content-1.txt](Evidence/content-1.txt)).
 - Performance (5 release runs, all exit `0`, zero crashes): open median `0.366 s`, 2,000-line typing `p95 36.71–37.96 ms`, idle runs 2–5 `0.04%–0.15%` (run 1 `1.82%`), footprint `110.0–182.2 MiB` ([Evidence/perf-1.txt](Evidence/perf-1.txt)).
 - Pictures: 13 real sample-data PNGs in [Pictures/](Pictures/).
+- README: redesigned as a bold launch showcase with 8 original vector SVGs in [Assets/](Assets/), auto dark/light real screenshots, and verified metrics.
+- Public repository: configured remote `vajra` pointing to `https://github.com/roshworldwide/Vajra.git` (keeping `origin` on `Shastra`).
 - Stray LSP/debugger processes: `none`.
 
 ## Do this next

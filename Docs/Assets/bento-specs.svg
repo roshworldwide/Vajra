@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 446" width="1280" height="446" role="img" aria-label="Vajra verified performance and curriculum metrics">
+  <defs>
+    <clipPath id="bc0"><rect width="412" height="212" rx="28"/></clipPath>
+    <radialGradient id="ba0" cx="86%" cy="14%" r="78%">
+      <stop offset="0%" stop-color="#FF9F0A" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#FF5E00" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bn0" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0%" stop-color="#FFD49A"/>
+      <stop offset="55%" stop-color="#FF9F0A"/>
+      <stop offset="100%" stop-color="#FF5E00"/>
+    </linearGradient>
+    <linearGradient id="bs0" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFD49A" stop-opacity="0.38"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FF5E00" stop-opacity="0.24"/>
+    </linearGradient>
+    <clipPath id="bc1"><rect width="412" height="212" rx="28"/></clipPath>
+    <radialGradient id="ba1" cx="86%" cy="14%" r="78%">
+      <stop offset="0%" stop-color="#64D2FF" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#0A84FF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bn1" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0%" stop-color="#9BE7FF"/>
+      <stop offset="55%" stop-color="#64D2FF"/>
+      <stop offset="100%" stop-color="#0A84FF"/>
+    </linearGradient>
+    <linearGradient id="bs1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9BE7FF" stop-opacity="0.38"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0A84FF" stop-opacity="0.24"/>
+    </linearGradient>
+    <clipPath id="bc2"><rect width="412" height="212" rx="28"/></clipPath>
+    <radialGradient id="ba2" cx="86%" cy="14%" r="78%">
+      <stop offset="0%" stop-color="#30D158" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#00A854" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bn2" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0%" stop-color="#A6F4C5"/>
+      <stop offset="55%" stop-color="#30D158"/>
+      <stop offset="100%" stop-color="#00A854"/>
+    </linearGradient>
+    <linearGradient id="bs2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A6F4C5" stop-opacity="0.38"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#00A854" stop-opacity="0.24"/>
+    </linearGradient>
+    <clipPath id="bc3"><rect width="412" height="212" rx="28"/></clipPath>
+    <radialGradient id="ba3" cx="86%" cy="14%" r="78%">
+      <stop offset="0%" stop-color="#BF5AF2" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#5E5CE6" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bn3" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0%" stop-color="#F2B6FF"/>
+      <stop offset="55%" stop-color="#BF5AF2"/>
+      <stop offset="100%" stop-color="#5E5CE6"/>
+    </linearGradient>
+    <linearGradient id="bs3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2B6FF" stop-opacity="0.38"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#5E5CE6" stop-opacity="0.24"/>
+    </linearGradient>
+    <clipPath id="bc4"><rect width="412" height="212" rx="28"/></clipPath>
+    <radialGradient id="ba4" cx="86%" cy="14%" r="78%">
+      <stop offset="0%" stop-color="#FF375F" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#FF6B00" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bn4" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0%" stop-color="#FFC0CB"/>
+      <stop offset="55%" stop-color="#FF375F"/>
+      <stop offset="100%" stop-color="#FF6B00"/>
+    </linearGradient>
+    <linearGradient id="bs4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFC0CB" stop-opacity="0.38"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FF6B00" stop-opacity="0.24"/>
+    </linearGradient>
+    <clipPath id="bc5"><rect width="412" height="212" rx="28"/></clipPath>
+    <radialGradient id="ba5" cx="86%" cy="14%" r="78%">
+      <stop offset="0%" stop-color="#A5E8FF" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#64D2FF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bn5" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#A5E8FF"/>
+      <stop offset="100%" stop-color="#64D2FF"/>
+    </linearGradient>
+    <linearGradient id="bs5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#64D2FF" stop-opacity="0.24"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0, 0)">
+    <g clip-path="url(#bc0)">
+      <rect width="412" height="212" fill="#09090D"/>
+      <rect width="412" height="212" fill="url(#ba0)"/>
+      <rect x="30" y="0" width="96" height="3" rx="1.5" fill="url(#bn0)" opacity="0.9"/>
+      <text x="30" y="42" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="#FFD49A" fill-opacity="0.88">LAUNCH SPEED</text>
+      <text x="28" y="120" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-2.6" fill="url(#bn0)">0.366 s</text>
+      <text x="30" y="158" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="17.5" font-weight="600" letter-spacing="-0.2" fill="#F5F5F7">Cold launch to editable</text>
+      <text x="30" y="183" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#A1A1A6">Median across 5 release runs</text>
+    </g>
+    <rect x="0.75" y="0.75" width="410.5" height="210.5" rx="27.5" fill="none" stroke="url(#bs0)" stroke-width="1.3"/>
+  </g>
+  <g transform="translate(434, 0)">
+    <g clip-path="url(#bc1)">
+      <rect width="412" height="212" fill="#09090D"/>
+      <rect width="412" height="212" fill="url(#ba1)"/>
+      <rect x="30" y="0" width="96" height="3" rx="1.5" fill="url(#bn1)" opacity="0.9"/>
+      <text x="30" y="42" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="#9BE7FF" fill-opacity="0.88">KEYSTROKE LATENCY</text>
+      <text x="28" y="120" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-2.6" fill="url(#bn1)">37.05 ms</text>
+      <text x="30" y="158" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="17.5" font-weight="600" letter-spacing="-0.2" fill="#F5F5F7">p95 typing on 2,000 lines</text>
+      <text x="30" y="183" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#A1A1A6">Range 36.71–37.96 ms (target &lt; 50 ms)</text>
+    </g>
+    <rect x="0.75" y="0.75" width="410.5" height="210.5" rx="27.5" fill="none" stroke="url(#bs1)" stroke-width="1.3"/>
+  </g>
+  <g transform="translate(868, 0)">
+    <g clip-path="url(#bc2)">
+      <rect width="412" height="212" fill="#09090D"/>
+      <rect width="412" height="212" fill="url(#ba2)"/>
+      <rect x="30" y="0" width="96" height="3" rx="1.5" fill="url(#bn2)" opacity="0.9"/>
+      <text x="30" y="42" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="#A6F4C5" fill-opacity="0.88">QUIET ON BATTERY</text>
+      <text x="28" y="120" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-2.6" fill="url(#bn2)">0.04%</text>
+      <text x="30" y="158" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="17.5" font-weight="600" letter-spacing="-0.2" fill="#F5F5F7">Settled idle CPU of one core</text>
+      <text x="30" y="183" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#A1A1A6">Runs 2–5: 0.04%–0.15% over 30 s</text>
+    </g>
+    <rect x="0.75" y="0.75" width="410.5" height="210.5" rx="27.5" fill="none" stroke="url(#bs2)" stroke-width="1.3"/>
+  </g>
+  <g transform="translate(0, 234)">
+    <g clip-path="url(#bc3)">
+      <rect width="412" height="212" fill="#09090D"/>
+      <rect width="412" height="212" fill="url(#ba3)"/>
+      <rect x="30" y="0" width="96" height="3" rx="1.5" fill="url(#bn3)" opacity="0.9"/>
+      <text x="30" y="42" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="#F2B6FF" fill-opacity="0.88">VERIFIED QUALITY</text>
+      <text x="28" y="120" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-2.6" fill="url(#bn3)">1,446</text>
+      <text x="30" y="158" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="17.5" font-weight="600" letter-spacing="-0.2" fill="#F5F5F7">Automated checks passed</text>
+      <text x="30" y="183" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#A1A1A6">0 failed · 24 missing-tool skips</text>
+    </g>
+    <rect x="0.75" y="0.75" width="410.5" height="210.5" rx="27.5" fill="none" stroke="url(#bs3)" stroke-width="1.3"/>
+  </g>
+  <g transform="translate(434, 234)">
+    <g clip-path="url(#bc4)">
+      <rect width="412" height="212" fill="#09090D"/>
+      <rect width="412" height="212" fill="url(#ba4)"/>
+      <rect x="30" y="0" width="96" height="3" rx="1.5" fill="url(#bn4)" opacity="0.9"/>
+      <text x="30" y="42" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="#FFC0CB" fill-opacity="0.88">ORIGINAL CURRICULUM</text>
+      <text x="28" y="120" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-2.6" fill="url(#bn4)">582</text>
+      <text x="30" y="158" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="17.5" font-weight="600" letter-spacing="-0.2" fill="#F5F5F7">Verified lessons, labs &amp; tasks</text>
+      <text x="30" y="183" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#A1A1A6">162 lessons · 338 exercises · 72 labs · 10 projects</text>
+    </g>
+    <rect x="0.75" y="0.75" width="410.5" height="210.5" rx="27.5" fill="none" stroke="url(#bs4)" stroke-width="1.3"/>
+  </g>
+  <g transform="translate(868, 234)">
+    <g clip-path="url(#bc5)">
+      <rect width="412" height="212" fill="#09090D"/>
+      <rect width="412" height="212" fill="url(#ba5)"/>
+      <rect x="30" y="0" width="96" height="3" rx="1.5" fill="url(#bn5)" opacity="0.9"/>
+      <text x="30" y="42" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="#FFFFFF" fill-opacity="0.88">ZERO BLOAT</text>
+      <text x="28" y="120" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-2.6" fill="url(#bn5)">0</text>
+      <text x="30" y="158" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="17.5" font-weight="600" letter-spacing="-0.2" fill="#F5F5F7">Third-party packages</text>
+      <text x="30" y="183" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#A1A1A6">115 MiB median footprint · 7.5 MB DMG</text>
+    </g>
+    <rect x="0.75" y="0.75" width="410.5" height="210.5" rx="27.5" fill="none" stroke="url(#bs5)" stroke-width="1.3"/>
+  </g>
+</svg>

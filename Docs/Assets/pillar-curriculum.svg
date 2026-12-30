@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 184" width="1280" height="184" role="img" aria-label="03  ·  MASTERY ENGINE: From absolute zero to unshakeable.">
+  <defs>
+    <clipPath id="pc"><rect width="1280" height="184" rx="28"/></clipPath>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#09090E"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+    <radialGradient id="pa" cx="92%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#30D158" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#64D2FF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pt" gradientUnits="userSpaceOnUse" x1="52" y1="0" x2="940" y2="0">
+      <stop offset="0%" stop-color="#A6F4C5"/>
+      <stop offset="52%" stop-color="#30D158"/>
+      <stop offset="100%" stop-color="#64D2FF"/>
+    </linearGradient>
+    <linearGradient id="ptBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A6F4C5"/>
+      <stop offset="50%" stop-color="#30D158"/>
+      <stop offset="100%" stop-color="#64D2FF"/>
+    </linearGradient>
+    <linearGradient id="pr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#A6F4C5" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#64D2FF" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#pc)">
+    <rect width="1280" height="184" fill="url(#pbg)"/>
+    <rect width="1280" height="184" fill="url(#pa)"/>
+    <rect x="0" y="0" width="8" height="184" fill="url(#ptBar)"/>
+    <g opacity="0.72"><line x1="1040" y1="126" x2="1095" y2="66" stroke="#30D158" stroke-opacity="0.35" stroke-width="1.4"/><line x1="1095" y1="66" x2="1156" y2="96" stroke="#64D2FF" stroke-opacity="0.4" stroke-width="1.4"/><line x1="1156" y1="96" x2="1220" y2="48" stroke="#FFB454" stroke-opacity="0.45" stroke-width="1.4"/><circle cx="1040" cy="126" r="5" fill="#30D158"/><circle cx="1095" cy="66" r="6" fill="#64D2FF"/><circle cx="1156" cy="96" r="5.5" fill="#BF5AF2"/><circle cx="1220" cy="48" r="8" fill="#FFB454"/><circle cx="1220" cy="48" r="14" fill="none" stroke="#FFB454" stroke-opacity="0.35" stroke-width="1.5"/></g>
+    <text x="52" y="54" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="2.4" fill="url(#pt)">03  ·  MASTERY ENGINE</text>
+    <text x="50" y="106" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="-1.3" fill="#F5F5F7">From absolute zero <tspan fill="url(#pt)">to unshakeable.</tspan></text>
+    <text x="52" y="146" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" letter-spacing="-0.1" fill="#B0B0B8">582 verified items across 14 bands, spaced repetition, Mistake Journal, and Notebook.</text>
+  </g>
+  <rect x="0.75" y="0.75" width="1278.5" height="182.5" rx="27.5" fill="none" stroke="url(#pr)" stroke-width="1.3"/>
+</svg>

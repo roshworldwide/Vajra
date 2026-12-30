@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 70" width="1280" height="70" role="img" aria-label="Vajra specs: macOS 15.0+, Apple Silicon arm64, Swift 6 and Metal, 7.5 MB DMG, 16 Live Languages, 100% Offline">
+  <defs>
+    <radialGradient id="pg0" cx="14%" cy="50%" r="85%"><stop offset="0%" stop-color="#0A84FF" stop-opacity="0.24"/><stop offset="100%" stop-color="#0A84FF" stop-opacity="0.03"/></radialGradient>
+    <radialGradient id="pg1" cx="14%" cy="50%" r="85%"><stop offset="0%" stop-color="#BF5AF2" stop-opacity="0.24"/><stop offset="100%" stop-color="#BF5AF2" stop-opacity="0.03"/></radialGradient>
+    <radialGradient id="pg2" cx="14%" cy="50%" r="85%"><stop offset="0%" stop-color="#FFB454" stop-opacity="0.24"/><stop offset="100%" stop-color="#FFB454" stop-opacity="0.03"/></radialGradient>
+    <radialGradient id="pg3" cx="14%" cy="50%" r="85%"><stop offset="0%" stop-color="#FF375F" stop-opacity="0.24"/><stop offset="100%" stop-color="#FF375F" stop-opacity="0.03"/></radialGradient>
+    <radialGradient id="pg4" cx="14%" cy="50%" r="85%"><stop offset="0%" stop-color="#30D158" stop-opacity="0.24"/><stop offset="100%" stop-color="#30D158" stop-opacity="0.03"/></radialGradient>
+    <radialGradient id="pg5" cx="14%" cy="50%" r="85%"><stop offset="0%" stop-color="#64D2FF" stop-opacity="0.24"/><stop offset="100%" stop-color="#64D2FF" stop-opacity="0.03"/></radialGradient>
+  </defs>
+  <g transform="translate(41.0, 12)">
+    <rect width="162" height="46" rx="23" fill="#0B0B10"/>
+    <rect width="162" height="46" rx="23" fill="url(#pg0)" stroke="#0A84FF" stroke-opacity="0.45" stroke-width="1.2"/>
+    <circle cx="22" cy="23" r="5" fill="#0A84FF"/>
+    <text x="36" y="28.5" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" letter-spacing="-0.1" fill="#F5F5F7">macOS 15.0+</text>
+  </g>
+  <g transform="translate(221.0, 12)">
+    <rect width="224" height="46" rx="23" fill="#0B0B10"/>
+    <rect width="224" height="46" rx="23" fill="url(#pg1)" stroke="#BF5AF2" stroke-opacity="0.45" stroke-width="1.2"/>
+    <circle cx="22" cy="23" r="5" fill="#BF5AF2"/>
+    <text x="36" y="28.5" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" letter-spacing="-0.1" fill="#F5F5F7">Apple Silicon · arm64</text>
+  </g>
+  <g transform="translate(463.0, 12)">
+    <rect width="184" height="46" rx="23" fill="#0B0B10"/>
+    <rect width="184" height="46" rx="23" fill="url(#pg2)" stroke="#FFB454" stroke-opacity="0.45" stroke-width="1.2"/>
+    <circle cx="22" cy="23" r="5" fill="#FFB454"/>
+    <text x="36" y="28.5" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" letter-spacing="-0.1" fill="#F5F5F7">Swift 6 · Metal</text>
+  </g>
+  <g transform="translate(665.0, 12)">
+    <rect width="158" height="46" rx="23" fill="#0B0B10"/>
+    <rect width="158" height="46" rx="23" fill="url(#pg3)" stroke="#FF375F" stroke-opacity="0.45" stroke-width="1.2"/>
+    <circle cx="22" cy="23" r="5" fill="#FF375F"/>
+    <text x="36" y="28.5" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" letter-spacing="-0.1" fill="#F5F5F7">7.5 MB DMG</text>
+  </g>
+  <g transform="translate(841.0, 12)">
+    <rect width="206" height="46" rx="23" fill="#0B0B10"/>
+    <rect width="206" height="46" rx="23" fill="url(#pg4)" stroke="#30D158" stroke-opacity="0.45" stroke-width="1.2"/>
+    <circle cx="22" cy="23" r="5" fill="#30D158"/>
+    <text x="36" y="28.5" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" letter-spacing="-0.1" fill="#F5F5F7">16 Live Languages</text>
+  </g>
+  <g transform="translate(1065.0, 12)">
+    <rect width="174" height="46" rx="23" fill="#0B0B10"/>
+    <rect width="174" height="46" rx="23" fill="url(#pg5)" stroke="#64D2FF" stroke-opacity="0.45" stroke-width="1.2"/>
+    <circle cx="22" cy="23" r="5" fill="#64D2FF"/>
+    <text x="36" y="28.5" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" letter-spacing="-0.1" fill="#F5F5F7">100% Offline</text>
+  </g>
+</svg>

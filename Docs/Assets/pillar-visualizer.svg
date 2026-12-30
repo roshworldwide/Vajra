@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 184" width="1280" height="184" role="img" aria-label="02  ·  VISUALIZER: Stop imagining memory. Watch it move.">
+  <defs>
+    <clipPath id="pc"><rect width="1280" height="184" rx="28"/></clipPath>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#09090E"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+    <radialGradient id="pa" cx="92%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#BF5AF2" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#64D2FF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pt" gradientUnits="userSpaceOnUse" x1="52" y1="0" x2="940" y2="0">
+      <stop offset="0%" stop-color="#F2B6FF"/>
+      <stop offset="52%" stop-color="#BF5AF2"/>
+      <stop offset="100%" stop-color="#64D2FF"/>
+    </linearGradient>
+    <linearGradient id="ptBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2B6FF"/>
+      <stop offset="50%" stop-color="#BF5AF2"/>
+      <stop offset="100%" stop-color="#64D2FF"/>
+    </linearGradient>
+    <linearGradient id="pr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F2B6FF" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#64D2FF" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#pc)">
+    <rect width="1280" height="184" fill="url(#pbg)"/>
+    <rect width="1280" height="184" fill="url(#pa)"/>
+    <rect x="0" y="0" width="8" height="184" fill="url(#ptBar)"/>
+    <g transform="translate(1038, 60)" opacity="0.82"><rect x="0" y="0" width="44" height="58" rx="11" fill="#BF5AF2" fill-opacity="0.18" stroke="#BF5AF2" stroke-opacity="0.65" stroke-width="1.4"/><rect x="56" y="-8" width="44" height="58" rx="11" fill="#FF375F" fill-opacity="0.22" stroke="#FF6482" stroke-opacity="0.85" stroke-width="1.6"/><rect x="112" y="10" width="44" height="58" rx="11" fill="#0A84FF" fill-opacity="0.22" stroke="#64D2FF" stroke-opacity="0.85" stroke-width="1.6"/><rect x="168" y="0" width="44" height="58" rx="11" fill="#30D158" fill-opacity="0.16" stroke="#30D158" stroke-opacity="0.55" stroke-width="1.4"/></g>
+    <text x="52" y="54" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="2.4" fill="url(#pt)">02  ·  VISUALIZER</text>
+    <text x="50" y="106" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="-1.3" fill="#F5F5F7">Stop imagining memory. <tspan fill="url(#pt)">Watch it move.</tspan></text>
+    <text x="52" y="146" font-family="system-ui, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" letter-spacing="-0.1" fill="#B0B0B8">23 independent demos turn loops, swaps, pointers, and recursion into motion.</text>
+  </g>
+  <rect x="0.75" y="0.75" width="1278.5" height="182.5" rx="27.5" fill="none" stroke="url(#pr)" stroke-width="1.3"/>
+</svg>

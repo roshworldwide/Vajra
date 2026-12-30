@@ -95,6 +95,7 @@ Additional manual/scripted checks:
 - Increase Contrast palette WCAG ratios: checked programmatically across 13 colors, `0` failures (normal ≥ 4.5:1; high contrast ≥ 8.43:1 light and ≥ 9.54:1 dark).
 - Stray `clangd`, `sourcekit-lsp`, `lldb-dap` or `rust-analyzer` processes after tests: `none`.
 - `LiveCompiler` baseline checksums: all 8 files `OK`.
+- README and `Docs/Assets/*.svg` (30 Dec 2026): all 45 local links, anchors, and image paths verified existing; all 8 SVGs passed XML parsing and visual Quick Look thumbnail inspection.
 
 ## Speed and memory ([Evidence/perf-1.txt](Evidence/perf-1.txt))
 
